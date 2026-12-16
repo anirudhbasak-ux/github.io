@@ -28,7 +28,7 @@ button:active,a:active{opacity:.8}
 .row,.line{justify-content:space-between;gap:14px}
 header .row{min-height:clamp(84px,11svh,130px)}
 .brand{letter-spacing:-.06em;font-size:clamp(29px,2vw,38px);font-weight:700;line-height:1;gap:10px}
-.brand svg{height:1.27em;width:1.22em;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6;color:#ffd08b;filter:drop-shadow(0 0 12px #ffbe5745)}
+.sutra-lamp{display:block;flex:none;width:2.34em;height:2.34em;margin:-.535em -.47em -.535em -.49em;pointer-events:none}
 .brand small{font-size:15px;font-weight:600;color:var(--muted);border-left:1px solid var(--line);padding:3px 0 3px 17px;margin-left:7px;letter-spacing:-.01em}
 .brand:hover small,#restart:hover{color:var(--gold)}
 .library,.action,#narrate{border-radius:99px;font-weight:600;min-height:44px;letter-spacing:-.02em;gap:11px;white-space:nowrap}
@@ -117,6 +117,27 @@ nav{display:grid;gap:10px}
 @media(max-width:405px){.controls button{min-width:39px}#play{min-width:44px;padding-inline:10px;margin-right:3px}#play span{display:none}.navitem .subject{display:none}.navitem{padding:6px;gap:7px}.navitem .title{font-size:15px}.chip:before{display:none}.chip{letter-spacing:.07em}#narrate{font-size:12px;gap:6px;padding-inline:9px}.speech{min-height:112px}}
 @media(max-width:349px){.shell{padding-inline:9px}.navhead p{font-size:12px}.navitem .title{font-size:14px}.navitem img{width:32%}.action{padding-inline:8px;font-size:13px}.head{padding-inline:12px}.speech{min-height:126px}}
 [hidden]{display:none!important}
+.diagram{position:relative;display:block;width:100%}
+.diagram:after{content:"";position:absolute;top:2.8%;right:1.8%;pointer-events:none;display:block;width:clamp(20px,2vw,28px);aspect-ratio:1;border:1px solid #ffe5bb66;border-radius:50%;background:linear-gradient(#ffdfab,#ffdfab) center/44% 1.8px no-repeat,linear-gradient(#ffdfab,#ffdfab) center/1.8px 44% no-repeat,#07182ed4}
+.diagram[aria-pressed=true]:after{background:linear-gradient(#081b30,#081b30) center/44% 1.8px no-repeat,#ffcb79}
+.diagram:focus-visible{outline-offset:-4px}
+.diagram:active{opacity:1}
+#clue-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.diagram[aria-pressed=true] #clue-lines{opacity:1}
+#portrait{position:relative}
+#portrait:after{content:"";position:absolute;top:-8%;right:-5%;width:31%;height:31%;background:#ffe097;clip-path:polygon(50% 0,64% 37%,100% 50%,64% 63%,50% 100%,36% 63%,0 50%,36% 37%);opacity:0}
+.diagram[aria-pressed=true]+.speech #portrait:after{opacity:1}
+#dusk-lights{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1;color:#ffdf93;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes drift{0%{opacity:0;transform:translateY(10px)}42%{opacity:.84}100%{opacity:0;transform:translateY(-19px)}}
+ @keyframes curiosity{0%,100%{opacity:0}30%,56%{opacity:1}from{transform:translateY(4px)}to{transform:translateY(-2px)}}
+ #dusk-lights{opacity:1}
+ #dusk-lights g{opacity:0;animation:drift 4s ease-out}
+ #dusk-lights g+g{animation-delay:.8s;animation-duration:3.1s}
+ #portrait[data-gesture=cheer]:after{animation:curiosity .95s ease-in-out}
+ #clue-lines{transition:opacity .24s}
+ :root[data-playing=false] :is(#dusk-lights g,#portrait:after){animation-play-state:paused}
+}
 </style>
 <noscript><style>main{display:none}</style></noscript>
 <script type="text/plain" id="dm-sans-license">Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
@@ -214,8 +235,13 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </script></head>
 <body>
+<svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" id="dusk-lights">
+ <defs><path id="firefly" d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6Z" fill="currentColor"/></defs>
+ <g fill="#ffdc8f"><use href="#firefly" x="72" y="545"/><use href="#firefly" x="1388" y="183"/><use href="#firefly" x="491" y="59"/><circle cx="39" cy="326" r="1.8"/><circle cx="1342" cy="853" r="2.3"/><circle cx="1355" cy="864" r="1.6"/></g>
+ <g fill="#fff3c4"><use href="#firefly" x="65" y="202"/><use href="#firefly" x="732" y="96"/><use href="#firefly" x="1373" y="712"/><circle cx="37" cy="558" r="1.6"/><circle cx="1388" cy="734" r="1.6"/></g>
+</svg>
 <header><div class="shell row"><a class="brand" href="./index.html" aria-label="Back to Sutra School" title="Back to Sutra School">
-<svg aria-hidden="true" viewBox="0 0 40 42"><path d="M3 24c6 1 11 2 17 2s11-1 17-2c-2.3 7-8 12-17 12S5.3 31 3 24Z" fill="currentColor" stroke="none"/><path d="M15 39h10M4 21c9 3 23 3 32 0M19 20c-9-5 1-13 1-18 5 7 8 13 2.5 17-1 1-2 -3-2-6-1.4 2-2.5 4-1.5 7Z"/></svg>Sutra <small>School home</small></a>
+<img class="sutra-lamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjNhMCIgc3RvcC1vcGFjaXR5PSIuOTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMTgiIHN0b3AtY29sb3I9IiNmZmQzNWEiIHN0b3Atb3BhY2l0eT0iLjcyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjM5IiBzdG9wLWNvbG9yPSIjZmY5NDI2IiBzdG9wLW9wYWNpdHk9Ii4zOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iI2ZmNzIxMSIgc3RvcC1vcGFjaXR5PSIuMTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmM1MTEwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJyYXNzIiB4Mj0iMSIgeTI9Ii4xMiI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM2MjMxMDkiLz48c3RvcCBvZmZzZXQ9Ii4wOCIgc3RvcC1jb2xvcj0iI2RhNzkyMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4yIiBzdG9wLWNvbG9yPSIjZmZlMDgwIi8+PHN0b3Agb2Zmc2V0PSIuMjkiIHN0b3AtY29sb3I9IiNkOTg3MjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDMiIHN0b3AtY29sb3I9IiM4MjM0MGEiLz48c3RvcCBvZmZzZXQ9Ii41MyIgc3RvcC1jb2xvcj0iI2I1NTkxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii43IiBzdG9wLWNvbG9yPSIjZmZiYzQzIi8+PHN0b3Agb2Zmc2V0PSIuODEiIHN0b3AtY29sb3I9IiNmZmYxYTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuOSIgc3RvcC1jb2xvcj0iI2JkNjExMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU0MjQwOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icmltIiB4Mj0iMSIgeTI9Ii4wMyI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmVkOTciLz48c3RvcCBvZmZzZXQ9Ii4yMyIgc3RvcC1jb2xvcj0iI2RmODUyNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmZmRlNyIvPjxzdG9wIG9mZnNldD0iLjY0IiBzdG9wLWNvbG9yPSIjZmZkNjZhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjg2IiBzdG9wLWNvbG9yPSIjYmE1NjE1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmMzllIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJvaWwiIGN4PSIuNSIgY3k9Ii4zNiIgcj0iLjU2Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmJhYyIvPjxzdG9wIG9mZnNldD0iLjI0IiBzdG9wLWNvbG9yPSIjZmZiNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjYjU1ODA3Ii8+PHN0b3Agb2Zmc2V0PSIuOTQiIHN0b3AtY29sb3I9IiM1NTIwMGQiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNoYWRvdyIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjJhMyIgc3RvcC1vcGFjaXR5PSIuNiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjZmZjNTQ5IiBzdG9wLW9wYWNpdHk9Ii4xMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNzEwMDUiIHN0b3Atb3BhY2l0eT0iLjg2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmaXJlIiB4Mj0iLjA4IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjc5MTMiLz48c3RvcCBvZmZzZXQ9Ii4yOSIgc3RvcC1jb2xvcj0iI2ZmYjExYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjZmZlZjY3Ii8+PHN0b3Agb2Zmc2V0PSIuODciIHN0b3AtY29sb3I9IiNmZmZhZDMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjc5MDIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8c3R5bGU+CiAgICBAa2V5ZnJhbWVzIHN3YXkgewogICAgICAwJSwxMDAle3RyYW5zZm9ybTpyb3RhdGUoMCl9IDIxJXt0cmFuc2Zvcm06cm90YXRlKC0yLjFkZWcpfQogICAgICA0NCV7dHJhbnNmb3JtOnJvdGF0ZSguNWRlZyl9IDYwJXt0cmFuc2Zvcm06cm90YXRlKC0xZGVnKX0KICAgICAgODMle3RyYW5zZm9ybTpyb3RhdGUoMi44ZGVnKX0KICAgIH0KICAgIEBrZXlmcmFtZXMgYnVybiB7MCUsMTAwJXtvcGFjaXR5Oi45MX0zNyV7b3BhY2l0eTouNzZ9NTcle29wYWNpdHk6Ljk2fTc2JXtvcGFjaXR5Oi44NX19CiAgICBAbWVkaWEgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246bm8tcHJlZmVyZW5jZSkgewogICAgICAjZmxhbWV7dHJhbnNmb3JtLW9yaWdpbjo2MHB4IDYycHg7YW5pbWF0aW9uOnN3YXkgMi4zMnMgZWFzZS1pbi1vdXQgMn0KICAgICAgI2F1cmF7YW5pbWF0aW9uOmJ1cm4gMS41MnMgZWFzZS1pbi1vdXQgM30KICAgIH0KICA8L3N0eWxlPgogIDxlbGxpcHNlIGlkPSJhdXJhIiBjeD0iNjAiIGN5PSI0OCIgcng9IjU4IiByeT0iNDgiIGZpbGw9InVybCgjbGlnaHQpIi8+CiAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iODIiIHJ4PSI0NyIgcnk9IjIxIiBmaWxsPSJ1cmwoI2xpZ2h0KSIgb3BhY2l0eT0iLjMyIi8+CiAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTAwIiByeD0iMjEiIHJ5PSIzIiBmaWxsPSIjMDMwNTBjIiBvcGFjaXR5PSIuNTgiLz4KICA8cGF0aCBkPSJNNTQgODVRNTYgOTIgNDUgOTVRNDIgOTYgNDMgOThRNjAgMTAzIDc3IDk4UTc4IDk2IDc1IDk1UTY0IDkyIDY2IDg1IiBmaWxsPSJ1cmwoI2JyYXNzKSIgc3Ryb2tlPSIjZDY4ZDM0Ii8+CiAgPHBhdGggZD0iTTQ1IDk2UTYwIDk5IDc1IDk2TTUxIDkyUTYwIDk0IDY5IDkyIiBzdHJva2U9InVybCgjcmltKSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICA8cGF0aCBpZD0iY3VwIiBkPSJNMjYgNjNDMzEgODQgNDkgOTAgNjAgOTBDNzUgOTAgODkgODIgOTQgNjNaIiBmaWxsPSJ1cmwoI2JyYXNzKSIgc3Ryb2tlPSIjZTY5MzM0Ii8+CiAgPHBhdGggZD0iTTI2IDYzQzMxIDg0IDQ5IDkwIDYwIDkwQzc1IDkwIDg5IDgyIDk0IDYzWiIgZmlsbD0idXJsKCNzaGFkb3cpIi8+CiAgPHBhdGggZD0iTTMwIDcyUTYwIDg0IDkwIDcyTTQyIDg0UTYwIDkxIDc4IDg0IiBzdHJva2U9InVybCgjcmltKSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMjUgNjJRMzQgNTUgNTcgNTZMNjEgNTNMNjUgNTZRODQgNTUgOTUgNjJDODggNzUgMzMgNzUgMjUgNjJaIiBmaWxsPSJ1cmwoI29pbCkiIHN0cm9rZT0idXJsKCNyaW0pIiBzdHJva2Utd2lkdGg9IjIuOCIvPgogIDxwYXRoIGQ9Ik0yOCA2NVE1NyA4MCA5MiA2NSIgc3Ryb2tlPSIjZmZlNThlIiBzdHJva2Utd2lkdGg9IjIuMSIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik01MSA2NVE1OCA2MSA2MCA1NiIgc3Ryb2tlPSIjNzMzNDEyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxnIGlkPSJmbGFtZSI+CiAgICA8cGF0aCBkPSJNNjAgNjFDNDIgNTYgNDggNDIgNTUgMzFDNTkgMjUgNjAgMjIgNjEgMTVDNjIgMjcgNzQgMzYgNzMgNDhRNzMgNjAgNjAgNjEiIGZpbGw9InVybCgjZmlyZSkiLz4KICAgIDxwYXRoIGQ9Ik02MCA2MEM0OSA1OCA1MSA0OCA1NiA0MFE2MCAzNCA2MSAyOUM2MSAzNyA2OSA0MiA2OCA1MVE2OCA1OSA2MCA2MCIgZmlsbD0iI2ZmZmRlMSIvPgogICAgPHBhdGggZD0iTTU5IDYwUTUzIDU0IDYwIDQ1UTY3IDU0IDYyIDYwIiBmaWxsPSIjZmZmIi8+CiAgPC9nPgo8L3N2Zz4K">Sutra <small>School home</small></a>
 <a id="library" class="library" href="./library.html">Open library <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></a></div></header>
 <noscript><section class="shell fallback"><h1>Six short lessons</h1><p>Turn on JavaScript and reload this page to see the animated lessons.</p><a class="action" href="./index.html">Back to Sutra School</a></section></noscript>
 <div class="shell"><main>
@@ -225,7 +251,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.5 6v12M12 2v20M16.5 7v10M21 10v4"/></svg>
 <span id="voiceLabel" aria-live="polite">Mira AI · Off</span></button>
 </div></div><h1 id="title"></h1></div>
+<button class="diagram" id="diagram" type="button" aria-pressed="false" aria-describedby="caption">
 <svg id="scene" class="screen" viewBox="0 0 360 176" role="img" aria-labelledby="title" aria-describedby="caption"></svg>
+<svg id="clue-lines" viewBox="0 0 360 176" aria-hidden="true"></svg>
+</button>
 <div class="speech"><div id="portrait" aria-hidden="true"></div><p id="caption" aria-live="polite" aria-atomic="true"></p></div>
 <div class="player">
 <div class="track"><span id="elapsed">0:00</span><input id="seek" type="range" aria-label="Tour position" value="0" min="0" max="96" step=".1"><span>1:36</span></div>
@@ -309,6 +338,58 @@ const examples={
   decorate:raw=>raw.replaceAll('#bd7c55','url(#clay)').replaceAll('#cc9468','url(#brick)').replace('#d6a479','url(#tank)').replace('#754738','#67392e')
  }
 };
+// Draw the optional guides in the same 360 × 176 coordinate system as Demo.tsx.
+// These overlays only follow the lesson clock. Opening one never seeks or plays.
+const lessonClues={
+ ganita:'Find the tens digit, then compare the two groups of dots',
+ vigyan:'Compare the starting line and the distance each ball travels',
+ prakriti:'Follow moisture travelling from the sea to the seaward slope',
+ ghar:'Trace matching points on opposite sides of the fold',
+ parampara:'Follow the Sun, the stone and the tip of the shadow',
+ itihas:'Trace the steps into the Great Bath'
+};
+function guideMarks(id,t){
+ const path=d=>'<path d="'+d+'"/>';
+ const ring=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+ const bracket=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5"/>';
+ const layer=(content,ink='#fff6b2')=>'<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" stroke="'+ink+'">'+content+'</g>';
+ const trace=(d,ink)=>layer('<path stroke-dasharray="3 4" d="'+d+'"/>',ink);
+ if(id==='ganita'){
+  if(t<4.8){
+   const y=86-30*ease((t-4)/1.2);
+   return layer(path('M106 '+(y+8)+'Q119 '+y+' 136 '+y+'l-8 -5m8 5-8 5'));
+  }
+  if(t<12)return layer(repeatArt(3,i=>bracket(34,68+i*20,80,20)))+
+    (t>=8?layer(bracket(238,63,70,70),'#aaffda'):'');
+  return layer(path('M123 132h54'))+layer(path('M184 132h53'),'#aaffda');
+ }
+ if(id==='vigyan'){
+  return trace('M100 7V165','#ffcb79')+repeatArt(3,i=>{
+   const stop=[8,5.6,3.3][i],elapsed=Math.min(stop,Math.max(0,t-4));
+   const x=100+55*elapsed*(1-elapsed/(2*stop)),y=27+56*i;
+   return layer(ring(x,y,16)+(x>112?path('M100 '+(y-16)+'H'+x+'v4'):''));
+  });
+ }
+ if(id==='prakriti'){
+  return trace('M32 122Q20 90 57 76T154 49M154 49l-10-4M154 49l-6 10','#082c4c')+
+   (t>=8?layer(path('M133 76l-15 42m49-46-11 32m32-37-8 23'),'#fff5bc'):'');
+ }
+ if(id==='ghar'){
+  const r=Math.min(4,Math.max(0,Math.floor((t-8)/.62)));
+  const [d,y]=[[37,30],[74,65],[114,95],[78,122],[41,145]][r];
+  return layer(ring(180-d,y,10)+ring(180+d,y,10),'#acf4f0')+trace('M'+(190-d)+' '+y+'H'+(170+d));
+ }
+ if(id==='parampara'){
+  const angle=1-2*ease((t-3)/12),sun=178-100*angle;
+  if(t>=8.8&&t<12.35){
+   const cloud=-48+ease((t-6)/3)*(sun+48)+ease((t-11.5)/3)*(425-sun);
+   return layer(bracket(cloud-47,8,94,54),'#203752');
+  }
+  return trace('M'+sun+' 39L181 68 180 119 '+(180+86*angle)+' 145','#153147')+
+   layer(ring(sun,39,25)+ring(180+86*angle,145,6),'#fff5bd');
+ }
+ return layer(sides(path('M37 88h64l-7-8m7 8-7 8')),'#152d47');
+}
 function paint(scene,t){
  const {sky,layers='',decorate}=examples[scene.name];
  const drawing=scene({t}).html;
@@ -586,7 +667,8 @@ reader.onclick=()=>{
 
 const ids=Object.keys(apps),duration=ids.length*16;
 const byId=id=>document.getElementById(id);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let reduced=motion.matches;
 const make=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
 const initial=Math.max(0,ids.indexOf(location.hash.slice(1)));
 let cursor=initial*16,active=-1,frame=-1,step=-1,playing=!reduced&&!document.hidden,startTime=0,animation;
@@ -602,11 +684,34 @@ const entries=ids.map((id,i)=>{
  return {btn,bar};
 });
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+let tracing=false;
+const diagram=byId('diagram'),marks=byId('clue-lines');
+function portrait(id,stage){
+ const face=byId('portrait'),single=id==='ganita';
+ // Swap the original drawings as the guide demonstrates, thinks and celebrates.
+ // Keep the crop fixed so hands change pose without moving the frame.
+ const pose=tracing?[1,2,1,3][stage]:stage;
+ if(single||face.dataset.id!==id){
+   face.style.backgroundImage='url("'+(single?apps[id].guide[pose]:apps[id].guide)+'")';
+   face.dataset.id=id;
+   face.style.backgroundSize=single?'174% auto':'252% 252%';
+ }
+ face.style.backgroundPosition=single?'center':(pose%2?'91.45%':'8.55%')+' '+(pose>1?'84%':'1.1%');
+ face.dataset.gesture=pose===3?'cheer':'think';
+}
+diagram.onclick=()=>{
+ tracing=!tracing;
+ diagram.setAttribute('aria-pressed',String(tracing));
+ marks.innerHTML=tracing?guideMarks(ids[active],frame):'';
+ portrait(ids[active],step);
+};
 function render(){
  const chapter=Math.min(ids.length-1,Math.floor(cursor/16)),t=cursor-16*chapter;
  const stage=Math.min(3,Math.floor(t/4)),id=ids[chapter],info=apps[id];
  if(active!==chapter){
   active=chapter;step=-1;frame=-1;
+  diagram.setAttribute('aria-label',lessonClues[id]);
+  diagram.title=lessonClues[id];
   document.documentElement.style.setProperty('--ink',info.colour);
   document.documentElement.style.setProperty('--tint',info.tint);
   byId('chapter').textContent=(chapter+1)+' / 6   ·   '+info.title;
@@ -619,18 +724,13 @@ function render(){
  if(step!==stage){
   step=stage;tellStory(stage,t-stage*4);
   byId('caption').textContent=stories[id][stage+1];
-  const face=byId('portrait'),single=id==='ganita';
-  const source=single?info.guide[stage]:info.guide;
-  if(single||!face.dataset.id||face.dataset.id!==id){
-    face.style.backgroundImage='url("'+source+'")';face.dataset.id=id;
-    face.style.backgroundSize=single?'contain':'200% 200%';
-  }
-  face.style.backgroundPosition=single?'center':(stage%2?'100%':'0%')+' '+(stage>1?'100%':'0%');
+  portrait(id,stage);
  }
  const sample=reduced?stage*4+3.9:Math.floor(t*25)/25;
  if(frame!==sample){
   frame=sample;
   byId('scene').innerHTML=paint(artwork[id],sample);
+  if(tracing)marks.innerHTML=guideMarks(id,sample);
  }
  byId('elapsed').textContent=clock(cursor);
  byId('seek').value=String(cursor);
@@ -639,6 +739,7 @@ function render(){
  entries[chapter].bar.style.width=t/16*100+'%';
 }
 function sync(){
+ document.documentElement.dataset.playing=String(playing);
  const label=playing?'Pause':cursor>=duration?'Replay':'Play';
  byId('play').setAttribute('aria-label',label+' tour');
  byId('label').textContent=label;
@@ -673,8 +774,8 @@ document.addEventListener('keydown',e=>{
 function leave(){wasPlaying=false;jump(cursor,false)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
 window.addEventListener('pagehide',leave);
+motion.addEventListener?.('change',e=>{reduced=e.matches;if(reduced)leave()});
 jump(cursor,playing);
 </script>
 </body>
 </html>
-
