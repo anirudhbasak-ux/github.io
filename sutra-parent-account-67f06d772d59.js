@@ -1,0 +1,999 @@
+import {
+  subjects,
+  readLocal,
+  available,
+  linked,
+  groups,
+  person,
+  connect,
+  disconnect,
+  activate,
+  summary,
+  belongsToLibrary,
+} from './sutra-parent-progress-08429217fae7.js';
+import { createClient, codeFor, startLink } from './sutra-parent-client-96650930e03a.js';
+import { review, choicesFor, plan, applyPlan } from './sutra-parent-sync-9059afabe767.js';
+
+const errors = {
+  unavailable: 'Parent accounts are unavailable right now. You can still use the library on this device.',
+  insecure: 'Use the secure Sutra website to open a parent account.',
+  network:
+    'No response from the account service. Check your connection and review the current account before retrying.',
+  invalid_email: 'Enter a complete email address.',
+  invalid_password: 'Use at least 12 characters and at most 72 UTF-8 bytes.',
+  short_password: 'Your password needs at least 12 characters.',
+  long_password:
+    'Your password exceeds 72 UTF-8 bytes. Shorten it and try again. Some characters take several bytes.',
+  same_password: 'Choose a password that differs from your current one.',
+  invalid_name: 'Use a parent name of up to 32 characters, without contact details.',
+  invalid_nickname: 'Use a short nickname with at least one letter. Leave out phone numbers and personal details.',
+  invalid_band: 'Choose a starting level.',
+  invalid_request: 'Check the details and try again.',
+  invalid_credentials: 'The email or password was not recognised. Check your email confirmation and password.',
+  invalid_link:
+    'This email link is incomplete, expired or already used. Open the newest email, sign in or request a new recovery link.',
+  unauthorized: 'Your session ended. Sign in again to continue.',
+  session_changed: 'The signed-in family changed. Reopen the account to continue.',
+  learners_changed: 'Someone changed the learner list. Open the account again before making changes.',
+  invalid_pair: 'That code is invalid, expired or already used. Request a fresh code in the Sutra app.',
+  rate_limited: 'Too many requests. Please wait a few minutes before trying again.',
+  learner_limit: 'This account already has six learners.',
+  consent_required: 'Confirm each permission before continuing.',
+  learner_not_found: 'This learner has changed. Refresh the account before continuing.',
+  storage: 'This browser cannot save the change. Make space or allow website storage, then try again.',
+  local_data: 'Some local profiles could not be read. Check the library on this device before trying again.',
+  bad_progress: 'A learning record could not be verified. Open the original subject and check its progress.',
+  conflict: 'Another device updated this progress. Review the latest copies before trying again.',
+  changed: 'The browser profiles changed. Review them again before continuing.',
+  bound: 'Disconnect this learner’s old link before choosing new profiles.',
+  notes_consent:
+    'Choose whether to include private writing. A progress-only copy already exists for any subject marked “Notes here”.',
+  nothing_selected: 'Choose at least one subject to copy.',
+  too_large: 'A subject is too large to sync. Try a progress-only backup without private notes.',
+  legacy: 'Open Ganita in the library first to load your earlier records.',
+  forbidden: 'This website cannot access the account service. Return to the official Sutra site.',
+  mismatch: 'The passwords do not match.',
+  choose_profiles: 'Choose an existing profile or a new one for every subject.',
+};
+const e = (value) =>
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+const title = (id) => id[0].toUpperCase() + id.slice(1);
+const bandLabel = {
+  ankur: 'Ankur · Starting out',
+  jigyasu: 'Jigyasu · Exploring',
+  khojkar: 'Khojkar · Going deeper',
+};
+const pictures = {
+  ganita: 'sutra-5f56385599-ganita.jpg',
+  vigyan: 'sutra-ccef8ee132-vigyan.jpg',
+  prakriti: 'sutra-6d0f3dfb3b-prakriti.jpg',
+  ghar: 'sutra-f2135f4925-ghar.jpg',
+  parampara: 'sutra-e6050d04cb-parampara.jpg',
+  itihas: 'sutra-984af7c96a-itihas.jpg',
+};
+const portrait = (id) => `<img alt="" src="./${pictures[id]}" width="52" height="52">`;
+const action = (cmd, label, style = 'link', id = '') =>
+  `<button type="button" class="${style}" data-action="${cmd}" data-id="${e(id)}">${e(label)}</button>`;
+const submit = (text, cls = 'primary') => `<button class="${cls}" type="submit">${e(text)}</button>`;
+const form = (cmd, body) => `<form method="post" data-form="${cmd}" class="form">${body}</form>`;
+const check = (name, label, required = true) =>
+  `<label class="check"><input type="checkbox" name="${name}" ${required ? 'required' : ''}><span>${e(label)}</span></label>`;
+const input = (label, name, type, props = '', value = '') =>
+  `<label>${e(label)}<input name="${name}" type="${type}" value="${e(value)}" required ${props}></label>`;
+const email = () =>
+  input(
+    'Parent email',
+    'email',
+    'email',
+    'autocomplete="username" inputmode="email" autocapitalize="none" maxlength="254"',
+  );
+export function passwordStats(value) {
+  const characters = Array.from(value).length;
+  const bytes = new TextEncoder().encode(value).length;
+  const error =
+    bytes > 72
+      ? 'long_password'
+      : characters < 12
+        ? 'short_password'
+        : !value.trim() || /[\x00\uD800-\uDFFF]/u.test(value)
+          ? 'invalid_password'
+          : '';
+  return { characters, bytes, error };
+}
+const password = (name = 'password', label = 'Password', current = true) => {
+  const id = 'secret-' + name;
+  const hint = !current && name === 'password';
+  return `<div class="password-field">
+    <label for="${id}">${e(label)}</label>
+    <div class="password-entry">
+      <input id="${id}" name="${name}" type="password" required autocapitalize="none" spellcheck="false" autocomplete="${current ? 'current-password' : 'new-password'}" ${hint ? 'aria-describedby="password-guide password-count"' : ''}>
+      <button type="button" data-reveal="${id}" aria-controls="${id}" aria-label="Show ${e(label.toLowerCase())}">Show</button>
+    </div>
+    ${hint ? `<small id="password-guide">Use at least 12 characters and up to 72 UTF-8 bytes. Some characters use more than one byte.</small><small id="password-count" hidden></small>` : ''}
+  </div>`;
+};
+const newPasswords = () =>
+  password('password', 'New password', false) + password('repeat', 'Confirm new password', false);
+const parent = (name) => input('Parent name', 'name', 'text', 'maxlength="32" autocomplete="given-name"', name);
+const intro = (tag, heading, copy) =>
+  `<div class="intro"><p class="eyebrow">${e(tag)}</p><h1 tabindex="-1">${e(heading)}</h1>${copy ? `<p>${e(copy)}</p>` : ''}</div>`;
+const privacyText = `<div class="privacy-copy">
+<p>Children can use the library without an account. A parent or guardian decides whether to save family information online. Sutra uses no advertising or analytics in this portal.</p>
+<h2>What you choose to save</h2>
+<p>Your account stores your name, email and consent. Adding a learner saves their nickname and starting level. Leave children’s full names, contact details and schools out of profiles and notes.</p>
+<p>You choose which subjects to sync. Progress can include activities, scores, practice dates and maths lab work. Written journal entries, family stories and sightings stay local unless you separately agree to include them in a transfer.</p>
+<h2>Where information goes</h2>
+<p>A Cloudflare Worker handles requests to the account API. Supabase Auth manages sign-in, confirmation and password recovery. The account service uses a Supabase PostgreSQL database in Mumbai for family details and selected backups.</p>
+<p>Service providers process technical details such as your IP address to deliver requests and protect accounts. A confirmation or recovery link may send a temporary code to the website host. Keep those links private. A browser cookie or a session key in this tab keeps you signed in.</p>
+<h2>Shared devices</h2>
+<p>Approve only devices you trust. A paired app can access your learners and saved progress. Use Mobile devices to disconnect linked apps. Sign out after managing your account. Anyone using this browser profile can still see local work.</p>
+<h2>Delete data or get help</h2>
+<p>Open a learner’s Edit screen to delete their online records. For the whole family, choose Account settings, Manage account and Delete account. Delete local copies separately in each subject’s Parents area on each device.</p>
+<p>For privacy or deletion help, email <a href="mailto:anirudh@sutra.school">anirudh@sutra.school</a>. Leave out children’s details, passwords and codes.</p>
+</div>`;
+const details = action('privacy', 'How family information is used', 'link privacy-button');
+const auth = (heading, body) => `<div class="auth">
+<aside class="art"><div class="stack"><p class="eyebrow">Six subjects · One family</p><h2>Pick up where you left off.</h2><p>Keep a separate trail for each learner and choose which discoveries travel with you.</p></div></aside>
+<section class="card stack"><p class="eyebrow">Sutra for parents</p><h1 tabindex="-1">${e(heading)}</h1>${body}</section></div>`;
+const narrow = (heading, body, back = 'home', caption = 'Your family') =>
+  `<div class="narrow">${action(back, '← Back', 'back')}<section class="card stack"><p class="eyebrow">${e(caption)}</p><h1 tabindex="-1">${e(heading)}</h1>${body}</section></div>`;
+const states = {
+  same: 'Up to date',
+  notes: 'Notes here',
+  account: 'In account',
+  browser: 'In browser',
+  empty: 'Ready to begin',
+  different: 'Copies differ',
+};
+const labels = { push: 'Save to account', pull: 'Load in browser', hold: 'Leave as is' };
+const dateText = (p) => (p?.days?.length ? String(p.days.at(-1)) : '');
+const names = (items) => items.map((item) => title(item.id || item)).join(', ');
+function stats(label, id, p) {
+  const day = dateText(p);
+  return `<div class="stat"><b>${e(label)}</b>${e(summary(id, p))}${day ? `<small>Last active ${e(day)}</small>` : ''}</div>`;
+}
+function rows(view) {
+  return subjects
+    .map((id) => {
+      const r = view.rows[id],
+        actions = choicesFor(r.state);
+      const choice = actions.length
+        ? `<label><span class="hint">Copy ${title(id)}</span><select name="${id}">${['hold', ...actions].map((k) => `<option value="${k}">${labels[k]}</option>`).join('')}</select></label>`
+        : '<span class="hint">No action needed</span>';
+      return `<div class="record" data-state="${r.state}"><div class="identity">${portrait(id)}<div><h3>${title(id)}</h3><p class="state">${states[r.state]}</p></div></div>${stats('Browser · ' + r.nickname, id, r.own)}${stats('Account', id, r.data)}${choice}</div>`;
+    })
+    .join('');
+}
+export function mount(win, doc, client, storage) {
+  const view = doc.getElementById('view'),
+    error = doc.getElementById('error'),
+    notice = doc.getElementById('notice');
+  const logout = doc.getElementById('signout');
+  let family = null,
+    code = '',
+    token = null,
+    privacyReturn = '',
+    snapshot = null,
+    learner = null,
+    comparison = null,
+    proposal = null,
+    busy = false,
+    screen = '';
+  function clearMessages() {
+    for (const target of [notice, error]) {
+      target.hidden = true;
+      target.textContent = '';
+    }
+  }
+  function message(text, bad = false) {
+    const target = bad ? error : notice;
+    target.textContent = text;
+    target.hidden = false;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'nearest' });
+  }
+  function render(name, html) {
+    screen = name;
+    clearMessages();
+    view.innerHTML = html;
+    logout.hidden = !family;
+    const h = view.querySelector('h1');
+    doc.title = (h?.textContent || 'Parent account') + ' · Sutra';
+    h?.focus({ preventScroll: true });
+    win.scrollTo(0, 0);
+  }
+  function clearAccount() {
+    family = null;
+    learner = null;
+    snapshot = null;
+    comparison = null;
+    proposal = null;
+    token = null;
+  }
+  function signIn() {
+    clearAccount();
+    render(
+      'login',
+      auth(
+        'Sign in',
+        `${code ? '<p class="fine">Sign in before checking the link code from your mobile app.</p>' : ''}${form('login', email() + password() + submit('Sign in'))}
+      <div class="row">${action('forgot', 'Forgot password?')}</div>
+      <div class="stack line"><p>First visit?</p>${action('signup', 'Create a parent account', 'soft')}</div>`,
+      ),
+    );
+  }
+  function signup() {
+    render(
+      'signup',
+      auth(
+        'Create an account',
+        form(
+          'signup',
+          parent('') +
+            email() +
+            password('password', 'Password', false) +
+            details +
+            check(
+              'consent',
+              'I am a parent or guardian. I agree to save my account and each learner’s nickname and level. I’ll choose separately what progress to sync.',
+            ) +
+            submit('Create account'),
+        ) + action('login', 'I already have an account'),
+      ),
+    );
+  }
+  function forgot() {
+    render(
+      'forgot',
+      auth(
+        'Reset your password',
+        '<p>Enter your parent email to request a recovery link.</p>' +
+          form('forgot', email() + submit('Send recovery link')) +
+          action('login', 'Back to sign in'),
+      ),
+    );
+  }
+  function mailbox(type) {
+    const reset = type === 'forgot';
+    render(
+      'mail',
+      auth(
+        'Check your email',
+        `<p>${reset ? 'If an account matches, a recovery link will arrive shortly.' : 'Look for a confirmation link in your inbox. If you already have an account, sign in or reset your password.'}</p>
+      <p>Check the spam folder too. For your security, open the link yourself and keep it private.</p>${action('login', 'Back to sign in', 'primary')}${action('forgot', 'Request a recovery link')}`,
+      ),
+    );
+  }
+  function confirmLink(params) {
+    token = params;
+    // The service binds each generated flow to its purpose and checks that binding on exchange.
+    const reset = params.type === 'recovery' || params.flow?.startsWith('1');
+    render(
+      'confirm',
+      auth(
+        reset ? 'Recover your account' : 'Confirm your email',
+        `<p>${reset ? 'Continue to choose a new password.' : 'Confirm the parent email you used to create your account.'} Only continue if you requested this link. If someone forwarded it to you, close this page.</p>${form('confirm', submit(reset ? 'Continue to reset' : 'Confirm my email'))}${action('login', 'Cancel and sign in')}`,
+      ),
+    );
+  }
+  function reset() {
+    render(
+      'reset',
+      auth(
+        'Set a new password',
+        form('reset', newPasswords() + submit('Save new password')) +
+          action('forgot', 'Request a fresh recovery link') +
+          action('login', 'Cancel'),
+      ),
+    );
+  }
+  function getLocal() {
+    if (!storage) throw Error('storage');
+    try {
+      return readLocal(storage);
+    } catch (err) {
+      if (err instanceof SyntaxError) throw Error('local_data');
+      throw err;
+    }
+  }
+  function household() {
+    if (!family) return signIn();
+    comparison = null;
+    proposal = null;
+    learner = null;
+    let issue = '';
+    try {
+      snapshot = getLocal();
+    } catch (err) {
+      snapshot = null;
+      issue = errors[err.message] || errors.storage;
+    }
+    const cards = family.learners
+      .map((l, i) => {
+        const paired = snapshot && linked(snapshot, family.id, l.id);
+        const stale = snapshot?.bindings.some((b) => b.family === family.id && b.learner === l.id) && !paired;
+        const active = paired && subjects.every((id) => snapshot.books[id].active === paired[id]);
+        const duplicates = family.learners.filter((x) => x.nickname === l.nickname).length > 1;
+        return `<article class="panel stack"><div class="row"><div class="identity"><span class="avatar" aria-hidden="true">${e(Array.from(l.nickname)[0].toUpperCase())}</span><div><h3>${e(l.nickname)}${duplicates ? ' · ' + (i + 1) : ''}</h3><p class="kind">${bandLabel[l.band]}</p></div></div>${action('edit', 'Edit', 'link', l.id)}</div>
+        <p>${active ? 'Selected across all six apps in this browser.' : paired ? 'Linked to six profiles in this browser.' : stale ? 'A browser profile changed. Disconnect the old link to choose again.' : 'Choose existing profiles or make a fresh set in this browser.'}</p>
+        ${
+          paired
+            ? `<div class="buttons">${action('review', 'Review progress', 'primary', l.id)}${action('learn', 'Open library', 'outline', l.id)}</div>`
+            : snapshot
+              ? action(
+                  stale ? 'unlink' : 'connect',
+                  stale ? 'Disconnect old link' : 'Choose browser profiles',
+                  'primary',
+                  l.id,
+                )
+              : ''
+        }</article>`;
+      })
+      .join('');
+    const start = family.learners.length === 0;
+    render(
+      'home',
+      `<div class="area">
+      <section class="banner"><div class="intro"><p class="eyebrow">Parent account</p><h1 tabindex="-1">${e(family.name)}’s family</h1>
+      <p>Choose a learner to back up progress or bring it to this browser. Sync happens only when you confirm.</p></div></section>
+      ${code ? `<div class="panel row"><p>A mobile app is waiting for you to check its code.</p>${action('pair', 'Check code', 'primary')}</div>` : ''}
+      <section class="stack"><div class="head"><h2>Learners</h2>${!start && family.learners.length < 6 ? action('new', '+ Add learner', 'outline') : ''}</div>
+      ${
+        start
+          ? `<div class="card stack"><h2>Add your first learner</h2><div class="tiles" aria-hidden="true">${subjects.map(portrait).join('')}</div>
+      <p>Choose a nickname and a starting level. You can connect progress from this browser or a linked phone later.</p><div class="buttons">${action('new', 'Add a learner', 'primary')}</div></div>`
+          : `<div class="grid">${cards}</div>`
+      }
+      ${issue ? `<p role="alert">${e(issue)} ${action('home', 'Try again')}</p>` : ''}
+      <p class="hint">People sharing this browser can switch profiles. Sign out of your parent account when you finish.</p></section>
+      <div class="grid"><article class="panel stack"><h3>Mobile devices</h3><p>Connect a Sutra app using a code from your phone or tablet.</p><div class="buttons">${action('pair', 'Link a device', 'outline')}${action('revoke', 'Disconnect devices')}</div></article>
+      <article class="panel stack"><h3>Account settings</h3><p>${e(family.email)}</p><div class="buttons">${action('settings', 'Manage account', 'outline')}${action('change', 'Change password')}</div></article></div>
+    </div>`,
+    );
+  }
+  function dashboard(data) {
+    if (!data.family) throw Error('unauthorized');
+    family = data.family;
+    if (code) pair();
+    else household();
+  }
+  function settings() {
+    render(
+      'settings',
+      narrow(
+        'Account settings',
+        `<p>${e(family.email)}</p>${form('rename', parent(family.name) + submit('Save parent name'))}
+      <div class="line stack">${action('change', 'Change password', 'soft')}${action('revoke', 'Disconnect all mobile apps', 'soft')}${action('erase', 'Delete account', 'destructive')}</div>`,
+      ),
+    );
+  }
+  function change() {
+    render(
+      'change',
+      narrow(
+        'Change password',
+        '<p>Changing your password signs you out on every device.</p>' +
+          form(
+            'password',
+            password('currentPassword', 'Current password') + newPasswords() + submit('Change password'),
+          ),
+      ),
+    );
+  }
+  function erase() {
+    render(
+      'erase',
+      narrow(
+        'Delete your account?',
+        `<p>${e(family.email)}</p><p class="caution">This removes all learners and their saved progress from the online account. It ends linked sessions. Browser and mobile profiles remain on each device.</p>${form('delete', password() + check('consent', 'I understand that I cannot undo this deletion in the portal.') + submit('Delete my account', 'danger'))}`,
+        'settings',
+      ),
+    );
+  }
+  function revoke() {
+    render(
+      'revoke',
+      narrow(
+        'Disconnect mobile apps?',
+        `<p>Every paired app will need a fresh code to sync again. Saved work stays on each device and in this account.</p>${form('revoke', submit('Disconnect all mobile apps', 'danger'))}`,
+      ),
+    );
+  }
+  function pair() {
+    const pretty = code ? code.slice(0, 5) + '-' + code.slice(5) : '';
+    render(
+      'pair',
+      narrow(
+        'Link a mobile app',
+        `<p>In your Sutra app, open the parent area and request a link code. Codes last five minutes. Check all ten characters before approving.</p>
+      ${form(
+        'pair',
+        input(
+          'Code shown in the app',
+          'code',
+          'text',
+          'class="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11" placeholder="ABCDE-12345"',
+          pretty,
+        ) +
+          '<p class="caution">This device will have access to all learners and their backed-up progress. Approve only a code you requested on a device you trust.</p>' +
+          check('consent', 'The code matches my device and I approve this connection.') +
+          submit('Approve device'),
+      )}
+      ${action('dismiss-pair', 'Cancel linking')}`,
+      ),
+    );
+  }
+  function edit() {
+    const person = learner;
+    render(
+      'edit',
+      narrow(
+        person ? 'Edit learner' : 'Add a learner',
+        `
+      <p>Use a nickname without a full name, school or contact details.</p>
+      ${form(
+        'learner',
+        input('Learner nickname', 'nickname', 'text', 'maxlength="22" autocomplete="off"', person?.nickname) +
+          `<label>Starting level<select name="band">${Object.keys(bandLabel)
+            .map(
+              (b) =>
+                `<option value="${b}" ${b === (person?.band || 'jigyasu') ? 'selected' : ''}>${bandLabel[b]}</option>`,
+            )
+            .join('')}</select></label>` +
+          '<p class="hint">The level applies to new profiles. Existing browser names, levels and saved work stay unchanged.</p>' +
+          submit(person ? 'Save learner' : 'Add learner'),
+      )}
+      ${person ? `<div class="line buttons">${snapshot?.bindings.some((b) => b.family === family.id && b.learner === person.id) ? action('unlink', 'Disconnect browser', 'link', person.id) : ''}${action('remove', 'Delete learner', 'destructive', person.id)}</div>` : ''}`,
+      ),
+    );
+  }
+  const profileName = (p, id, index) => p.name + ' · ' + summary(id, p) + ' · Profile ' + (index + 1);
+  function connectView() {
+    snapshot = getLocal();
+    const availableGroups = groups(snapshot);
+    const options = subjects
+      .map((id) => {
+        const profiles = available(snapshot, id);
+        return `<label>${title(id)}<select name="${id}" required>
+        ${profiles.length ? '<option disabled selected value="">Choose a profile</option>' : ''}
+        <option value="fresh">Create new profile</option>
+        ${profiles.map((p, i) => `<option value="${i}">${e(profileName(p, id, i))}</option>`).join('')}
+      </select></label>`;
+      })
+      .join('');
+    const existing = availableGroups
+      .map(
+        (group, i) => `<div class="panel stack">
+      <h3>Browser group ${i + 1}</h3>${subjects.map((id) => `<div class="row"><strong>${title(id)}</strong><span>${e(person(snapshot, group, id).name)}</span></div>`).join('')}
+      ${action('group', 'Review this group', 'outline', i)}</div>`,
+      )
+      .join('');
+    render(
+      'connect',
+      `<div class="narrow stack">${action('home', '← All learners', 'back')}
+      ${intro(learner.nickname, 'Choose browser profiles', 'Only link profiles that belong to this learner. Connecting profiles changes who is selected for all six apps in this browser. No activity is uploaded.')}
+      ${existing}
+      <section class="card stack"><h2>${existing ? 'Or choose separately' : 'A profile for each subject'}</h2>
+      <p>Profiles already linked to someone else stay separate. Create new ones to load progress from another device.</p>
+      ${form('connect', '<div class="choice-grid">' + options + '</div>' + submit('Review profiles'))}
+      ${action('fresh', 'Use six new profiles', 'soft')}</section></div>`,
+    );
+  }
+  let selected = null;
+  function confirmProfiles(ids) {
+    if (!ids) throw Error('changed');
+    selected = ids;
+    render(
+      'confirm-profiles',
+      narrow(
+        'Check the six profiles',
+        `<p>Close other Sutra tabs before connecting. This selects these profiles for ${e(learner.nickname)}. No learning records leave this browser.</p>
+      ${subjects
+        .map((id) => {
+          const p = ids[id] && person(snapshot, ids, id);
+          return `<div class="line"><div class="row"><strong>${title(id)}</strong><span>${p ? e(p.name) : 'New · ' + e(learner.nickname)}</span></div>
+        ${p ? `<small>${e(summary(id, p))} · Profile ${snapshot.books[id][id === 'ganita' ? 'profiles' : 'people'].indexOf(p) + 1}</small>` : ''}</div>`;
+        })
+        .join('')}
+      ${form('connect-now', check('consent', 'All six profiles belong to this learner.') + submit('Connect browser profiles'))}`,
+        'connect',
+        learner.nickname,
+      ),
+    );
+  }
+  function unlink() {
+    render(
+      'unlink',
+      narrow(
+        'Disconnect this browser?',
+        `<p>${e(learner.nickname)}’s local profiles and saved work stay in the library. Future transfers need a new connection. This keeps the account and its online progress intact.</p>${form('unlink', submit('Disconnect browser'))}`,
+      ),
+    );
+  }
+  function remove() {
+    render(
+      'remove',
+      narrow(
+        'Delete this learner?',
+        `<p class="caution">Deleting ${e(learner.nickname)} removes their online progress in all six subjects. Browser and app profiles stay on each device.</p>${form('remove', check('consent', 'I understand that the online records cannot be recovered.') + submit('Delete learner', 'danger'))}`,
+      ),
+    );
+  }
+  function compareScreen() {
+    if (!comparison) throw Error('changed');
+    const { rows: values } = comparison;
+    const choices = subjects.filter((id) => choicesFor(values[id].state).length);
+    const upload = subjects.some((id) => values[id].state === 'browser');
+    const download = subjects.some((id) => values[id].state === 'account');
+    const notes = choices.some((id) => id !== 'ganita' && choicesFor(values[id].state).includes('push'));
+    const different = subjects.some((id) => values[id].state === 'different');
+    const bulk =
+      (upload ? action('all-up', 'Select browser-only work', 'soft') : '') +
+      (download ? action('all-down', 'Select account-only work', 'soft') : '');
+    const table = `${bulk ? `<div class="buttons">${bulk}${action('clear', 'Clear choices')}</div>` : ''}
+      <div>${rows(comparison)}</div>
+      ${
+        choices.length
+          ? `${notes ? check('notes', 'Include private journal words, family stories and sightings in the subjects I save. Leave unchecked to keep this writing here.', false) : ''}
+      <div class="buttons">${submit('Review changes')}${action('home', 'Cancel')}</div>`
+          : '<p>No changes are needed. Return after completing an activity.</p>'
+      }`;
+    render(
+      'review',
+      `${action('home', '← All learners', 'back')}
+      ${intro(learner.nickname, 'Review progress', 'Choose what to copy for each subject. If both copies differ, pick the one to keep. You can leave any subject unchanged.')}
+      <section class="card stack">${different ? '<p class="caution">Matching activity totals can hide different answers, starting levels or notes. Review both devices before replacing work.</p>' : ''}
+      <div class="row"><h2>Six subjects</h2>${action('refresh', 'Refresh copies')}</div>${form('review', table)}
+      <p class="hint">A browser backup stays here if you load over existing work. Close other Sutra tabs before applying changes. Sync includes levels, activity dates, scores and maths lab work.</p>
+      <div class="buttons">${action('learn', 'Open this learner’s library', 'soft', learner.id)}${action('unlink', 'Disconnect browser', 'link', learner.id)}</div></section>`,
+    );
+  }
+  function preview(formData) {
+    const notes = formData.has('notes') && subjects.some((id) => id !== 'ganita' && formData.get(id) === 'push');
+    proposal = plan(comparison, Object.fromEntries(formData), notes);
+    const { pushes, pulls, replace } = proposal;
+    const fields = [];
+    if (pushes.length) {
+      fields.push(
+        `<div class="stack"><h3>Save to account</h3><p>${names(pushes)}</p>${check('consent', 'I agree to save this learner’s selected progress online, including levels, activity dates, scores and maths lab work. Linked devices can access it.')}</div>`,
+      );
+      if (notes)
+        fields.push(
+          check(
+            'include',
+            'I also agree to share journal text, family stories and sightings from these subjects with the account and its linked devices.',
+          ),
+        );
+      else if (pushes.some((x) => x.id !== 'ganita'))
+        fields.push(
+          '<p class="fine">Private journal words will be left out. Synced entries will record that the activity was completed.</p>',
+        );
+      if (replace.length)
+        fields.push(
+          `<p class="caution">Existing online copies will be replaced for ${names(replace)}. Older online entries and notes that are missing from your upload will be lost.</p>` +
+            check('replace', 'I have checked the online copies and agree to replace them.'),
+        );
+    }
+    if (pulls.length)
+      fields.push(`<div class="stack"><h3>Load into this browser</h3><p>${names(pulls)}</p>
+      <p>Anyone using this browser can see the downloaded work. Earlier browser work will remain in separate local profiles marked “backup”.</p>
+      ${check('download', 'I agree to store the selected account progress here.')}</div>`);
+    render(
+      'preview',
+      narrow(
+        'Check your changes',
+        form('apply', fields.join('') + submit('Apply selected changes')),
+        'compare',
+        learner.nickname,
+      ),
+    );
+  }
+  function showIssue(err) {
+    const code = err?.message;
+    const recovering = screen === 'reset';
+    if (['unauthorized', 'session_changed', 'learners_changed', 'learner_not_found'].includes(code)) {
+      if (code === 'unauthorized') client.clear();
+      signIn();
+    } else if (code === 'invalid_link') {
+      token = null;
+      signIn();
+    } else if (screen === 'preview' && proposal) {
+      household();
+    }
+    let explanation = Object.hasOwn(errors, code)
+      ? errors[code]
+      : err?.name === 'QuotaExceededError' || err?.name === 'SecurityError'
+        ? errors.storage
+        : errors.unavailable;
+    if (code === 'forbidden' && doc.getElementById('internal-test'))
+      explanation = 'The account trial is limited to the project owner. You can still learn without signing in.';
+    if (err?.sent)
+      explanation =
+        err.sent +
+        (err.sent === 1 ? ' subject was' : ' subjects were') +
+        ' saved before this stopped. Review each subject. ' +
+        explanation;
+    if (recovering && ['invalid_password', 'unauthorized', 'invalid_link', 'unavailable'].includes(code))
+      explanation += ' If the recovery link no longer works, request a fresh one.';
+    message(explanation, true);
+  }
+  async function handle(cmd, id = '', data = null) {
+    if (busy) return;
+    if (cmd === 'privacy' && doc.getElementById('privacy-dialog')?.showModal) {
+      const dialog = doc.getElementById('privacy-dialog');
+      doc.getElementById('privacy-body').innerHTML = privacyText;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      doc.getElementById('privacy-title').focus({ preventScroll: true });
+      return;
+    }
+    busy = true;
+    clearMessages();
+    view.setAttribute('aria-busy', 'true');
+    logout.disabled = true;
+    const old = view.querySelectorAll('button:not(:disabled)');
+    for (const button of old) button.disabled = true;
+    try {
+      const field = (k) => String(data?.get(k) || '');
+      const post = client.request;
+      if (data && ['login', 'signup', 'password', 'reset', 'delete'].includes(cmd)) {
+        for (const name of cmd === 'password' ? ['currentPassword', 'password'] : ['password']) {
+          const { error } = passwordStats(field(name));
+          if (error) throw Error(error);
+        }
+        if (cmd === 'password' && field('password') === field('currentPassword')) throw Error('same_password');
+      }
+      const agree = () => {
+        if (!data?.has('consent')) throw Error('consent_required');
+      };
+      if (id !== '' && cmd !== 'group') {
+        learner = family?.learners.find((x) => x.id === id);
+        if (!learner) throw Error('learners_changed');
+      }
+      if (!data) {
+        switch (cmd) {
+          case 'login':
+            if (screen === 'reset') {
+              await post('/logout', {});
+            }
+            return signIn();
+          case 'signup':
+            return signup();
+          case 'forgot':
+            if (screen === 'reset') await post('/logout', {});
+            return forgot();
+          case 'privacy':
+            if (screen !== 'privacy') privacyReturn = screen;
+            return render('privacy', narrow('Account privacy', privacyText, 'back', 'For parents'));
+          case 'back':
+            if (token) return confirmLink(token);
+            if (privacyReturn === 'reset') return reset();
+            if (privacyReturn === 'signup') return signup();
+            if (privacyReturn === 'forgot') return forgot();
+            return family ? household() : signIn();
+          case 'logout':
+            try {
+              await post('/logout', {});
+            } catch (err) {
+              if (!client.cross) throw err;
+              client.clear();
+              code = '';
+              signIn();
+              message('Signed out in this tab. The service could not confirm session expiry.', true);
+              return;
+            }
+            code = '';
+            signIn();
+            return message('Signed out. Browser profiles stay on this device.');
+          case 'home':
+            return household();
+          case 'settings':
+            return settings();
+          case 'change':
+            return change();
+          case 'erase':
+            return erase();
+          case 'pair':
+            return pair();
+          case 'dismiss-pair':
+            code = '';
+            return household();
+          case 'revoke':
+            return revoke();
+          case 'new':
+            learner = null;
+            return edit();
+          case 'edit':
+            return edit();
+          case 'connect':
+            return connectView();
+          case 'fresh':
+            return confirmProfiles(Object.fromEntries(subjects.map((x) => [x, null])));
+          case 'group':
+            return confirmProfiles(groups(snapshot)[Number(id)]);
+          case 'unlink':
+            return unlink();
+          case 'remove':
+            return remove();
+          case 'learn': {
+            await client.check(family);
+            const link = linked(snapshot, family.id, learner.id);
+            if (!link) throw Error('changed');
+            activate(storage, snapshot, link);
+            win.location.assign('./library.html');
+            return;
+          }
+          case 'review':
+          case 'refresh':
+            snapshot = getLocal();
+            comparison = await review(client, storage, snapshot, family, learner);
+            return compareScreen();
+          case 'compare':
+            return compareScreen();
+          case 'all-up':
+          case 'all-down':
+          case 'clear': {
+            for (const select of view.querySelectorAll('select')) {
+              const state = comparison.rows[select.name].state;
+              if (cmd === 'clear') select.value = 'hold';
+              if (cmd === 'all-up' && state === 'browser') select.value = 'push';
+              if (cmd === 'all-down' && state === 'account') select.value = 'pull';
+            }
+            return;
+          }
+        }
+      }
+      if (cmd === 'login')
+        return dashboard(await post('/login', { email: field('email').trim(), password: field('password') }));
+      if (cmd === 'signup' || cmd === 'forgot') {
+        const body = { email: field('email').trim() };
+        if (cmd === 'signup') {
+          agree();
+          Object.assign(body, { name: field('name').trim(), password: field('password'), consent: true });
+        }
+        if (!(await post('/' + cmd, body)).checkEmail) throw Error('unavailable');
+        return mailbox(cmd);
+      }
+      if (cmd === 'confirm') {
+        if (!token) throw Error('invalid_link');
+        const result = await post('/confirm', token);
+        token = null;
+        return result.reset ? reset() : dashboard(result);
+      }
+      if (cmd === 'password' || cmd === 'reset') {
+        const password = field('password');
+        if (field('repeat') !== password) throw Error('mismatch');
+        const body = { password };
+        if (cmd === 'password') {
+          await client.check(family);
+          body.currentPassword = field('currentPassword');
+        }
+        await post('/' + cmd, body);
+        signIn();
+        return message('Password saved. Sign in with the new password.');
+      }
+      if (!family) throw Error('unauthorized');
+      if (cmd === 'review') return preview(data);
+      if (cmd === 'apply') {
+        if (!proposal || proposal.view !== comparison) throw Error('changed');
+        if (proposal.pulls.length && !data.has('download')) throw Error('consent_required');
+        const result = await applyPlan(client, storage, proposal, {
+          progress: data.has('consent'),
+          notes: data.has('include'),
+          replace: data.has('replace'),
+          download: data.has('download'),
+        });
+        household();
+        return message(
+          'Progress updated. ' +
+            result.sent +
+            ' saved to the account and ' +
+            result.received +
+            ' loaded here.' +
+            (result.backups.length
+              ? ' Earlier browser work is saved in backup profiles for ' + names(result.backups) + '.'
+              : ''),
+        );
+      }
+      if (cmd === 'connect') {
+        const selected = {};
+        for (const subject of subjects) {
+          const value = field(subject);
+          if (value === 'fresh') selected[subject] = null;
+          else if (/^\d+$/.test(value) && available(snapshot, subject)[Number(value)])
+            selected[subject] = available(snapshot, subject)[Number(value)].id;
+          else throw Error('choose_profiles');
+        }
+        return confirmProfiles(selected);
+      }
+      await client.check(family);
+      if (cmd === 'connect-now') {
+        agree();
+        snapshot = connect(storage, snapshot, family.id, learner, selected);
+        selected = null;
+        household();
+        return message('Profiles connected. Use Review progress to choose what to copy.');
+      }
+      if (cmd === 'unlink') {
+        snapshot = disconnect(storage, snapshot, family.id, learner.id);
+        household();
+        return message('Disconnected. Browser profiles and online progress are unchanged.');
+      }
+      if (cmd === 'pair') {
+        agree();
+        const entered = codeFor(field('code'));
+        if (!(await post('/pair/approve', { code: entered })).approved) throw Error('invalid_pair');
+        code = '';
+        household();
+        return message(
+          'Approved. Return to the app to finish linking.' +
+            (family.learners.length ? '' : ' Add a learner here to sync their work.'),
+        );
+      }
+      if (cmd === 'revoke') {
+        await post('/pair/revoke', {});
+        household();
+        return message('Disconnected all linked mobile apps.');
+      }
+      if (cmd === 'rename') {
+        family = (await post('/rename', { name: field('name').trim() })).family;
+        household();
+        return message('Parent name saved.');
+      }
+      if (cmd === 'learner') {
+        const details = { nickname: field('nickname').trim(), band: field('band') };
+        const editing = !!learner;
+        if (editing) details.id = learner.id;
+        family = (await post('/learners', details)).family;
+        household();
+        return message(
+          editing
+            ? 'Account details updated. Local profiles keep their own settings.'
+            : 'Learner added. Choose browser profiles or link a mobile app to sync.',
+        );
+      }
+      if (cmd === 'remove' || cmd === 'delete') {
+        agree();
+        const familyId = family.id;
+        const result = await post(
+          cmd === 'delete' ? '/delete' : '/learners/delete',
+          cmd === 'delete' ? { password: field('password') } : { id: learner.id },
+        );
+        let cleanup = false;
+        try {
+          disconnect(storage, getLocal(), familyId, cmd === 'delete' ? null : learner.id);
+        } catch {
+          cleanup = true;
+        }
+        if (cmd === 'delete') {
+          code = '';
+          signIn();
+        } else {
+          family = result.family;
+          household();
+        }
+        return message(
+          (cmd === 'delete' ? 'Account' : 'Learner') +
+            ' deleted. Local work remains on this device.' +
+            (cleanup ? ' Some local links could not be cleared.' : ''),
+          cleanup,
+        );
+      }
+      throw Error('invalid_request');
+    } catch (err) {
+      showIssue(err);
+    } finally {
+      busy = false;
+      view.setAttribute('aria-busy', 'false');
+      logout.disabled = false;
+      for (const b of old) b.disabled = false;
+    }
+  }
+  doc.addEventListener('click', (event) => {
+    if (event.target.closest?.('[data-close-privacy]')) {
+      doc.getElementById('privacy-dialog').close();
+      return;
+    }
+    const reveal = event.target.closest?.('button[data-reveal]');
+    if (reveal) {
+      const field = doc.getElementById(reveal.dataset.reveal);
+      const show = field.type === 'password';
+      field.type = show ? 'text' : 'password';
+      reveal.textContent = show ? 'Hide' : 'Show';
+      reveal.setAttribute('aria-label', reveal.textContent + ' ' + field.labels[0].textContent.toLowerCase());
+      return;
+    }
+    const button = event.target.closest?.('button[data-action]');
+    if (button) {
+      event.preventDefault();
+      void handle(button.dataset.action, button.dataset.id);
+    }
+  });
+  doc.addEventListener('input', (event) => {
+    const field = event.target;
+    if (!field.id?.startsWith('secret-')) return;
+    const { bytes, characters } = passwordStats(field.value);
+    const tooLong = bytes > 72;
+    field.setAttribute('aria-invalid', String(tooLong));
+    if (field.name === 'password') {
+      const count = doc.getElementById('password-count');
+      if (count) {
+        count.hidden = !field.value;
+        count.textContent =
+          characters +
+          (characters === 1 ? ' character' : ' characters') +
+          ' · ' +
+          bytes +
+          ' of 72 bytes' +
+          (tooLong ? ' · Shorten this password' : '');
+        count.classList.toggle('too-long', tooLong);
+      }
+    }
+  });
+  doc.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const f = event.target;
+    if (f.dataset.form) void handle(f.dataset.form, '', new FormData(f));
+  });
+  win.addEventListener('storage', (event) => {
+    if (
+      family &&
+      belongsToLibrary(event.key) &&
+      !busy &&
+      ['confirm-profiles', 'review', 'connect', 'preview', 'home'].includes(screen)
+    ) {
+      household();
+      message('Browser work changed in another tab. Check the learner and review again.', true);
+    }
+  });
+  win.addEventListener('pageshow', (event) => {
+    if (event.persisted) win.location.reload();
+  });
+  async function initialise() {
+    try {
+      const link = startLink(win.location, win.history);
+      if (link.params) return confirmLink(link.params);
+      code = link.code || '';
+      if (link.action === 'privacy')
+        return render('privacy', narrow('Account privacy', privacyText, 'back', 'For parents'));
+      const data = await client.request('/me');
+      if (data.family) {
+        family = data.family;
+        if (link.action === 'pair') pair();
+        else household();
+      } else if (link.action === 'signup') signup();
+      else if (link.action === 'forgot') forgot();
+      else signIn();
+    } catch (err) {
+      signIn();
+      showIssue(err);
+    } finally {
+      view.setAttribute('aria-busy', 'false');
+    }
+  }
+  return { initialise, handle, screen: () => screen };
+}
+if (typeof document !== 'undefined') {
+  const safeStorage = (type) => {
+    try {
+      return window[type];
+    } catch {
+      return null;
+    }
+  };
+  try {
+    const client = createClient({
+      origin: document.querySelector('meta[name="sutra-api-origin"]').content,
+      web: location.origin,
+      send: window.fetch.bind(window),
+      session: safeStorage('sessionStorage'),
+    });
+    mount(window, document, client, safeStorage('localStorage')).initialise();
+  } catch {
+    document.getElementById('initial').textContent = errors.insecure;
+    document.getElementById('view').setAttribute('aria-busy', 'false');
+  }
+}
