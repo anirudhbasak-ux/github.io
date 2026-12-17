@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#040f24">
+<title>Sutra · A little more</title>
+<link rel="icon" href="./sutra-icon.png">
+<style>
+@font-face{font-family:DM;src:url('./sutra-20ccb90498-DMSans_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url('./sutra-b3ee9c6f27-DMSans_600SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:DM;src:url('./sutra-3764a2ce62-DMSans_700Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffcb79;--mint:#88ead2;--muted:#bdcce1;--line:#294565;--ink:#fdfaf1}
+body{margin:0;background:radial-gradient(ellipse at 75% 0,#163354,transparent 59%),#040f24;color:var(--ink);min-height:100vh;font:16px/1.48 DM,"DM Sans",system-ui,sans-serif}
+header,main,footer{width:min(1040px,91%);margin:auto}
+header,footer,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{padding:14px 0;border-bottom:1px solid #ffffff25}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:28px;letter-spacing:-1px}
+small,footer,p{color:var(--muted)}
+small,footer{font-size:14px}
+footer{padding:22px 0 38px;border-top:1px solid #ffffff25;margin-top:34px}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{font:inherit;text-align:left;color:inherit;background:transparent;border:0;min-height:44px;padding:0;font-weight:600}
+button:not(:disabled):hover,summary:hover{color:var(--gold)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,p{margin:0}
+h1,h2,strong{font-weight:700;letter-spacing:-.04em;line-height:1.1}
+h1{font-size:clamp(40px,5vw,68px);margin:9px 0 14px}
+h1:focus{outline:none}
+h2{font-size:24px}
+main{padding-top:clamp(24px,4vw,46px)}
+.eyebrow{text-transform:uppercase;font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--gold)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 38%;align-items:center;gap:24px;margin-bottom:34px}
+.intro p{max-width:42ch;font-size:18px}
+.sky,.subject,.review,.note{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#0c1e39}
+.sky{background:radial-gradient(ellipse at 55% 100%,#26475d,#0c1e39);padding:16px 20px 20px}
+.sky svg{width:100%;height:86px;display:block}
+.sky strong{color:var(--gold);font-size:24px}
+.sky small{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.subject{padding:20px;display:flex;flex-direction:column;gap:6px;background:radial-gradient(circle at 100% 0,var(--wash),transparent 56%),#0c1e39}
+.subject:hover,.choice:not(:disabled):hover{border-color:var(--accent)}
+.subject strong{font-size:26px}
+.subject .row{width:100%;color:var(--accent);font-size:14px}
+.subject small{margin-bottom:auto;font-weight:400;font-size:16px}
+.subject .status{margin-top:13px;font-size:15px}
+.progress{display:flex;gap:5px;width:100%;margin-top:6px}
+.progress i{border-radius:4px;background:#304764;flex:1;height:4px}
+.progress .on{background:var(--accent)}
+.primary,.secondary{padding:12px 22px;border-radius:32px;min-height:48px;text-align:center}
+.primary,.primary:not(:disabled):hover{background:var(--gold);color:#06142b}
+.primary:hover{box-shadow:0 0 0 3px #ffcb7940}
+.secondary{border:1px solid var(--line);background:#142d4b}
+.intro .primary{margin-top:18px}
+.review{max-width:720px;margin:auto;padding:clamp(18px,4vw,38px);background:radial-gradient(ellipse at 90% 0,var(--wash),transparent 50%),#0c1e39}
+.review h1{font-size:clamp(25px,3.6vw,38px);line-height:1.21;margin:18px 0 22px}
+.review .eyebrow,summary{color:var(--accent)}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:14px;border:1px solid #446181;background:#102748;padding:12px 16px;border-radius:15px;min-height:58px;font-size:18px}
+.choice span{font-size:14px;color:var(--accent)}
+.choice:disabled{cursor:default;background:#241f35;color:#ffb5a7;border-color:#8a554e}
+.note{padding:16px 18px;margin-top:16px;background:#102847;font-size:17px}
+.note h2{color:var(--mint);font-size:20px;margin-bottom:8px}
+.note p{color:var(--ink);margin:5px 0}
+.note.pending{border-left:3px solid var(--gold)}
+details{margin:18px 0}
+summary{font-weight:600;line-height:44px}
+#erase{color:var(--muted);font-size:14px}
+#storage{max-width:70ch}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}.intro{grid-template-columns:1fr}.sky{display:flex;align-items:center;gap:8px;padding:14px}.sky svg{width:35%;height:66px}.sky .row{flex:1;justify-content:space-evenly}.sky strong{font-size:21px}}
+@media(max-width:510px){.grid{grid-template-columns:1fr;gap:10px}.subject{padding:15px 17px;display:grid;grid-template-columns:56px 1fr;column-gap:12px;align-items:center}.subject .row:first-child{grid-row:1/3}.subject .status,.progress{grid-column:1/-1;margin-top:4px}.subject .count{display:none}.sky svg{width:30%}.sky small{font-size:12px}.intro p{font-size:16px}h2{font-size:21px}.brand{font-size:24px}.intro{margin-bottom:24px}}
+.brand{color:var(--ink);text-decoration:none;gap:0;font-weight:600}
+.brand img{width:58px;height:58px;margin-left:-9px}.brand:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#back{color:var(--gold);font-size:16px;padding:0 13px;border-radius:30px;border:1px solid #495c76}
+@media(max-width:360px){.brand img{width:46px;height:46px}#back{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./index.html" aria-label="Sutra home"><img class="sutra-lamp" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjNhMCIgc3RvcC1vcGFjaXR5PSIuOTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMTgiIHN0b3AtY29sb3I9IiNmZmQzNWEiIHN0b3Atb3BhY2l0eT0iLjcyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjM5IiBzdG9wLWNvbG9yPSIjZmY5NDI2IiBzdG9wLW9wYWNpdHk9Ii4zOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iI2ZmNzIxMSIgc3RvcC1vcGFjaXR5PSIuMTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmM1MTEwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJyYXNzIiB4Mj0iMSIgeTI9Ii4xMiI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM2MjMxMDkiLz48c3RvcCBvZmZzZXQ9Ii4wOCIgc3RvcC1jb2xvcj0iI2RhNzkyMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4yIiBzdG9wLWNvbG9yPSIjZmZlMDgwIi8+PHN0b3Agb2Zmc2V0PSIuMjkiIHN0b3AtY29sb3I9IiNkOTg3MjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDMiIHN0b3AtY29sb3I9IiM4MjM0MGEiLz48c3RvcCBvZmZzZXQ9Ii41MyIgc3RvcC1jb2xvcj0iI2I1NTkxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii43IiBzdG9wLWNvbG9yPSIjZmZiYzQzIi8+PHN0b3Agb2Zmc2V0PSIuODEiIHN0b3AtY29sb3I9IiNmZmYxYTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuOSIgc3RvcC1jb2xvcj0iI2JkNjExMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU0MjQwOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icmltIiB4Mj0iMSIgeTI9Ii4wMyI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmVkOTciLz48c3RvcCBvZmZzZXQ9Ii4yMyIgc3RvcC1jb2xvcj0iI2RmODUyNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmZmRlNyIvPjxzdG9wIG9mZnNldD0iLjY0IiBzdG9wLWNvbG9yPSIjZmZkNjZhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjg2IiBzdG9wLWNvbG9yPSIjYmE1NjE1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmMzllIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJvaWwiIGN4PSIuNSIgY3k9Ii4zNiIgcj0iLjU2Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmJhYyIvPjxzdG9wIG9mZnNldD0iLjI0IiBzdG9wLWNvbG9yPSIjZmZiNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjYjU1ODA3Ii8+PHN0b3Agb2Zmc2V0PSIuOTQiIHN0b3AtY29sb3I9IiM1NTIwMGQiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNoYWRvdyIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjJhMyIgc3RvcC1vcGFjaXR5PSIuNiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjZmZjNTQ5IiBzdG9wLW9wYWNpdHk9Ii4xMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNzEwMDUiIHN0b3Atb3BhY2l0eT0iLjg2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmaXJlIiB4Mj0iLjA4IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjc5MTMiLz48c3RvcCBvZmZzZXQ9Ii4yOSIgc3RvcC1jb2xvcj0iI2ZmYjExYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjZmZlZjY3Ii8+PHN0b3Agb2Zmc2V0PSIuODciIHN0b3AtY29sb3I9IiNmZmZhZDMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjc5MDIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8c3R5bGU+CiAgICBAa2V5ZnJhbWVzIHN3YXkgewogICAgICAwJSwxMDAle3RyYW5zZm9ybTpyb3RhdGUoMCl9IDIxJXt0cmFuc2Zvcm06cm90YXRlKC0yLjFkZWcpfQogICAgICA0NCV7dHJhbnNmb3JtOnJvdGF0ZSguNWRlZyl9IDYwJXt0cmFuc2Zvcm06cm90YXRlKC0xZGVnKX0KICAgICAgODMle3RyYW5zZm9ybTpyb3RhdGUoMi44ZGVnKX0KICAgIH0KICAgIEBrZXlmcmFtZXMgYnVybiB7MCUsMTAwJXtvcGFjaXR5Oi45MX0zNyV7b3BhY2l0eTouNzZ9NTcle29wYWNpdHk6Ljk2fTc2JXtvcGFjaXR5Oi44NX19CiAgICBAbWVkaWEgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246bm8tcHJlZmVyZW5jZSkgewogICAgICAjZmxhbWV7dHJhbnNmb3JtLW9yaWdpbjo2MHB4IDYycHg7YW5pbWF0aW9uOnN3YXkgMi4zMnMgZWFzZS1pbi1vdXQgMn0KICAgICAgI2F1cmF7YW5pbWF0aW9uOmJ1cm4gMS41MnMgZWFzZS1pbi1vdXQgM30KICAgIH0KICA8L3N0eWxlPgogIDxlbGxpcHNlIGlkPSJhdXJhIiBjeD0iNjAiIGN5PSI0OCIgcng9IjU4IiByeT0iNDgiIGZpbGw9InVybCgjbGlnaHQpIi8+CiAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iODIiIHJ4PSI0NyIgcnk9IjIxIiBmaWxsPSJ1cmwoI2xpZ2h0KSIgb3BhY2l0eT0iLjMyIi8+CiAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTAwIiByeD0iMjEiIHJ5PSIzIiBmaWxsPSIjMDMwNTBjIiBvcGFjaXR5PSIuNTgiLz4KICA8cGF0aCBkPSJNNTQgODVRNTYgOTIgNDUgOTVRNDIgOTYgNDMgOThRNjAgMTAzIDc3IDk4UTc4IDk2IDc1IDk1UTY0IDkyIDY2IDg1IiBmaWxsPSJ1cmwoI2JyYXNzKSIgc3Ryb2tlPSIjZDY4ZDM0Ii8+CiAgPHBhdGggZD0iTTQ1IDk2UTYwIDk5IDc1IDk2TTUxIDkyUTYwIDk0IDY5IDkyIiBzdHJva2U9InVybCgjcmltKSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICA8cGF0aCBpZD0iY3VwIiBkPSJNMjYgNjNDMzEgODQgNDkgOTAgNjAgOTBDNzUgOTAgODkgODIgOTQgNjNaIiBmaWxsPSJ1cmwoI2JyYXNzKSIgc3Ryb2tlPSIjZTY5MzM0Ii8+CiAgPHBhdGggZD0iTTI2IDYzQzMxIDg0IDQ5IDkwIDYwIDkwQzc1IDkwIDg5IDgyIDk0IDYzWiIgZmlsbD0idXJsKCNzaGFkb3cpIi8+CiAgPHBhdGggZD0iTTMwIDcyUTYwIDg0IDkwIDcyTTQyIDg0UTYwIDkxIDc4IDg0IiBzdHJva2U9InVybCgjcmltKSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMjUgNjJRMzQgNTUgNTcgNTZMNjEgNTNMNjUgNTZRODQgNTUgOTUgNjJDODggNzUgMzMgNzUgMjUgNjJaIiBmaWxsPSJ1cmwoI29pbCkiIHN0cm9rZT0idXJsKCNyaW0pIiBzdHJva2Utd2lkdGg9IjIuOCIvPgogIDxwYXRoIGQ9Ik0yOCA2NVE1NyA4MCA5MiA2NSIgc3Ryb2tlPSIjZmZlNThlIiBzdHJva2Utd2lkdGg9IjIuMSIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik01MSA2NVE1OCA2MSA2MCA1NiIgc3Ryb2tlPSIjNzMzNDEyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxnIGlkPSJmbGFtZSI+CiAgICA8cGF0aCBkPSJNNjAgNjFDNDIgNTYgNDggNDIgNTUgMzFDNTkgMjUgNjAgMjIgNjEgMTVDNjIgMjcgNzQgMzYgNzMgNDhRNzMgNjAgNjAgNjEiIGZpbGw9InVybCgjZmlyZSkiLz4KICAgIDxwYXRoIGQ9Ik02MCA2MEM0OSA1OCA1MSA0OCA1NiA0MFE2MCAzNCA2MSAyOUM2MSAzNyA2OSA0MiA2OCA1MVE2OCA1OSA2MCA2MCIgZmlsbD0iI2ZmZmRlMSIvPgogICAgPHBhdGggZD0iTTU5IDYwUTUzIDU0IDYwIDQ1UTY3IDU0IDYyIDYwIiBmaWxsPSIjZmZmIi8+CiAgPC9nPgo8L3N2Zz4K">Sutra</a>
+<button id="back" hidden>← Subjects</button>
+</header>
+<main id="page"><noscript>Enable JavaScript to open the six recall activities.</noscript></main>
+<footer><span id="storage"></span><button id="erase">Clear this practice</button></footer>
+<script>
+'use strict';
+const subjects = {
+  ganita: {
+    name:'Ganita', topic:'Square numbers ending in 5', color:'#ffcb79',
+    art:'<rect x="7" y="7" width="42" height="42" rx="5"/><path d="M35 7V49M7 35H49"/><rect x="35" y="35" width="14" height="14" rx="2" fill="currentColor"/>',
+    hint:'Multiply the number before the final 5 by one more than itself. Put 25 after that product.',
+    parent:'Choose a different number ending in 5. Can you explain the first part of its square to each other?',
+    cards:[
+      ['What is 25 × 25?', ['525','625','2525'],1,'The 2 before the 5 gives 2 × 3 = 6 hundreds. Add 25 to make 625.'],
+      ['For 45², which product finds the hundreds?', ['4 × 5','4 × 4','5 × 6'],0,'The digit before the 5 is 4. Multiply 4 by 5 to get 20 hundreds. The square is 2025.'],
+      ['Which number is 65 squared?', ['3625','6525','4225'],2,'6 × 7 gives 42 hundreds. With 25 at the end, that is 4225.']
+    ]
+  },
+  vigyan: {
+    name:'Vigyan', topic:'Light and shadow', color:'#95cdff',
+    art:'<circle cx="15" cy="15" r="7"/><path d="M15 3V1M3 15H1M27 15H29M15 27V29M6 6L4 4M24 6L26 4M6 24L4 26M23 23L49 49M34 34V49H7M34 49H51" />',
+    hint:'Light travels in straight lines through still air. Think about what blocks its path and where the light comes from.',
+    parent:'Look for a shadow indoors. What could you move to change where it falls?',
+    cards:[
+      ['A lamp shines on a toy from the left. Where will its shadow fall on the table?', ['Towards the left','Towards the right','Inside the lamp'],1,'The toy blocks some light. The darker area lies beyond the toy, away from the lamp.'],
+      ['Which object would cast the darkest shadow on a wall?', ['A clear glass pane','A thin net','A thick book'],2,'A thick book blocks almost all the light that hits it. Clear glass and the holes in a net let much more light through.'],
+      ['A small lamp and a wall stay still. You move a toy closer to the lamp. What happens to its shadow on the wall?', ['It gets larger','It gets smaller','It stays the same size'],0,'Near the lamp, the toy blocks a wider spread of rays. That makes a bigger shadow on the wall.']
+    ]
+  },
+  prakriti: {
+    name:'Prakriti', topic:'Follow a food chain', color:'#7dddd0',
+    art:'<path d="M10 44Q1 10 49 6Q49 52 10 44ZM6 51L38 18M21 35L20 22M28 28L40 29"/>',
+    hint:'Start with the green plant. Then ask which animal eats the plant, and which animal eats that animal.',
+    parent:'Think of a plant near home. What have you seen feeding on it?',
+    cards:[
+      ['A grasshopper eats grass. A frog eats the grasshopper. Which one makes its own food with sunlight?', ['The grass','The frog','The grasshopper'],0,'The grass uses energy from light to make food. The animals get their energy from eating.'],
+      ['A caterpillar eats a leaf. A bird eats the caterpillar. Which belongs in the middle of this food chain?', ['The leaf','The bird','The caterpillar'],2,'The caterpillar gets energy from the leaf. That energy can then pass to the bird.'],
+      ['In a field, grasshoppers eat grass and frogs eat grasshoppers. If grasshoppers become scarce, which animal loses this food source?', ['The grasshopper','The frog','Neither'],1,'The frog has fewer grasshoppers to eat. We would need more clues to know whether it could find other food.']
+    ]
+  },
+  ghar: {
+    name:'Ghar', topic:'A kitchen sieve', color:'#ffaf9e',
+    art:'<path d="M3 23Q17 49 32 23M3 23H32L53 14M8 29H26M12 34H22M14 23V35M20 23V35M9 9L10 10M22 13L23 14M15 45L16 46M23 49L24 50"/>',
+    hint:'Imagine looking closely at a hole in the sieve. Which pieces are small enough to fit?',
+    parent:'Ask someone what they call a sieve at home. What do they use it to separate?',
+    cards:[
+      ['A sieve has holes smaller than chickpeas but larger than sand grains. What falls through?', ['Only the chickpeas','Both','Only the sand'],2,'The tiny grains fit through the holes. The larger chickpeas stay on top.'],
+      ['Sugar has dissolved in water. Will a tea strainer catch the dissolved sugar?', ['Yes, all of it','No, it passes through','Only the sweeter part'],1,'Dissolved sugar travels through the holes with the water. Straining catches much larger pieces.'],
+      ['To catch smaller pieces of tea leaf, what should change about the strainer?', ['Use smaller holes','Use a longer handle','Use larger holes'],0,'A finer mesh catches pieces that would slip through larger openings.']
+    ]
+  },
+  parampara: {
+    name:'Parampara', topic:'The repeating beat of tintal', color:'#edbbff',
+    art:'<ellipse cx="16" cy="18" rx="11" ry="5"/><ellipse cx="40" cy="25" rx="12" ry="5"/><path d="M5 18L7 39Q16 45 25 39L27 18M28 25Q28 48 40 47Q52 48 52 25M12 24L14 41M20 24L18 41M36 30L37 46M44 30L43 46"/><path d="M13 18H19M37 25H43" stroke-width="4"/>',
+    hint:'Tintal has four groups of four beats. At the end of each cycle, counting begins again at one.',
+    parent:'Trace four groups of four on the table. How would you show someone where the next cycle starts?',
+    cards:[
+      ['One cycle of tintal has four groups of four beats. How many beats is that?', ['8','16','12'],1,'Four lots of four make 16 beats. The first beat of a cycle is called sam.'],
+      ['You have counted through beat 16 of tintal. Which beat starts the next cycle?', ['Beat 1','Beat 4','Beat 8'],0,'Sam is the first beat. It returns after each complete cycle.'],
+      ['Starting at the first beat, how many beats do two full cycles of tintal contain?', ['20','24','32'],2,'Each cycle has 16 beats. Two cycles give 16 + 16 = 32 beats.']
+    ]
+  },
+  itihas: {
+    name:'Itihas', topic:'Clues from ancient cities', color:'#ffce93',
+    art:'<path d="M5 13H51V46H5ZM5 23H51M5 34H51M20 13V23M37 13V23M12 23V34M29 23V34M45 23V34M20 34V46M37 34V46M3 46H53"/>',
+    hint:'An observation is something we can see or measure. A story about what it meant may need more evidence.',
+    parent:'Choose an object in the room. What could a future archaeologist see, and what could they only guess?',
+    cards:[
+      ['At the Great Bath of Mohenjo-daro, which detail suggests people could walk down into the tank?', ['Steps leading down','The colour of the bricks','Its modern name'],0,'The steps provide a way into the tank. On their own they cannot tell us exactly what happened there.'],
+      ['Two Harappan seals carry similar signs. What can we report from that clue alone?', ['They name the same person','Their signs look alike','They belonged to a king'],1,'We can compare the marks. Researchers do not yet agree on a reading of the Harappan script.'],
+      ['Which claim about the Great Bath would need evidence beyond the surviving structure?', ['There are bricks','There are steps','Only rulers could enter'],2,'We can inspect the steps and bricks. Knowing who was allowed in would require other clues.']
+    ]
+  }
+};
+const ids = Object.keys(subjects);
+const key = 'sutra.recall.v1';
+const $ = id => document.getElementById(id);
+const page = $('page');
+const blank = () => ({days:[], records:{}, last:''});
+const day = () => {
+  const d = new Date();
+  return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+};
+let saved = true;
+function read(){
+  let raw;
+  try { raw = localStorage.getItem(key); } catch { saved = false; }
+  const s = blank();
+  if (!raw) return s;
+  try {
+    const data = JSON.parse(raw);
+    const date = d => typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+    if(Array.isArray(data.days)) s.days = [...new Set(data.days.filter(date))];
+    for(const id of ids){
+      const r = data.records?.[id];
+      if(!r || !Number.isSafeInteger(r.count) || r.count<0 || !Array.isArray(r.missed)) continue;
+      const finished = r.count>0 && date(r.finished) ? r.finished : '';
+      const solution = subjects[id].cards[(r.count-(finished?1:0))%3][2];
+      const missed = [...new Set(r.missed.filter(i=>[0,1,2].includes(i)&&i!==solution))];
+      s.records[id]={count:r.count,finished,missed};
+    }
+    if(ids.includes(data.last) && s.records[data.last]) s.last = data.last;
+  } catch { return blank(); }
+  return s;
+}
+let state = read(), active = '';
+function notice(){
+  $('storage').textContent = saved
+    ? 'Practice here is shared in this browser, separate from learner profiles.'
+    : 'Storage is unavailable. Progress lasts only while this page stays open.';
+}
+function save(clear=false){
+  try {
+    if(clear) localStorage.removeItem(key);
+    else localStorage.setItem(key,JSON.stringify(state));
+    saved = true;
+  } catch { saved = false; }
+  notice();
+}
+function show(html,focus=true){
+  $('back').hidden = false;
+  $('back').textContent = active ? '← Subjects' : '← Library';
+  $('erase').hidden = !!active;
+  page.innerHTML=html;
+  if(focus) page.querySelector('h1').focus();
+}
+const colors = s => '--accent:'+s.color+';--wash:'+s.color+'21';
+const icon = s => `<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true" style="color:${s.color}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">${s.art}</svg>`;
+const points = [[18,61],[65,24],[120,42],[172,17],[218,62],[274,30]];
+function sky(){
+  const explored = ids.filter(id=>state.records[id]?.count);
+  return `<aside class="sky"><svg viewBox="0 0 292 86" aria-hidden="true"><path d="M18 61L65 24L120 42L172 17L218 62L274 30" fill="none" stroke="#94bdea" stroke-dasharray="3 4"/>
+  ${points.map(([x,y],i)=>`<g transform="translate(${x} ${y})" fill="${explored.includes(ids[i])?subjects[ids[i]].color:'#526780'}"><circle r="17" opacity=".14"/><path d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z"/></g>`).join('')}</svg>
+  <div class="row"><div><strong>${state.days.length}</strong><small>Active ${state.days.length===1?'day':'days'}</small></div><div><strong>${explored.length} / 6</strong><small>Subjects tried</small></div></div></aside>`;
+}
+function home(focus=true){
+  active='';
+  const last = state.last;
+  const r = state.records[last];
+  const action = !r ? '' : !r.finished ? 'Continue' : r.finished!==day() ? 'Revisit' : '';
+  show(`<section class="intro"><div><div class="eyebrow">${state.days.length?'Welcome back':'A moment to remember'}</div>
+  <h1 tabindex="-1">A little more<span style="color:var(--gold)">.</span></h1>
+  <p>Pick one question. Come back another day for a different one. Every visit can be just one answer.</p>
+  ${action?`<button class="primary" data-open="${last}">${action} ${subjects[last].name} →</button>`:''}</div>${sky()}</section>
+  <div class="row"><h2>Choose a subject</h2><small>One star for each subject explored</small></div>
+  <div class="grid">${ids.map(id=>{
+    const s=subjects[id], r=state.records[id], n=Math.min(3,r?.count||0);
+    const status=!r?'Try a question':!r.finished?'Continue question':r.finished===day()?'Review today’s answer':n===3?'Recall again':'Next question';
+    return `<button class="subject" style="${colors(s)}" data-open="${id}">
+      <span class="row">${icon(s)}<span class="count">${n===3?'Set complete':n+' of 3'}</span></span>
+      <strong>${s.name}</strong><small>${s.topic}</small>
+      <span class="progress" aria-label="${n} of 3 questions explored">${[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')}</span>
+      <span class="row status">${status}<span aria-hidden="true">→</span></span>
+    </button>`;
+  }).join('')}</div>`,focus);
+}
+function openSubject(id){
+  if(!ids.includes(id)) return;
+  active=id;
+  const r=state.records[id]??={count:0,finished:'',missed:[]};
+  if(r.finished && r.finished!==day()){ r.finished=''; r.missed=[]; }
+  state.last=id;
+  save();
+  review();
+}
+const current = r => subjects[active].cards[(r.count-(r.finished?1:0))%3];
+function review(){
+  const s=subjects[active], r=state.records[active];
+  const [question,choices,answer,why]=current(r);
+  const n=Math.min(3,r.count);
+  show(`<section class="review" style="${colors(s)}">
+    <div class="row"><div><div class="eyebrow">${s.name}</div><small>${s.topic}</small></div>${icon(s)}</div>
+    <h1 tabindex="-1">${question}</h1>
+    ${r.finished?`
+    <div class="note" role="status"><h2>${choices[answer]}</h2><p>${why}</p></div>
+    <div class="note"><h2>${r.count===1?'A star for '+s.name:r.count===3?'Set complete':n+' of 3 questions explored'}</h2>
+    <p>${r.count===1?'You’ve explored the first of three questions. ':''}That’s a good place to stop.</p>
+    <small>${state.days.length} active ${state.days.length===1?'day':'days'} across all subjects</small></div>
+    <details><summary>For a parent or grown-up</summary><p>${s.parent}</p></details>
+    <div class="actions"><button class="primary" data-action="done">Done for now</button><button class="secondary" data-action="home">All subjects</button></div>`
+    : `<div class="choices">${choices.map((c,i)=>`<button class="choice" data-answer="${i}" ${r.missed.includes(i)?'disabled':''}><span>${'ABC'[i]}</span>${c}</button>`).join('')}</div>
+    ${r.missed.length?`<div class="note pending" role="status"><div class="eyebrow">Try another idea</div><p>${s.hint}</p></div>`:''}`}
+  </section>`);
+}
+function answer(i){
+  const r=state.records[active];
+  if(!r || r.finished || ![0,1,2].includes(i) || r.missed.includes(i))return;
+  if(i===current(r)[2]){
+    r.count++;
+    r.finished=day();
+    r.missed=[];
+    if(!state.days.includes(r.finished))state.days.push(r.finished);
+  } else r.missed.push(i);
+  save();
+  review();
+}
+const leave = () => location.assign('./library.html');
+$('back').onclick=()=>active?home():leave();
+$('erase').onclick=()=>{
+  if(!confirm('Clear quick challenges and active days for all six subjects in this browser? Learner profiles will stay intact.'))return;
+  state=blank();
+  save(true);
+  home();
+};
+page.onclick = e=>{
+  const b=e.target.closest('button');
+  if(!b||b.disabled)return;
+  const {open,answer:choice,action}=b.dataset;
+  if(open)openSubject(open);
+  else if(choice!==undefined)answer(Number(choice));
+  else if(action==='home')home();
+  else if(action==='done')leave();
+};
+notice();
+home(false);
+</script>
+</body>
+</html>

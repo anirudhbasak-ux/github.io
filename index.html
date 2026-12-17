@@ -308,7 +308,11 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
-</head>
+<style>
+.finder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.finder-link{min-width:0}.finder-link svg{flex-shrink:0}
+@media(max-width:920px){.finder{grid-template-columns:1fr;gap:12px}}
+</style></head>
 <body>
 <main>
 <section class="stage" aria-labelledby="headline">
@@ -398,7 +402,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </div>
 </div>
 </section>
-<div class="finder"><a class="finder-link" href="./library.html#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span><strong>Find an activity</strong><small>Search all 211 activities by age, subject or topic.</small></span><svg class="end" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div class="finder"><a class="finder-link" href="./library.html#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span><strong>Find an activity</strong><small>Search all 211 activities by age, subject or topic.</small></span><svg class="end" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="finder-link" href="./return.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z"/></svg><span><strong>A little more</strong><small>Try one quick question. Come back tomorrow for another.</small></span><svg class="end" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </main>
 <footer>
 <span>211 activities · Free pilot · No ads or sign-up</span>
@@ -408,7 +412,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h2 id="privacy-title">Privacy &amp; audio</h2>
 <p>Progress, nicknames and journal notes stay in this browser. Anyone using the same browser profile can see them. Choose a nickname and leave out private details. Clearing site data can erase your progress.</p>
 <p>Mira is an AI narrator. We generated her recordings in advance. The apps play those files without using your microphone or sending your writing to a voice service.</p>
-<p>GitHub Pages hosts the website and receives requests for pages, illustrations and audio. The free pilot has no advertising, tracking scripts or payment form.</p>
+<p>GitHub Pages hosts the website and receives requests for pages, illustrations and audio. The free pilot has no advertising or tracking scripts. Quick challenge progress is shared in this browser, separately from profiles.</p>
 <small>We made Mira’s Indian English recordings with <a rel="noopener noreferrer" target="_blank" href="https://huggingface.co/sulabhkatiyar/indic-tiny-tts-english">Indic Tiny TTS by Sulabh Katiyar</a>. The model uses LIMMITS 2024 speech data from the SYSPIN project, © Indian Institute of Science, Bangalore, under <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We adjusted pronunciation, timing and volume.</small>
 <form method="dialog"><button>Done</button></form>
 </dialog>
