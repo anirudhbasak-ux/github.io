@@ -355,9 +355,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="copy">
 <div class="eyebrow">Free for ages 5–14</div>
 <h1 id="headline">India, through <span>curious eyes.</span></h1>
-<p>The clock strikes thirteen. A little elephant steps off the page. Can you and your child solve the mystery across six worlds?</p>
+<p>A little elephant steps off the page. Choose an explorer and solve the mystery of The Thirteenth Chime together or solo.</p>
 <div class="actions">
-<a class="go" href="./adventure.html">Play together <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="go" href="./adventure.html"><span id="adventure-label">Play with Bindu</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <a class="tour" id="jump" hidden href="#try">Try a question <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5"/><path d="M13 7.5v10M8.5 13l4.5 4.5 4.5-4.5"/></svg></a><noscript><a href="./tour.html">Watch tour</a></noscript>
 </div>
 </div>
@@ -612,5 +612,22 @@ el('jump').hidden=false;
 el('jump').onclick=stop;
 if(location.hash==='#try')lab.scrollIntoView();
 </script>
-</body>
+<script>(()=>{// The shelf and homepage read only enough to choose a label. No writes here.
+function canResumeChime() {
+  try {
+    const prefix = 'sutra.chime.v1.';
+    const slot = localStorage.getItem(prefix + 'selected') === 'moon' ? 'moon' : 'sun';
+    const state = JSON.parse(localStorage.getItem(prefix + slot));
+    return (
+      state?.read === true &&
+      ['ganita', 'vigyan', 'itihas', 'prakriti', 'parampara', 'ghar'].every((k) =>
+        Array.isArray(state.books?.[k]?.answers),
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
+ const show=()=>{document.getElementById("adventure-label").textContent=canResumeChime()?"Keep playing":"Play with Bindu"};show();for(const event of ["pageshow","storage"])window.addEventListener(event,show)})();</script></body>
 </html>

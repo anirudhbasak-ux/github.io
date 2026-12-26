@@ -215,12 +215,9 @@ body{display:flex;flex-direction:column}#root{flex:1;min-height:0;height:auto}
   .s-recall-sub {
     display: none;
   }
-  #river-entry[data-shelf='yes'] #river-label {
-    font-size: 0;
-  }
-  #river-entry[data-shelf='yes'] #river-label:before {
-    content: 'Play together';
-    font-size: 14px;
+  #river-label {
+    text-align: center;
+    max-width: 100%;
   }
 }
 @media (max-width: 400px) {
@@ -233,8 +230,9 @@ body{display:flex;flex-direction:column}#root{flex:1;min-height:0;height:auto}
   #river-entry[data-shelf='yes'] #river-go > span:first-child {
     display: none;
   }
-  #river-entry[data-shelf='yes'] #river-label:before {
-    font-size: 13px;
+  #river-entry[data-shelf='yes'] #river-go {
+    gap: 2px;
+    flex-wrap: nowrap;
   }
 }
 @media (max-width: 340px) {
@@ -254,12 +252,29 @@ body{display:flex;flex-direction:column}#root{flex:1;min-height:0;height:auto}
   <script src="./sutra-library-f510b9abd4.js" defer></script>
 <aside id="river-entry" hidden aria-label="The Thirteenth Chime">
   <a id="river-go" href="./adventure.html?from=library" target="_blank" rel="noopener">
-    <span aria-hidden="true">✦</span><span id="river-label">Solve a mystery together</span>
+    <span aria-hidden="true">✦</span><span id="river-label">Play with Bindu</span>
     <span class="river-sub">The Thirteenth Chime</span><span aria-hidden="true">↗</span>
   </a>
 </aside>
 <script>
 (() => {
+ // The shelf and homepage read only enough to choose a label. No writes here.
+function canResumeChime() {
+  try {
+    const prefix = 'sutra.chime.v1.';
+    const slot = localStorage.getItem(prefix + 'selected') === 'moon' ? 'moon' : 'sun';
+    const state = JSON.parse(localStorage.getItem(prefix + slot));
+    return (
+      state?.read === true &&
+      ['ganita', 'vigyan', 'itihas', 'prakriti', 'parampara', 'ghar'].every((k) =>
+        Array.isArray(state.books?.[k]?.answers),
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
  const bar=document.getElementById('river-entry');
  const go=document.getElementById('river-go');
  const label=document.getElementById('river-label');
@@ -271,13 +286,15 @@ body{display:flex;flex-direction:column}#root{flex:1;min-height:0;height:auto}
   const shelf=key==='';
   bar.hidden=!(app||family||shelf||key==='story'||key==='find');
   if(bar.hidden)return;
-  const title=app?worlds[key]+' · Play the mystery':family?'Adventure parent report':'Solve a mystery together';
+  const continuing=canResumeChime();
+  const title=app?worlds[key]+(continuing?' · Continue adventure':' · Play with Bindu'):family?'Adventure parent report':continuing?'Continue adventure':'Play with Bindu';
   label.textContent=title;
   go.href='./adventure.html?from='+(key||'library');
   go.setAttribute('aria-label',title+' · The Thirteenth Chime · opens in a new tab');
   bar.dataset.shelf=shelf?'yes':'no'
  }
  window.addEventListener('hashchange',sync);
+ window.addEventListener('storage',sync);
  window.addEventListener('pageshow',sync);
  sync()
 })();

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-L+99Ph9pvgYGoMfH+PO7eUuo+bimk7GRZ7nuHVoXTAs='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-bxXrxBMBdbfutIYhFvqDagmcedhsOSX0riSF9hsW/NU='; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#060f21">
 <link rel="icon" href="./sutra-icon.png">
 <title>Sutra · The Thirteenth Chime</title>
@@ -852,13 +852,466 @@ footer a {
     font-size: 12px;
   }
 }
+
+#welcome {
+  --gem: #ffd685;
+  width: min(91%, 1140px);
+  margin: clamp(8px, 3vh, 34px) auto 35px;
+  display: grid;
+  grid-template-columns: 47% minmax(0, 1fr);
+  gap: 6%;
+  align-items: center;
+}
+#portraitStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: min(100%, 64vh);
+  aspect-ratio: 1;
+  margin: auto;
+}
+#portraitStage::before {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #335f94, #1b3766 52%, transparent 71%);
+}
+#portraitStage::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 7%;
+  border-radius: 50%;
+  border: 1px dashed #f3c5745c;
+  transform: rotate(-21deg) scaleY(0.75);
+}
+#welcome:not([data-step='pick']) #portraitStage::before {
+  background: radial-gradient(circle, var(--gem), #204572 49%, transparent 71%);
+}
+#welcome:not([data-step='pick']) #portraitStage::after {
+  border-color: var(--gem);
+  opacity: 0.5;
+}
+.starOrbit {
+  position: absolute;
+  inset: 5%;
+  border: 1px solid #ffd67c66;
+  border-radius: 50%;
+  transform: rotate(34deg) scaleY(0.83);
+  box-shadow:
+    0 0 40px #ffe6aa12,
+    inset 0 0 40px #a6caff1a;
+}
+.starOrbit::after,
+.starOrbit::before {
+  content: '✦';
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1;
+  color: #fff3cf;
+  text-shadow:
+    0 0 12px var(--gem),
+    0 0 20px var(--gem);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-34deg);
+}
+.starOrbit::before {
+  left: 0;
+}
+.wanderer {
+  position: relative;
+  width: 88%;
+  aspect-ratio: 1;
+  animation: floatBindu 6s ease-in-out infinite;
+}
+@keyframes floatBindu {
+  50% {
+    transform: translateY(-1.8%);
+  }
+}
+.wanderer img,
+#outfit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.wanderer img {
+  filter: drop-shadow(0 12px 10px #04112f86);
+}
+#crest {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff7e6;
+  padding: 7px 16px 7px 9px;
+  font-size: 17px;
+  border-radius: 30px;
+  background: #0d2043;
+  border: 1px solid var(--gem);
+  box-shadow: 0 0 12px #060f2155;
+}
+#crest svg {
+  width: 32px;
+  height: 32px;
+}
+#crest::after,
+.jewels span {
+  content: '';
+  display: inline-block;
+  background: var(--stone, var(--gem));
+  box-shadow:
+    inset 2px 3px 5px #ffffffe0,
+    inset -2px -4px 6px #132b5da1,
+    0 0 11px var(--stone, var(--gem));
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+}
+#arrivalTitle {
+  font-size: clamp(36px, 4.7vw, 66px);
+  line-height: 1.03;
+  letter-spacing: -0.053em;
+  margin: 12px 0 16px;
+}
+#welcomeCopy {
+  max-width: 515px;
+}
+.welcomeLead {
+  font-size: clamp(18px, 1.62vw, 22px);
+  color: #d7e6f9;
+  line-height: 1.45;
+  max-width: 39ch;
+}
+#arrivalActions h2 {
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 600;
+  margin: 23px 0 11px;
+  letter-spacing: -0.03em;
+}
+.explorers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.explorer,
+.modeChoice button,
+.jewels button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 14px;
+  gap: 11px;
+  border: 1px solid #466b9e;
+  background: linear-gradient(115deg, #1a3761, #142442);
+  border-radius: 19px;
+  color: #fff7e6;
+}
+.explorer:first-child {
+  border-color: #ac8150;
+  background: linear-gradient(125deg, #513c2d, #192745);
+}
+.explorer:last-child {
+  border-color: #837bb8;
+  background: linear-gradient(125deg, #353968, #15223e);
+}
+.explorer svg {
+  width: clamp(31px, 3.5vw, 50px);
+  flex: none;
+}
+.explorer b,
+.modeChoice b {
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-weight: 620;
+}
+.explorer small,
+.modeChoice small {
+  display: block;
+  font-size: 14px;
+  margin-top: 3px;
+  color: #dae8fb;
+}
+.localNote,
+.scope {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 12px;
+  color: #becde5;
+}
+.scope {
+  max-width: 48ch;
+  font-size: 13px;
+}
+#grownups {
+  margin-top: 17px;
+  border-top: 1px solid #45608888;
+  padding-top: 7px;
+  color: #deecff;
+}
+#grownups summary {
+  font-size: 15px;
+}
+#grownups p {
+  margin: 9px 0;
+  font-size: 16px;
+}
+#welcomeCopy .arrivalLink {
+  min-height: 44px;
+  padding: 0;
+  color: #ffe0ae;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+.arrivalLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.explorer:hover,
+.modeChoice button:hover,
+.jewels button:hover {
+  border-color: #ffc572;
+}
+.jewels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+.jewels button {
+  padding: 8px 13px;
+  border-radius: 25px;
+  font-size: 15px;
+  gap: 10px;
+}
+.jewels button[aria-pressed='true'] {
+  border-color: var(--gem);
+  box-shadow: 0 0 0 1px var(--gem);
+}
+.modeChoice {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.modeChoice button {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 19px;
+  border-radius: 16px;
+}
+.modeChoice button:first-child {
+  background: linear-gradient(160deg, #ffe6a9, #ffc477);
+  color: #132544;
+}
+.modeChoice button:first-child small {
+  color: #22395c;
+}
+.modeChoice button span + span {
+  font-size: 24px;
+}
+.arrivalCount {
+  margin-top: 18px;
+  color: #ffe8b5;
+  font-weight: 570;
+}
+.upNext {
+  border-left: 2px solid var(--gem);
+  padding-left: 16px;
+  margin-top: 26px;
+}
+#arrivalActions .upNext h2 {
+  margin: 2px 0 4px;
+}
+.upNext p {
+  font-size: 16px;
+  color: #dae8fb;
+}
+.launchRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 23px 0 4px;
+}
+.launchRow .start {
+  margin: 0;
+}
+#pathCta button {
+  box-shadow: 0 0 24px #e8ac3b36;
+}
+#pathCta p strong {
+  display: block;
+  color: #ffe4af;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+@media (max-width: 950px) {
+  #welcome {
+    grid-template-columns: 39% minmax(0, 1fr);
+    gap: 4%;
+  }
+  .explorers {
+    gap: 9px;
+  }
+  .explorer {
+    padding: 13px 10px;
+    gap: 9px;
+  }
+}
+@media (max-width: 730px) {
+  #welcome {
+    display: block;
+    margin-top: 0;
+    width: min(91%, 510px);
+    margin-bottom: 18px;
+  }
+  #portraitStage {
+    width: min(53vw, 27vh, 250px);
+    margin-bottom: 12px;
+  }
+  #welcome[data-step='setup'] #portraitStage {
+    width: min(42vw, 21vh, 214px);
+  }
+  #crest {
+    padding: 3px 8px 3px 5px;
+    gap: 6px;
+    font-size: 13px;
+    bottom: -4px;
+  }
+  #crest svg {
+    width: 22px;
+    height: 22px;
+  }
+  #crest::after {
+    width: 14px;
+    height: 14px;
+  }
+  #arrivalTitle {
+    font-size: clamp(30px, 8vw, 42px);
+    margin: 7px 0 9px;
+  }
+  #arrivalActions > .mini,
+  #arrivalTitle,
+  .welcomeLead {
+    text-align: center;
+  }
+  .welcomeLead {
+    font-size: 17px;
+    line-height: 1.35;
+    margin: auto;
+  }
+  #arrivalActions h2 {
+    margin-top: 15px;
+    font-size: 20px;
+  }
+  .explorer {
+    padding: 12px 9px;
+    gap: 9px;
+  }
+  .explorer small {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .explorer b,
+  .modeChoice b {
+    font-size: 18px;
+  }
+  .jewels {
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .jewels button {
+    font-size: 14px;
+    padding: 7px 10px;
+    gap: 7px;
+  }
+  .jewels span {
+    width: 16px;
+    height: 16px;
+  }
+  .modeChoice {
+    gap: 8px;
+  }
+  .modeChoice button {
+    padding: 10px 14px;
+  }
+  .modeChoice small {
+    margin-top: 0;
+    font-size: 14px;
+  }
+  #grownups {
+    margin-top: 11px;
+  }
+  .scope,
+  .localNote {
+    margin-top: 6px;
+  }
+  .upNext {
+    margin-top: 18px;
+  }
+  .launchRow {
+    margin: 16px 0 4px;
+  }
+}
+@media (max-width: 370px) {
+  .explorer {
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+  }
+  .jewels button {
+    padding: 6px 9px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  #welcome .mini {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wanderer,
+  .here .token {
+    animation: none;
+  }
+}
 </style></head>
 <body><header>
 <a href="./index.html" class="mark" aria-label="Sutra home"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjNhMCIgc3RvcC1vcGFjaXR5PSIuOTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMTgiIHN0b3AtY29sb3I9IiNmZmQzNWEiIHN0b3Atb3BhY2l0eT0iLjcyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjM5IiBzdG9wLWNvbG9yPSIjZmY5NDI2IiBzdG9wLW9wYWNpdHk9Ii4zOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iI2ZmNzIxMSIgc3RvcC1vcGFjaXR5PSIuMTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmM1MTEwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJyYXNzIiB4Mj0iMSIgeTI9Ii4xMiI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM2MjMxMDkiLz48c3RvcCBvZmZzZXQ9Ii4wOCIgc3RvcC1jb2xvcj0iI2RhNzkyMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4yIiBzdG9wLWNvbG9yPSIjZmZlMDgwIi8+PHN0b3Agb2Zmc2V0PSIuMjkiIHN0b3AtY29sb3I9IiNkOTg3MjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDMiIHN0b3AtY29sb3I9IiM4MjM0MGEiLz48c3RvcCBvZmZzZXQ9Ii41MyIgc3RvcC1jb2xvcj0iI2I1NTkxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii43IiBzdG9wLWNvbG9yPSIjZmZiYzQzIi8+PHN0b3Agb2Zmc2V0PSIuODEiIHN0b3AtY29sb3I9IiNmZmYxYTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuOSIgc3RvcC1jb2xvcj0iI2JkNjExMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU0MjQwOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icmltIiB4Mj0iMSIgeTI9Ii4wMyI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmVkOTciLz48c3RvcCBvZmZzZXQ9Ii4yMyIgc3RvcC1jb2xvcj0iI2RmODUyNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmZmRlNyIvPjxzdG9wIG9mZnNldD0iLjY0IiBzdG9wLWNvbG9yPSIjZmZkNjZhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjg2IiBzdG9wLWNvbG9yPSIjYmE1NjE1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmMzllIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJvaWwiIGN4PSIuNSIgY3k9Ii4zNiIgcj0iLjU2Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmJhYyIvPjxzdG9wIG9mZnNldD0iLjI0IiBzdG9wLWNvbG9yPSIjZmZiNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjYjU1ODA3Ii8+PHN0b3Agb2Zmc2V0PSIuOTQiIHN0b3AtY29sb3I9IiM1NTIwMGQiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNoYWRvdyIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjJhMyIgc3RvcC1vcGFjaXR5PSIuNiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjZmZjNTQ5IiBzdG9wLW9wYWNpdHk9Ii4xMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNzEwMDUiIHN0b3Atb3BhY2l0eT0iLjg2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmaXJlIiB4Mj0iLjA4IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjc5MTMiLz48c3RvcCBvZmZzZXQ9Ii4yOSIgc3RvcC1jb2xvcj0iI2ZmYjExYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjZmZlZjY3Ii8+PHN0b3Agb2Zmc2V0PSIuODciIHN0b3AtY29sb3I9IiNmZmZhZDMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjc5MDIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8c3R5bGU+CiAgICBAa2V5ZnJhbWVzIHN3YXkgewogICAgICAwJSwxMDAle3RyYW5zZm9ybTpyb3RhdGUoMCl9IDIxJXt0cmFuc2Zvcm06cm90YXRlKC0yLjFkZWcpfQogICAgICA0NCV7dHJhbnNmb3JtOnJvdGF0ZSguNWRlZyl9IDYwJXt0cmFuc2Zvcm06cm90YXRlKC0xZGVnKX0KICAgICAgODMle3RyYW5zZm9ybTpyb3RhdGUoMi44ZGVnKX0KICAgIH0KICAgIEBrZXlmcmFtZXMgYnVybiB7MCUsMTAwJXtvcGFjaXR5Oi45MX0zNyV7b3BhY2l0eTouNzZ9NTcle29wYWNpdHk6Ljk2fTc2JXtvcGFjaXR5Oi44NX19CiAgICBAbWVkaWEgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246bm8tcHJlZmVyZW5jZSkgewogICAgICAjZmxhbWV7dHJhbnNmb3JtLW9yaWdpbjo2MHB4IDYycHg7YW5pbWF0aW9uOnN3YXkgMi4zMnMgZWFzZS1pbi1vdXQgMn0KICAgICAgI2F1cmF7YW5pbWF0aW9uOmJ1cm4gMS41MnMgZWFzZS1pbi1vdXQgM30KICAgIH0KICA8L3N0eWxlPgogIDxlbGxpcHNlIGlkPSJhdXJhIiBjeD0iNjAiIGN5PSI0OCIgcng9IjU4IiByeT0iNDgiIGZpbGw9InVybCgjbGlnaHQpIi8+CiAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iODIiIHJ4PSI0NyIgcnk9IjIxIiBmaWxsPSJ1cmwoI2xpZ2h0KSIgb3BhY2l0eT0iLjMyIi8+CiAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTAwIiByeD0iMjEiIHJ5PSIzIiBmaWxsPSIjMDMwNTBjIiBvcGFjaXR5PSIuNTgiLz4KICA8cGF0aCBkPSJNNTQgODVRNTYgOTIgNDUgOTVRNDIgOTYgNDMgOThRNjAgMTAzIDc3IDk4UTc4IDk2IDc1IDk1UTY0IDkyIDY2IDg1IiBmaWxsPSJ1cmwoI2JyYXNzKSIgc3Ryb2tlPSIjZDY4ZDM0Ii8+CiAgPHBhdGggZD0iTTQ1IDk2UTYwIDk5IDc1IDk2TTUxIDkyUTYwIDk0IDY5IDkyIiBzdHJva2U9InVybCgjcmltKSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICA8cGF0aCBpZD0iY3VwIiBkPSJNMjYgNjNDMzEgODQgNDkgOTAgNjAgOTBDNzUgOTAgODkgODIgOTQgNjNaIiBmaWxsPSJ1cmwoI2JyYXNzKSIgc3Ryb2tlPSIjZTY5MzM0Ii8+CiAgPHBhdGggZD0iTTI2IDYzQzMxIDg0IDQ5IDkwIDYwIDkwQzc1IDkwIDg5IDgyIDk0IDYzWiIgZmlsbD0idXJsKCNzaGFkb3cpIi8+CiAgPHBhdGggZD0iTTMwIDcyUTYwIDg0IDkwIDcyTTQyIDg0UTYwIDkxIDc4IDg0IiBzdHJva2U9InVybCgjcmltKSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMjUgNjJRMzQgNTUgNTcgNTZMNjEgNTNMNjUgNTZRODQgNTUgOTUgNjJDODggNzUgMzMgNzUgMjUgNjJaIiBmaWxsPSJ1cmwoI29pbCkiIHN0cm9rZT0idXJsKCNyaW0pIiBzdHJva2Utd2lkdGg9IjIuOCIvPgogIDxwYXRoIGQ9Ik0yOCA2NVE1NyA4MCA5MiA2NSIgc3Ryb2tlPSIjZmZlNThlIiBzdHJva2Utd2lkdGg9IjIuMSIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik01MSA2NVE1OCA2MSA2MCA1NiIgc3Ryb2tlPSIjNzMzNDEyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxnIGlkPSJmbGFtZSI+CiAgICA8cGF0aCBkPSJNNjAgNjFDNDIgNTYgNDggNDIgNTUgMzFDNTkgMjUgNjAgMjIgNjEgMTVDNjIgMjcgNzQgMzYgNzMgNDhRNzMgNjAgNjAgNjEiIGZpbGw9InVybCgjZmlyZSkiLz4KICAgIDxwYXRoIGQ9Ik02MCA2MEM0OSA1OCA1MSA0OCA1NiA0MFE2MCAzNCA2MSAyOUM2MSAzNyA2OSA0MiA2OCA1MVE2OCA1OSA2MCA2MCIgZmlsbD0iI2ZmZmRlMSIvPgogICAgPHBhdGggZD0iTTU5IDYwUTUzIDU0IDYwIDQ1UTY3IDU0IDYyIDYwIiBmaWxsPSIjZmZmIi8+CiAgPC9nPgo8L3N2Zz4K">Sutra</a>
-<button id="atlasBtn" aria-controls="atlas">Map</button><div class="switch" aria-label="Choose your explorer"><button id="sun">☀ Sun</button><button id="moon">☾ Moon</button></div></header>
+<button id="atlasBtn" aria-controls="atlas">Map</button><div id="identity" class="switch" role="group" aria-label="Choose your explorer"><button id="sun">☀ Sun</button><button id="moon">☾ Moon</button></div></header>
 <div id="ribbon"><a id="return" href="./library.html">Back to library</a><button id="openReport" aria-controls="parents">Parent report</button></div>
 <div id="alert" hidden role="alert"><span id="saveMessage"></span> <button id="refreshSlot" hidden>Reload</button></div>
 <noscript>Turn on JavaScript to open the map. <a href="./library.html">Return to the library</a>.</noscript>
+<section id="welcome" aria-labelledby="arrivalTitle" hidden>
+  <div id="portraitStage">
+    <div class="starOrbit" aria-hidden="true"></div>
+    <div class="wanderer">
+      <img id="arrivalPortrait" alt="Bindu, a little elephant drawn in starlight">
+      <svg id="outfit" viewBox="0 0 1254 1254" aria-hidden="true"></svg>
+    </div>
+    <div id="crest" hidden></div>
+  </div>
+  <div id="welcomeCopy">
+    <div id="arrivalActions"></div>
+    <details id="grownups">
+      <summary>For grown-ups · How to play</summary>
+      <p>Start with one clue. Let your child be the detective. In Play together, read your part aloud, then ask how they knew. They can switch to solo anytime.</p>
+      <p>Six guides explore time, light, viewpoints, tracks, rhythm and symmetry. One clue with each guide opens the fort. A second upgrades Bindu’s treasure. Hints are free.</p>
+      <p>The report shows solved clues, days with a solution and when a hint or retry helped. It can’t tell who helped at home.</p>
+      <button id="readReport" class="arrivalLink">See parent report →</button>
+    </details>
+    <p class="scope">Saved only in this browser, separate from lesson profiles, account backups and installed apps.</p>
+  </div>
+</section>
 <section id="opening" aria-label="Opening story" hidden><div id="scene" aria-live="polite"></div><video id="film" playsinline muted hidden preload="none" aria-label="The Thirteenth Chime. Silent illustrated prologue with text." src="./sutra-river-prologue-92e10465baae.mp4"></video><div id="screenNote" role="status"></div><div class="movieBar"><button id="movieBtn">▷ Watch the short film</button><button id="skipGuide">Go to map →</button></div></section>
 <section hidden id="atlas"  aria-label="Your adventure map">
 <div class="ledger">
@@ -896,7 +1349,7 @@ function gear(face, levels = {}, worn = {}, palette = 0) {
     ['#fff4cf', '#ff9675', '#dc354f', '#731140'],
   ][palette] || ['#d5fff1', '#55efe3', '#058e99', '#06425e'];
   const [ice, lit, hue, base] = colors;
-  const id = 'binduGear' + colors[2].slice(1);
+  const id = (face === 'arrival' ? 'homeGear' : 'binduGear') + colors[2].slice(1);
   const paint = (name) => 'url(#' + id + name + ')';
   const gold = paint('gold'),
     enamel = paint('enamel'),
@@ -1500,12 +1953,13 @@ const curves = [
   'M72 28 Q76 17 51 13',
 ];
 function showMap() {
-  $('atlas').hidden = showing || !mapOpen;
-  $('play').hidden = showing || mapOpen;
+  $('atlas').hidden = Boolean(arrival) || showing || !mapOpen;
+  $('play').hidden = Boolean(arrival) || showing || mapOpen;
   $('atlasBtn').setAttribute('aria-expanded', String(mapOpen));
+  const mission = nextMission(players[player]);
   $('atlasBtn').setAttribute(
     'aria-label',
-    mapOpen ? 'Play ' + subjects[players[player].focus][0] : 'Open your map',
+    mapOpen ? (mission ? 'Play ' + subjects[mission][0] : 'Open the fort') : 'Open your map',
   );
 }
 function trail(p) {
@@ -1515,27 +1969,33 @@ function trail(p) {
     ready = markers === 6,
     finale = p.part + (p.ending ? 1 : 0),
     reached = p.finished || p.part === 3,
-    chosen =
-      (preferEntry && entry && p.books[entry].answers.length < 3 ? entry : null) ||
-      keys.find((k) => !p.books[k].answers.length) ||
-      (p.books[p.focus].answers.length < 3 ? p.focus : keys.find((k) => p.books[k].answers.length < 3)),
-    action =
-      ready && (!reached || inPlot)
-        ? '<button class="start" data-finale="open">' +
-          (p.part === 3 ? 'Read the ending' : finale ? 'Continue the finale' : 'Enter the fort') +
-          ' →</button>'
-        : chosen
-          ? '<button class="start" data-go="' +
-            chosen +
-            '">' +
-            (p.books[chosen].answers.length ? 'Continue · ' : earned ? 'Next · ' : 'Start · ') +
-            subjects[chosen][0] +
-            ' →</button>'
-          : '<button class="start" data-finale="open">Visit the fort →</button>';
+    chosen = nextMission(p),
+    action = chosen
+      ? '<button class="start" data-go="' +
+        chosen +
+        '">' +
+        (p.books[chosen].answers.length ? 'Continue · ' : earned ? 'Next · ' : 'Start · ') +
+        subjects[chosen][0] +
+        ' →</button>'
+      : '<button class="start" data-finale="open">' +
+        (p.part === 3
+          ? 'Read the ending'
+          : finale || p.finished
+            ? 'Continue the finale'
+            : 'Enter the fort') +
+        ' →</button>';
   $('heroName').textContent = (player ? 'Moon' : 'Sun') + '’s map · The river fort';
-  $('atlasBtn').innerHTML = mapOpen ? 'Play <span>→</span>' : '<span>✧</span> Map · ' + earned + '/18';
+  $('atlasBtn').innerHTML = mapOpen
+    ? 'Play <span>→</span>'
+    : '<span>✧</span> Map · ' + earned + '/18';
   $('call').textContent = !markers
-    ? 'You put your pencil down. It keeps drawing. A tiny elephant climbs off the page. “I’ve lost the rest of me.”'
+    ? 'Tap the glowing ' +
+      subjects[chosen][0] +
+      ' stop. Help ' +
+      guides[chosen][0] +
+      ' find the ' +
+      subjects[chosen][1] +
+      '.'
     : reached
       ? 'You found Bindu’s way home. Your treasures are safe. There’s always time to explore.'
       : ready
@@ -1553,12 +2013,18 @@ function trail(p) {
     '</div>';
   $('team').innerHTML = partnership(p);
   $('pathCta').innerHTML =
-    '<p>' +
-    (ready
-      ? reached
-        ? 'Revisit a guide or play the finale again.'
-        : 'The last chapter is open.'
-      : 'Solve one clue with each guide to open the fort. Start anywhere.') +
+    '<p><strong>' +
+    (earned ? 'Next mission' : 'First mission') +
+    ' · ' +
+    missionTitle(p, chosen) +
+    '</strong>' +
+    (chosen
+      ? ready
+        ? 'The fort is open too.'
+        : 'Solve one clue with each guide to open the fort.'
+      : p.part === 3
+        ? 'You brought Bindu home. Read the ending again.'
+        : 'The last chapter is open.') +
     '</p>' +
     action;
   $('thread').innerHTML = curves
@@ -1583,7 +2049,7 @@ function trail(p) {
         id = keys[i],
         n = end ? (reached ? 3 : finale) : counts[i],
         label = end ? 'Fort' : subjects[id][0],
-        hot = end ? ready && !reached : !ready && id === chosen;
+        hot = end ? !chosen : id === chosen;
       return (
         '<button class="place ' +
         (n ? 'found ' : '') +
@@ -1605,13 +2071,17 @@ function trail(p) {
         label +
         (end && !ready
           ? ' · ' + markers + '/6'
-          : '<span aria-hidden="true" class="stars">' + '★'.repeat(n) + '☆'.repeat(3 - n) + '</span>') +
+          : '<span aria-hidden="true" class="stars">' +
+            '★'.repeat(n) +
+            '☆'.repeat(3 - n) +
+            '</span>') +
         '</span></button>'
       );
     })
     .join('');
   showMap();
   storyboard();
+  renderArrival(p);
 }
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !mapOpen) {
@@ -1904,9 +2374,7 @@ function actOnReport(el) {
     if (pending === player && !$('resetBox').hidden) {
       closeMovie();
       if (reset(player)) {
-        preferEntry = mapOpen = showing = true;
-        page = 0;
-        win = inPlot = rest = false;
+        restartWelcome();
         $('parents').open = false;
         window.scrollTo?.(0, 0);
       }
@@ -1997,7 +2465,7 @@ function draw(){
  $('layer').innerHTML=gear(null,levels,worn,p.tone);
  $('layer').setAttribute('aria-label',keys.filter(x=>levels[x]&&worn[x]).map(x=>subjects[x][1]).join(', ')||'No gear yet');
  $('layer').classList.toggle('bloom',win);$('view').classList.toggle('lit',total===6);
- $('colors').innerHTML='<span>Jewel colour</span>'+['#23d6d1','#b695fb','#fe7460'].map((c,i)=>'<button class="tone" aria-pressed="'+(p.tone===i)+'" data-tone="'+i+'" aria-label="'+palettes[i]+'"><span style="--color:'+c+'"></span></button>').join('');
+ $('colors').innerHTML='<span>Jewel colour</span>'+colours.map((c,i)=>'<button class="tone" aria-pressed="'+(p.tone===i)+'" data-tone="'+i+'" aria-label="'+palettes[i]+'"><span style="--color:'+c+'"></span></button>').join('');
  $('tally').textContent=total+' of 6 treasures';
  $('subjects').innerHTML=keys.map(id=>{
  let amt=p.books[id].answers.length;
@@ -2033,13 +2501,13 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('button');if(!el||el.disabled||!document.contains(el))return;
  const p=players[player],b=p.books[p.focus],n=b.answers.length,q=TASKS[p.focus][n],a=el.dataset;
  let focus=false,tone=null;
- if(actOnReport(el))return;
+ if(actOnReport(el)||arrivalAction(el))return;
  if(a.pair){p.pair=a.pair==='yes';store();draw();document.querySelector((mapOpen?'#team':'#mode')+' [data-pair="'+a.pair+'"]')?.focus({preventScroll:true});return}
  if(bookAction(el))return;
+ if(el.id==='atlasBtn'&&mapOpen){$('pathCta').querySelector('button')?.click();return;}
  if(el.id==='atlasBtn'||el.id==='homeMap'){mapOpen=!mapOpen;if(!mapOpen)preferEntry=false;showMap();trail(p);if(mapOpen){$('maptitle').focus({preventScroll:true});window.scrollTo?.(0,0)}else focusGame();return}
- if(el.id!=='sun'&&el.id!=='moon')mapOpen=false;
- if(el.id==='sun'||el.id==='moon'){selectExplorer(el.id==='sun'?0:1);preferEntry=mapOpen=true;showing=firstVisit();inPlot=rest=win=false;draw();return}
- else if(a.go&&keys.includes(a.go)){p.focus=a.go;preferEntry=false;inPlot=rest=win=false;focus=true}
+ mapOpen=false;
+ if(a.go&&keys.includes(a.go)){p.focus=a.go;preferEntry=false;inPlot=rest=win=false;focus=true}
  else if((el.id==='enter'||a.finale==='open')&&keys.every(id=>p.books[id].answers.length)){inPlot=true;rest=win=false;focus=true}
  else if(inPlot&&el.id==='again'){p.part=0;p.ending=false;p.assist=false;p.wrong=[];focus=true}
  else if(inPlot&&el.id==='guide'){p.assist=true}
@@ -2187,7 +2655,7 @@ function turn(p, k, n, after = false) {
   );
 }
 
-let showing = !(players[player].read || keys.some((k) => players[player].books[k].answers.length)),
+let showing = false,
   page = 0;
 const pages = [
   [
@@ -2336,11 +2804,7 @@ function bookAction(el) {
     window.scrollTo?.(0, 0);
     return true;
   }
-  if (el.id === 'sun' || el.id === 'moon') {
-    closeMovie();
-    page = 0;
-  }
-  if (!['sun', 'moon'].includes(el.id)) showing = false;
+  showing = false;
   return false;
 }
 $('film').addEventListener('error', () => {
@@ -2357,6 +2821,264 @@ $('film').addEventListener('ended', () => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && showing) closeGuide();
 });
+
+// The setup screen reuses the existing per-browser explorer records.
+// Colour stays in a draft until an explicit choice of play mode.
+let arrival = firstVisit() ? 'pick' : 'return';
+let draftTone = players[player].tone;
+const colours = ['#50e0cf', '#bda0ff', '#ff7d80'];
+const countClues = (p) => keys.reduce((sum, k) => sum + p.books[k].answers.length, 0);
+function nextMission(p) {
+  const requested = preferEntry && entry && p.books[entry].answers.length < 3;
+  if (requested) return entry;
+  const focused = p.books[p.focus];
+  const replay = p.finished && p.part < 3;
+  const unopened = keys.find((k) => !p.books[k].answers.length);
+  if (!unopened && (!p.finished || replay || inPlot)) return null;
+  if (focused.answers.length < 3 && (focused.hint || focused.eliminated.length)) return p.focus;
+  if (!countClues(p)) return p.focus;
+  return (
+    unopened ||
+    (focused.answers.length < 3 ? p.focus : keys.find((k) => p.books[k].answers.length < 3)) ||
+    null
+  );
+}
+function missionTitle(p, k) {
+  if (!k) return p.part === 3 ? 'The seventh shadow' : plot[p.part].scene;
+  return subjects[k][2];
+}
+function missionLine(p, k) {
+  if (!k) return p.part === 3 ? 'Read the ending' : 'The fort · ' + (p.part + 1) + ' of 3';
+  return (
+    subjects[k][0] +
+    ' with ' +
+    guides[k][0] +
+    ' · Clue ' +
+    (p.books[k].answers.length + 1) +
+    ' of 3'
+  );
+}
+function medal(i) {
+  return i
+    ? '<svg aria-hidden="true" viewBox="0 0 64 64"><path fill="#efeaff" d="M30 6a26 26 0 1 0 28 31A20 20 0 0 1 30 6"/><path d="M47 5q1 11 11 12-10 1-11 11-1-10-11-11 10-1 11-12" fill="#d5bbff"/></svg>'
+    : '<svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" fill="#fff3b8"/><g stroke="#ffcf7a" stroke-linecap="round" stroke-width="4">' +
+        Array.from(
+          { length: 12 },
+          (_, n) => '<path transform="rotate(' + n * 30 + ' 32 32)" d="M32 4v5"/>',
+        ).join('') +
+        '</g></svg>';
+}
+function picker() {
+  return (
+    '<p class="mini gold">The Thirteenth Chime</p><h1 id="arrivalTitle" tabindex="-1">Hi, I’m Bindu.</h1>' +
+    '<p class="welcomeLead">The clock struck thirteen and I fell out of a drawing. Can you help me find my way home?</p>' +
+    '<h2 id="chooseName">Who’s playing?</h2><div class="explorers" role="group" aria-labelledby="chooseName">' +
+    slotNames
+      .map((name, i) => {
+        const p = players[i],
+          count = countClues(p);
+        const note =
+          slots[i].status === 'damaged'
+            ? 'Check save'
+            : p.finished
+              ? 'Keeper · ' + count + '/18'
+              : count || p.read
+                ? count + ' of 18 clues'
+                : 'New adventure';
+        return (
+          '<button class="explorer" data-explorer="' +
+          i +
+          '">' +
+          medal(i) +
+          '<span><b>' +
+          name +
+          '</b><small>' +
+          note +
+          '</small></span></button>'
+        );
+      })
+      .join('') +
+    '</div><p class="localNote">Sharing this browser? Choose a different explorer for each child.</p>'
+  );
+}
+function setup() {
+  return (
+    '<p class="mini gold">The Thirteenth Chime · ' +
+    slotNames[player] +
+    '</p><h1 id="arrivalTitle" tabindex="-1">Let’s team up.</h1>' +
+    '<p class="welcomeLead">Pick a colour for Bindu’s jewels. Solve clues to earn new treasures to wear.</p>' +
+    '<div class="jewels" role="group" aria-label="Choose your jewel colour">' +
+    palettes
+      .map(
+        (label, i) =>
+          '<button data-jewel="' +
+          i +
+          '" aria-pressed="' +
+          (i === draftTone) +
+          '"><span style="--stone:' +
+          colours[i] +
+          '"></span>' +
+          label +
+          '</button>',
+      )
+      .join('') +
+    '</div>' +
+    '<h2 id="modeTitle">How will you play?</h2><div role="group" aria-labelledby="modeTitle" class="modeChoice">' +
+    '<button data-begin="pair"><span><b>Play together</b><small>One grown-up, one detective. Take turns.</small></span><span aria-hidden="true">→</span></button>' +
+    '<button data-begin="solo"><span><b>Play solo</b><small>I’ll solve the clues with Bindu.</small></span><span aria-hidden="true">→</span></button>' +
+    '</div><button id="changeExplorer" class="arrivalLink">← Choose another explorer</button>'
+  );
+}
+function returning(p) {
+  const earned = countClues(p),
+    found = keys.filter((k) => p.books[k].answers.length).length,
+    next = nextMission(p);
+  const action = next ? 'data-go="' + next + '"' : 'data-finale="open"';
+  return (
+    '<p class="mini gold">Welcome back, ' +
+    slotNames[player] +
+    ' · ' +
+    (p.pair ? 'Play together' : 'Play solo') +
+    '</p>' +
+    '<h1 id="arrivalTitle" tabindex="-1">Continue your adventure</h1>' +
+    '<p class="welcomeLead">' +
+    (p.finished ? 'Keeper of the fort · ' : '') +
+    'The Thirteenth Chime</p>' +
+    '<p class="arrivalCount">' +
+    earned +
+    ' of 18 clues · ' +
+    found +
+    ' of 6 treasures</p>' +
+    '<div class="meter" aria-hidden="true">' +
+    keys
+      .map((k) => '<div><i style="width:' + (p.books[k].answers.length * 100) / 3 + '%"></i></div>')
+      .join('') +
+    '</div>' +
+    '<div class="upNext"><span class="mini gold">' +
+    (p.part === 3 && !next ? 'The ending' : 'Next mission') +
+    '</span><h2>' +
+    missionTitle(p, next) +
+    '</h2><p>' +
+    missionLine(p, next) +
+    '</p></div>' +
+    '<div class="launchRow"><button class="start" id="continueJourney" ' +
+    action +
+    '>' +
+    (p.part === 3 && !next ? 'Read the ending' : 'Continue') +
+    ' →</button>' +
+    '<button class="arrivalLink" id="welcomeMap">Open my map</button></div>' +
+    '<button id="reviseSetup" class="arrivalLink">Change colour or play mode</button>'
+  );
+}
+function renderArrival(p) {
+  $('welcome').hidden = !arrival;
+  $('atlasBtn').hidden = !!arrival;
+  $('identity').hidden = arrival === 'pick' && from !== 'families';
+  if (!arrival) {
+    $('arrivalActions').innerHTML = '';
+    $('outfit').innerHTML = '';
+    return;
+  }
+  const identity = arrival !== 'pick',
+    tone = arrival === 'setup' ? draftTone : p.tone;
+  $('welcome').dataset.step = arrival;
+  $('welcome').style.setProperty('--gem', identity ? colours[tone] : '#ffd685');
+  $('arrivalPortrait').src = $('view').querySelector('img').getAttribute('src');
+  $('outfit').innerHTML = identity
+    ? gear(
+        'arrival',
+        Object.fromEntries(keys.map((k) => [k, Math.min(2, p.books[k].answers.length)])),
+        Object.fromEntries(keys.map((k) => [k, p.books[k].worn])),
+        tone,
+      )
+    : '';
+  $('crest').hidden = !identity;
+  $('crest').innerHTML = medal(player) + '<b>' + slotNames[player] + '</b>';
+  $('arrivalActions').innerHTML =
+    arrival === 'pick' ? picker() : arrival === 'setup' ? setup() : returning(p);
+}
+function focusArrival(id = 'arrivalTitle') {
+  $(id)?.focus({ preventScroll: true });
+  window.scrollTo?.(0, 0);
+}
+function restartWelcome() {
+  arrival = 'pick';
+  showing = false;
+  page = 0;
+  mapOpen = preferEntry = true;
+  win = inPlot = rest = false;
+}
+function selectJourney(i) {
+  closeMovie();
+  selectExplorer(i);
+  restartWelcome();
+  draftTone = players[player].tone;
+  arrival = firstVisit() ? 'setup' : 'return';
+  $('parents').open = false;
+  $('grownups').open = false;
+  draw();
+  focusArrival();
+}
+function arrivalAction(el) {
+  const a = el.dataset,
+    p = players[player];
+  if (el.id === 'readReport') {
+    $('openReport').click();
+    return true;
+  }
+  if (el.id === 'sun' || el.id === 'moon') {
+    const i = el.id === 'sun' ? 0 : 1;
+    if (i !== player || arrival === 'pick') selectJourney(i);
+    return true;
+  }
+  if (!arrival) return false;
+  if (a.explorer !== undefined) {
+    selectJourney(Number(a.explorer));
+    return true;
+  }
+  if (el.id === 'changeExplorer') {
+    arrival = 'pick';
+    draw();
+    focusArrival();
+    return true;
+  }
+  if (el.id === 'reviseSetup') {
+    draftTone = p.tone;
+    arrival = 'setup';
+    draw();
+    focusArrival();
+    return true;
+  }
+  if (a.jewel !== undefined) {
+    draftTone = Number(a.jewel);
+    renderArrival(p);
+    document.querySelector('[data-jewel="' + draftTone + '"]')?.focus({ preventScroll: true });
+    return true;
+  }
+  if (a.begin) {
+    p.pair = a.begin === 'pair';
+    p.tone = draftTone;
+    arrival = firstVisit() ? '' : 'return';
+    showing = !arrival;
+    $('grownups').open = false;
+    store();
+    draw();
+    focusArrival(showing ? 'chapter' : 'arrivalTitle');
+    return true;
+  }
+  if (el.id === 'welcomeMap') {
+    arrival = '';
+    mapOpen = true;
+    draw();
+    focusArrival('maptitle');
+    return true;
+  }
+  if (el.id === 'continueJourney') {
+    arrival = '';
+    return false;
+  }
+  return true;
+}
 
 draw();wireReport();
 </script></body></html>
