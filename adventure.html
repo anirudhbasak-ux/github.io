@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-bxXrxBMBdbfutIYhFvqDagmcedhsOSX0riSF9hsW/NU='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-pJwL/t+Gh6wXxEAECAj6BwDqUYZG3L3bYmMB/TQ+OZM='; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#060f21">
 <link rel="icon" href="./sutra-icon.png">
 <title>Sutra · The Thirteenth Chime</title>
@@ -852,6 +852,7 @@ footer a {
     font-size: 12px;
   }
 }
+#parents .syncLink{display:flex;align-items:center;width:fit-content;min-height:48px;font-weight:600;color:#ffde9f;text-decoration:underline;text-underline-offset:4px;margin-block:6px 10px}
 
 #welcome {
   --gem: #ffd685;
@@ -1309,7 +1310,7 @@ footer a {
       <p>The report shows solved clues, days with a solution and when a hint or retry helped. It can’t tell who helped at home.</p>
       <button id="readReport" class="arrivalLink">See parent report →</button>
     </details>
-    <p class="scope">Saved only in this browser, separate from lesson profiles, account backups and installed apps.</p>
+    <p class="scope">Saved in this browser. Parents in the private pilot can sync each explorer from the parent report.</p>
   </div>
 </section>
 <section id="opening" aria-label="Opening story" hidden><div id="scene" aria-live="polite"></div><video id="film" playsinline muted hidden preload="none" aria-label="The Thirteenth Chime. Silent illustrated prologue with text." src="./sutra-river-prologue-92e10465baae.mp4"></video><div id="screenNote" role="status"></div><div class="movieBar"><button id="movieBtn">▷ Watch the short film</button><button id="skipGuide">Go to map →</button></div></section>
@@ -1334,6 +1335,7 @@ footer a {
 <footer>
 <details id="parents">
 <summary>Parent report · This adventure</summary><div id="report"></div>
+<a class="syncLink" href="./account.html">Sync an adventure · Private parent pilot →</a>
 <button id="beginReset">Reset adventure</button>
 <div id="resetBox" hidden><p id="resetMessage" role="alert"></p><button id="keep">Keep playing</button><button id="erase">Delete adventure</button></div>
 </details>
@@ -2103,8 +2105,8 @@ const subjects={
  parampara:['Parampara','Rhythm Bells','The Lotus That Listened','A second chain of bells curls around Bindu’s ankle.','counting around a rhythm','ankle bells'],
  ghar:['Ghar','Lotus Seal','The Sixth Seal','A ring of golden petals opens around the seal.','mirror symmetry','lotus earring']
 },keys=Object.keys(subjects);
-const fresh=()=>({focus:'ganita',tone:0,pair:true,days:[],read:false,finished:false,part:0,ending:false,wrong:[],assist:false,books:Object.fromEntries(keys.map(k=>[k,{answers:[],paired:0,eliminated:[],hint:false,worn:true}]))});
-// Story-only state. No identity or account data. One independent key per explorer.
+const fresh=()=>({v:1,focus:'ganita',tone:0,pair:true,days:[],read:false,finished:false,part:0,ending:false,wrong:[],assist:false,books:Object.fromEntries(keys.map(k=>[k,{answers:[],paired:[],eliminated:[],hint:false,worn:true}]))});
+// One independent key per explorer. A parent can link it to an opaque account reference.
 const slotNames = ['Sun', 'Moon'];
 const storageStem = 'sutra.chime.v1.';
 const slotKey = (index) => storageStem + slotNames[index].toLowerCase();
@@ -2153,6 +2155,7 @@ function readSlot(index) {
     const data = JSON.parse(meta.snapshot);
     if (
       !data ||
+      (data.v !== undefined && data.v !== 1) ||
       !data.books ||
       !keys.every(
         (k) =>
@@ -2261,7 +2264,7 @@ function selectExplorer(index) {
       localStorage.setItem(chosenKey, slotNames[index].toLowerCase());
     } catch {}
   }
-  if (entry) players[index].focus = entry;
+  if (entry && players[index].pending !== 'task') players[index].focus = entry;
 }
 function firstVisit() {
   return !players[player].read && !keys.some((k) => players[player].books[k].answers.length);
@@ -2272,7 +2275,7 @@ function reportProgress(p) {
   const plays = keys.map((id) => p.books[id].answers.length);
   const solved = plays.reduce((s, n) => s + n, 0);
   const earned = plays.filter((n) => n > 0).length;
-  const together = keys.reduce((s, id) => s + p.books[id].paired, 0);
+  const together = keys.reduce((s, id) => s + p.books[id].paired.filter(Boolean).length, 0);
   const all = keys.flatMap((id) => p.books[id].answers);
   const first = all.filter((x) => x === 'solo').length;
   const result = p.finished
@@ -2347,7 +2350,7 @@ function reportProgress(p) {
         '</p>'
       : '') +
     '<p>Try a new example together next week. Ask what gave the answer away.</p>' +
-    '<p>These explorer slots live in this browser, separate from lesson profiles, account backups and installed apps. Anyone using this browser profile can see them. Clearing site data can erase them.</p>';
+    '<p>Sun and Moon save separately here. Anyone using this browser profile can see their adventures. Clearing browser data can erase unsynced progress. A parent can sync each explorer separately during the private pilot.</p>';
   $('beginReset').textContent = 'Reset ' + slotNames[player] + '’s adventure';
 }
 function actOnReport(el) {
@@ -2358,7 +2361,7 @@ function actOnReport(el) {
     $('resetMessage').textContent =
       'Delete ' +
       slotNames[player] +
-      '’s saved clues, treasures and story history here? This cannot be undone. ' +
+      '’s saved clues, treasures and story history in this browser? This also disconnects the explorer. Online copies stay in the parent account. This cannot be undone. ' +
       slotNames[1 - player] +
       ' and your library lessons will stay as they are.';
     $('erase').textContent = 'Delete ' + slotNames[player] + '’s adventure';
@@ -2433,26 +2436,33 @@ function clean(a){
  if(!a||!a.books)return p;
  p.pair=a.pair!==false;if(Array.isArray(a.days))p.days=[...new Set(a.days.filter(validDay))].sort().slice(-90);
  p.read=a.read===true;
+ // Carry the local parent binding through ordinary saves without exposing it
+ // to the UI or starting any network requests.
+ if(Object.hasOwn(a,'_chime'))p._chime=a._chime;
  if(keys.includes(a.focus))p.focus=a.focus;
  if([0,1,2].includes(a.tone))p.tone=a.tone;
  for(const key of keys){
   let v=a.books[key],z=p.books[key];if(!v)continue;
   if(Array.isArray(v.answers)&&v.answers.length<=3&&v.answers.every(x=>x==='solo'||x==='help'))z.answers=[...v.answers];
-  z.paired=Number.isInteger(v.paired)?Math.max(0,Math.min(z.answers.length,v.paired)):0;z.worn=v.worn!==false;
-  z.hint=v.hint===true;
-  if(Array.isArray(v.eliminated))z.eliminated=[...new Set(v.eliminated.filter(x=>[0,1,2].includes(x)&&x!==TASKS[key][z.answers.length]?.correct))];
+  // Older records counted paired answers, so preserve that total on migration.
+  z.paired=z.answers.map((_,i)=>Array.isArray(v.paired)?v.paired[i]===true:Number.isInteger(v.paired)&&i<v.paired);
+  z.worn=v.worn!==false;
+  z.hint=z.answers.length<3&&v.hint===true;
+  if(z.answers.length<3&&Array.isArray(v.eliminated))z.eliminated=[...new Set(v.eliminated.filter(x=>[0,1,2].includes(x)&&x!==TASKS[key][z.answers.length]?.correct))];
  }
  if(keys.every(k=>p.books[k].answers.length)){
   p.part=[0,1,2,3].includes(a.part)?a.part:0;
   p.finished=a.finished===true||p.part===3;
   p.ending=a.ending===true&&p.part<3;
-  p.wrong=Array.isArray(a.wrong)?a.wrong.filter(z=>[0,1,2].includes(z)&&plot[p.part]?.right!==z):[];
-  p.assist=a.assist===true||!!p.wrong.length;
+  p.wrong=!p.ending&&p.part<3&&Array.isArray(a.wrong)?[...new Set(a.wrong.filter(z=>[0,1,2].includes(z)&&plot[p.part]?.right!==z))]:[];
+  p.assist=!p.ending&&p.part<3&&(a.assist===true||!!p.wrong.length);
+  if(p.part<3&&a.pending==='fort')p.pending='fort';
  }
+ if(a.pending==='task'&&p.books[p.focus].answers.length<3)p.pending='task';
  return p;
 }
 let player=selected(),players=slotNames.map((_,i)=>readSlot(i)),win=false,rest=false,inPlot=false,pending=null;
-if(entry)players[player].focus=entry;
+if(entry&&players[player].pending!=='task')players[player].focus=entry;
 const palettes=['Peacock','Violet','Ruby'];
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function draw(){
@@ -2513,7 +2523,7 @@ document.addEventListener('click',e=>{
  else if(inPlot&&el.id==='guide'){p.assist=true}
  else if(inPlot&&el.id==='carry'&&p.ending){p.part++;if(p.part===3)p.finished=true;p.ending=false;p.wrong=[];p.assist=false;focus=true}
  else if(inPlot&&a.lock!==undefined&&plot[p.part]&&!p.ending){
-  if(Number(a.lock)===plot[p.part].right){touched(p);p.ending=true;focus=true}
+  if(Number(a.lock)===plot[p.part].right){touched(p);p.ending=true;p.assist=false;p.wrong=[];focus=true}
   else {p.wrong.push(Number(a.lock));p.assist=true}
  }
  else if(a.tone!==undefined){p.tone=Number(a.tone);tone=a.tone}
@@ -2523,8 +2533,12 @@ document.addEventListener('click',e=>{
  else if(el.id==='resume'||el.id==='next'){rest=win=false;focus=true}
  else if(!inPlot&&a.pick!==undefined&&q&&!win&&!rest){
   if(Number(a.pick)!==q.correct){b.eliminated.push(Number(a.pick))}
-  else{touched(p);if(p.pair)b.paired++;b.answers.push(b.eliminated.length||b.hint?'help':'solo');b.eliminated=[];b.hint=false;if(n===0)b.worn=true;win=true;focus=true;}
+  else{touched(p);b.paired.push(p.pair);b.answers.push(b.eliminated.length||b.hint?'help':'solo');b.eliminated=[];b.hint=false;if(n===0)b.worn=true;win=true;focus=true;}
  }else return;
+ if(inPlot){
+  if(p.part<3)p.pending='fort';else delete p.pending;
+ }else if(win||p.books[p.focus].answers.length===3)delete p.pending;
+ else p.pending='task';
  store();draw();
  if(focus)focusGame();else if(el.id==='wear') $('wear')?.focus({preventScroll:true});else if(el.disabled||el.id==='help'||el.id==='guide'||a.pick!==undefined||a.lock!==undefined) { const tip=document.querySelector('#game .tip');if(tip){tip.tabIndex=-1;tip.focus({preventScroll:true});tip.scrollIntoView?.({block:'nearest'})} }
  if(tone!==null) document.querySelector('[data-tone="'+tone+'"]')?.focus({preventScroll:true})
@@ -2831,6 +2845,8 @@ const countClues = (p) => keys.reduce((sum, k) => sum + p.books[k].answers.lengt
 function nextMission(p) {
   const requested = preferEntry && entry && p.books[entry].answers.length < 3;
   if (requested) return entry;
+  if (p.pending === 'fort' && p.part < 3) return null;
+  if (p.pending === 'task' && p.books[p.focus].answers.length < 3) return p.focus;
   const focused = p.books[p.focus];
   const replay = p.finished && p.part < 3;
   const unopened = keys.find((k) => !p.books[k].answers.length);
