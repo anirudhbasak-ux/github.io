@@ -67,7 +67,6 @@ main{padding-top:clamp(24px,4vw,46px)}
 .note.pending{border-left:3px solid var(--gold)}
 details{margin:18px 0}
 summary{font-weight:600;line-height:44px}
-#erase{color:var(--muted);font-size:14px}
 #storage{max-width:70ch}
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}.intro{grid-template-columns:1fr}.sky{display:flex;align-items:center;gap:8px;padding:14px}.sky svg{width:35%;height:66px}.sky .row{flex:1;justify-content:space-evenly}.sky strong{font-size:21px}}
 @media(max-width:510px){.grid{grid-template-columns:1fr;gap:10px}.subject{padding:15px 17px;display:grid;grid-template-columns:56px 1fr;column-gap:12px;align-items:center}.subject .row:first-child{grid-row:1/3}.subject .status,.progress{grid-column:1/-1;margin-top:4px}.subject .count{display:none}.sky svg{width:30%}.sky small{font-size:12px}.intro p{font-size:16px}h2{font-size:21px}.brand{font-size:24px}.intro{margin-bottom:24px}}
@@ -83,7 +82,7 @@ summary{font-weight:600;line-height:44px}
 <button id="back" hidden>← Subjects</button>
 </header>
 <main id="page"><noscript>Enable JavaScript to open the six recall activities.</noscript></main>
-<footer><span id="storage"></span><button id="erase">Clear this practice</button></footer>
+<footer><span id="storage">Answers aren’t saved. Go back to Subjects or switch tabs for a fresh turn.</span></footer>
 <script>
 'use strict';
 const subjects = {
@@ -155,145 +154,84 @@ const subjects = {
   }
 };
 const ids = Object.keys(subjects);
-const key = 'sutra.recall.v1';
 const $ = id => document.getElementById(id);
 const page = $('page');
-const blank = () => ({days:[], records:{}, last:''});
-const day = () => {
-  const d = new Date();
-  return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
-};
-let saved = true;
-function read(){
-  let raw;
-  try { raw = localStorage.getItem(key); } catch { saved = false; }
-  const s = blank();
-  if (!raw) return s;
-  try {
-    const data = JSON.parse(raw);
-    const date = d => typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
-    if(Array.isArray(data.days)) s.days = [...new Set(data.days.filter(date))];
-    for(const id of ids){
-      const r = data.records?.[id];
-      if(!r || !Number.isSafeInteger(r.count) || r.count<0 || !Array.isArray(r.missed)) continue;
-      const finished = r.count>0 && date(r.finished) ? r.finished : '';
-      const solution = subjects[id].cards[(r.count-(finished?1:0))%3][2];
-      const missed = [...new Set(r.missed.filter(i=>[0,1,2].includes(i)&&i!==solution))];
-      s.records[id]={count:r.count,finished,missed};
-    }
-    if(ids.includes(data.last) && s.records[data.last]) s.last = data.last;
-  } catch { return blank(); }
-  return s;
-}
-let state = read(), active = '';
-function notice(){
-  $('storage').textContent = saved
-    ? 'Practice here is shared in this browser, separate from learner profiles.'
-    : 'Storage is unavailable. Progress lasts only while this page stays open.';
-}
-function save(clear=false){
-  try {
-    if(clear) localStorage.removeItem(key);
-    else localStorage.setItem(key,JSON.stringify(state));
-    saved = true;
-  } catch { saved = false; }
-  notice();
-}
+let active = '', missed = [], card, finished = false;
 function show(html,focus=true){
-  $('back').hidden = false;
-  $('back').textContent = active ? '← Subjects' : '← Library';
-  $('erase').hidden = !!active;
+  $('back').hidden=false;
+  $('back').textContent=active?'← Subjects':'← Library';
   page.innerHTML=html;
-  if(focus) page.querySelector('h1').focus();
+  if(focus)page.querySelector('h1').focus();
 }
 const colors = s => '--accent:'+s.color+';--wash:'+s.color+'21';
 const icon = s => `<svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true" style="color:${s.color}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">${s.art}</svg>`;
 const points = [[18,61],[65,24],[120,42],[172,17],[218,62],[274,30]];
 function sky(){
-  const explored = ids.filter(id=>state.records[id]?.count);
   return `<aside class="sky"><svg viewBox="0 0 292 86" aria-hidden="true"><path d="M18 61L65 24L120 42L172 17L218 62L274 30" fill="none" stroke="#94bdea" stroke-dasharray="3 4"/>
-  ${points.map(([x,y],i)=>`<g transform="translate(${x} ${y})" fill="${explored.includes(ids[i])?subjects[ids[i]].color:'#526780'}"><circle r="17" opacity=".14"/><path d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z"/></g>`).join('')}</svg>
-  <div class="row"><div><strong>${state.days.length}</strong><small>Active ${state.days.length===1?'day':'days'}</small></div><div><strong>${explored.length} / 6</strong><small>Subjects tried</small></div></div></aside>`;
+  ${points.map(([x,y],i)=>`<g transform="translate(${x} ${y})" fill="${subjects[ids[i]].color}"><circle r="17" opacity=".14"/><path d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z"/></g>`).join('')}</svg>
+  <div><strong>Just for practice</strong><small>Your answers aren’t saved or added to a profile.</small></div></aside>`;
 }
 function home(focus=true){
-  active='';
-  const last = state.last;
-  const r = state.records[last];
-  const action = !r ? '' : !r.finished ? 'Continue' : r.finished!==day() ? 'Revisit' : '';
-  show(`<section class="intro"><div><div class="eyebrow">${state.days.length?'Welcome back':'A moment to remember'}</div>
+  active=''; missed=[]; card=undefined; finished=false;
+  show(`<section class="intro"><div><div class="eyebrow">One quick question</div>
   <h1 tabindex="-1">A little more<span style="color:var(--gold)">.</span></h1>
-  <p>Pick one question. Come back another day for a different one. Every visit can be just one answer.</p>
-  ${action?`<button class="primary" data-open="${last}">${action} ${subjects[last].name} →</button>`:''}</div>${sky()}</section>
-  <div class="row"><h2>Choose a subject</h2><small>One star for each subject explored</small></div>
+  <p>Pick a world. Try today’s question on your own or with someone at home. Come back tomorrow for a different one.</p></div>${sky()}</section>
+  <div class="row"><h2>Choose a world</h2><small>Try a guess. A hint will help if you get stuck.</small></div>
   <div class="grid">${ids.map(id=>{
-    const s=subjects[id], r=state.records[id], n=Math.min(3,r?.count||0);
-    const status=!r?'Try a question':!r.finished?'Continue question':r.finished===day()?'Review today’s answer':n===3?'Recall again':'Next question';
+    const s=subjects[id];
     return `<button class="subject" style="${colors(s)}" data-open="${id}">
-      <span class="row">${icon(s)}<span class="count">${n===3?'Set complete':n+' of 3'}</span></span>
+      <span class="row">${icon(s)}</span>
       <strong>${s.name}</strong><small>${s.topic}</small>
-      <span class="progress" aria-label="${n} of 3 questions explored">${[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')}</span>
-      <span class="row status">${status}<span aria-hidden="true">→</span></span>
+      <span class="row status">Try a question<span aria-hidden="true">→</span></span>
     </button>`;
   }).join('')}</div>`,focus);
 }
 function openSubject(id){
-  if(!ids.includes(id)) return;
-  active=id;
-  const r=state.records[id]??={count:0,finished:'',missed:[]};
-  if(r.finished && r.finished!==day()){ r.finished=''; r.missed=[]; }
-  state.last=id;
-  save();
+  if(!ids.includes(id))return;
+  active=id; missed=[]; finished=false;
+  // Local calendar date rotates all three original questions, including
+  // across a time-zone offset change. Never retain a prior learner's choice.
+  const d=new Date(),cards=subjects[id].cards;
+  const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+  card=cards[((day%cards.length)+cards.length)%cards.length];
   review();
 }
-const current = r => subjects[active].cards[(r.count-(r.finished?1:0))%3];
 function review(){
-  const s=subjects[active], r=state.records[active];
-  const [question,choices,answer,why]=current(r);
-  const n=Math.min(3,r.count);
+  const s=subjects[active];
+  const [question,choices,answer,why]=card;
   show(`<section class="review" style="${colors(s)}">
     <div class="row"><div><div class="eyebrow">${s.name}</div><small>${s.topic}</small></div>${icon(s)}</div>
     <h1 tabindex="-1">${question}</h1>
-    ${r.finished?`
+    ${finished?`
     <div class="note" role="status"><h2>${choices[answer]}</h2><p>${why}</p></div>
-    <div class="note"><h2>${r.count===1?'A star for '+s.name:r.count===3?'Set complete':n+' of 3 questions explored'}</h2>
-    <p>${r.count===1?'You’ve explored the first of three questions. ':''}That’s a good place to stop.</p>
-    <small>${state.days.length} active ${state.days.length===1?'day':'days'} across all subjects</small></div>
+    <div class="note"><h2><span aria-hidden="true">✦</span> You solved it!</h2><p>That’s a good place to stop.</p></div>
     <details><summary>For a parent or grown-up</summary><p>${s.parent}</p></details>
-    <div class="actions"><button class="primary" data-action="done">Done for now</button><button class="secondary" data-action="home">All subjects</button></div>`
-    : `<div class="choices">${choices.map((c,i)=>`<button class="choice" data-answer="${i}" ${r.missed.includes(i)?'disabled':''}><span>${'ABC'[i]}</span>${c}</button>`).join('')}</div>
-    ${r.missed.length?`<div class="note pending" role="status"><div class="eyebrow">Try another idea</div><p>${s.hint}</p></div>`:''}`}
+    <div class="actions"><button class="primary" data-action="done">Done for now</button><button class="secondary" data-action="home">Choose a world</button></div>`
+    : `<div class="choices">${choices.map((c,i)=>`<button class="choice" data-answer="${i}" ${missed.includes(i)?'disabled':''}><span>${'ABC'[i]}</span>${c}</button>`).join('')}</div>
+    ${missed.length?`<div class="note pending" role="status"><div class="eyebrow">Try another idea</div><p>${s.hint}</p></div>`:''}`}
   </section>`);
 }
 function answer(i){
-  const r=state.records[active];
-  if(!r || r.finished || ![0,1,2].includes(i) || r.missed.includes(i))return;
-  if(i===current(r)[2]){
-    r.count++;
-    r.finished=day();
-    r.missed=[];
-    if(!state.days.includes(r.finished))state.days.push(r.finished);
-  } else r.missed.push(i);
-  save();
+  if(!active || finished || ![0,1,2].includes(i) || missed.includes(i))return;
+  if(i===card[2])finished=true;
+  else missed.push(i);
   review();
 }
-const leave = () => location.assign('./library.html');
+function leave(){home(false);location.assign('./library.html')}
 $('back').onclick=()=>active?home():leave();
-$('erase').onclick=()=>{
-  if(!confirm('Clear quick challenges and active days for all six subjects in this browser? Learner profiles will stay intact.'))return;
-  state=blank();
-  save(true);
-  home();
-};
-page.onclick = e=>{
-  const b=e.target.closest('button');
-  if(!b||b.disabled)return;
-  const {open,answer:choice,action}=b.dataset;
+page.onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button||button.disabled||!page.contains(button))return;
+  const {open,answer:choice,action}=button.dataset;
   if(open)openSubject(open);
   else if(choice!==undefined)answer(Number(choice));
   else if(action==='home')home();
   else if(action==='done')leave();
 };
-notice();
+// A tab switch or restored page must not reveal the last child's answers.
+window.addEventListener('pagehide',()=>home(false));
+window.addEventListener('pageshow',e=>{if(e.persisted)home(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)home(false)});
 home(false);
 </script>
 </body>
