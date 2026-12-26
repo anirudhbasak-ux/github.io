@@ -1,0 +1,2362 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-L+99Ph9pvgYGoMfH+PO7eUuo+bimk7GRZ7nuHVoXTAs='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#060f21">
+<link rel="icon" href="./sutra-icon.png">
+<title>Sutra · The Thirteenth Chime</title>
+<meta name="description" content="Help Bindu find the rest of herself. Solve puzzles together or solo with six guides, a river map and one secret fort. A free adventure from Sutra.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 19% 27%,#152d56,transparent 48%),#060f21;color:#fff6e2;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Avenir Next","Segoe UI",sans-serif;min-height:100vh}button,select{font:inherit;cursor:pointer;color:inherit;background:none;border:0}button{touch-action:manipulation;transition:background-color .18s,transform .15s}button:active{transform:scale(.98)}button:focus-visible,summary:focus-visible{outline:3px solid #00aeca;outline-offset:3px}button:disabled{cursor:default}
+header,main,footer{max-width:1200px;margin:auto;width:91%}header,footer,.row,.between,nav,.switch{display:flex;align-items:center;gap:12px}.between,header{justify-content:space-between}header{padding:22px 0}.mark{font-weight:690;letter-spacing:-1px;font-size:24px}.star{color:#f2c16a}.small,.mini,.tag{font-size:12px;letter-spacing:.12em;font-weight:690;text-transform:uppercase}.switch{border-radius:25px;padding:4px;background:#a5b2d71d;gap:2px}.switch button{border-radius:25px;font-size:14px;min-width:74px;padding:9px 13px;font-weight:650}.switch button[aria-pressed=true]{background:#ffe4ac;color:#182748}
+main{display:grid;grid-template-columns:.97fr 1.07fr;gap:4%;align-items:center}.show{text-align:center;position:relative;min-width:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,3.4vw,53px);font-weight:610;line-height:1.08;letter-spacing:-.045em;margin-top:8px}.tag{color:#ffce77}#view{position:relative;width:min(100%,46vh,440px);aspect-ratio:1/1;margin:12px auto 0;isolation:isolate}#view>img,#view>svg{position:absolute;width:100%;height:100%;left:0;top:0;object-fit:contain}#view>img{filter:drop-shadow(4px 12px 14px #05091974)}#view:before,#view:after{content:"";position:absolute;inset:5% 1%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at 50% 52%,#295b97,#1a396f 59%,transparent 70%);border:1px solid #ffd59250;transform:rotate(-34deg)}#view:after{inset:6% -3%;transform:rotate(32deg);border:1px dashed #ffd59245;background:none}#view.lit{background:radial-gradient(closest-side,#fdb5536b,transparent)}.show .row{justify-content:center}.tone{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid transparent}.tone[aria-pressed=true]{border-color:#ffdf94}.tone span{width:24px;height:24px;border-radius:50%;background:var(--color);box-shadow:inset -2px -5px 7px #08101f70,inset 2px 2px 5px #ffffffe5}.colors{margin-top:8px;color:#e6eafa;font-size:14px}.cover{border-radius:25px;overflow:hidden;position:relative;background:#0e1e3b;height:clamp(110px,18vh,176px);color:white;margin:-26px -26px 23px;border-radius:24px 24px 0 0}.cover img{width:100%;height:100%;object-fit:cover;object-position:center 44%}.cover .caption{position:absolute;inset:0;display:flex;justify-content:flex-end;flex-direction:column;padding:16px 26px;text-align:left;background:linear-gradient(transparent 6%,#0a12222e 40%,#051331ef)}.caption h3{font-size:22px;letter-spacing:-.5px;font-weight:570}.caption .tag{font-size:11px;letter-spacing:.14em}
+#game{background:#fff9ee;color:#101e39;border-radius:25px;padding:26px;box-shadow:0 25px 70px #02091948;min-width:0}.small{color:#8d4f12;font-size:11px}.number{font-variant-numeric:tabular-nums}.question{font-size:clamp(22px,1.85vw,29px);letter-spacing:-.65px;line-height:1.23;font-weight:600;margin:12px 0 20px}.answer{width:100%;display:flex;align-items:center;gap:13px;border-radius:14px;min-height:51px;padding:10px 14px;margin:8px 0;border:1px solid #ddd6c8;background:#fffdf8;text-align:left;font-weight:550;font-size:17px}.letter{background:#eceff5;border-radius:50%;display:inline-grid;place-items:center;min-width:31px;height:31px;font-weight:600;font-size:14px;color:#203f64}.answer:hover:enabled{background:#e7f4f4;border-color:#2b758c}.answer:disabled{color:#605f63;background:#ebe8e4}.good{background:#c8efe3;color:#07433c;border-color:#8cd7cd}.help{color:#5c6167;font-size:15px;margin-top:12px}.tip{color:#805219;background:#ffedc5;padding:12px 15px;border-radius:13px;font-size:16px;margin-top:14px}.under{border-bottom:1px solid currentColor;padding:5px 1px;font-size:15px;font-weight:560;color:#146062}.primary,.quiet{background:#113668;border-radius:14px;font-weight:600;padding:13px 17px;min-height:49px;color:white}.quiet{background:#e8e6e1;color:#22314a}.done .row{flex-wrap:wrap;margin-top:22px}.done h2{font-size:32px;color:#123965;letter-spacing:-1px;margin:4px 0 9px;line-height:1.13}.done p{font-size:17px}.done .good{border-radius:14px;padding:13px 15px;margin-top:19px}.done .under{margin-top:17px}.counter{font-weight:550;color:#3b5362;font-size:14px}.show .mini{color:#bbcfe2;font-size:11px}#trail{grid-column:1/-1;padding:26px 0 10px}.guide{font-size:14px;color:#c1d3e8}.line{height:1px;background:#cce0f32b;flex:1}
+nav{display:grid;grid-template-columns:repeat(6,1fr);margin:12px 0;gap:9px}nav button{background:#152743;display:flex;align-items:flex-start;flex-direction:column;justify-content:center;min-height:82px;border:1px solid #293953;border-radius:15px;text-align:left;padding:11px 14px}.item{font-weight:620;font-size:16px}.sub{margin-top:2px;color:#c0d3ec;font-size:13px}nav button[aria-pressed=true]{border-color:#e9bc73;background:#253d5d;color:#ffda90}nav button:hover{background:#213c62}.pips{display:flex;gap:6px;align-items:center;margin-top:8px}.pip{width:13px;height:4px;border-radius:3px;background:#4d6282}.earned{background:#ffd77b}.bloom{animation:glow .75s ease 1}@keyframes glow{0%{opacity:.4;transform:scale(.92)}50%{filter:drop-shadow(0 0 12px #ffe497)}100%{transform:scale(1);opacity:1}}footer{padding:13px 0 30px;color:#b0c3dc;font-size:13px;justify-content:space-between;flex-wrap:wrap}summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px;color:#ffe1a5;font-weight:600}summary:before{content:'+'}details[open] summary:before{content:'−'}footer details{width:100%}#report{line-height:1.65;background:#112541;padding:17px;border-radius:15px}#report b{color:#ffedc9}
+@media(max-width:860px){nav{grid-template-columns:repeat(3,1fr)}main{gap:0 3%}.cover{height:120px}.question{font-size:22px}.guide{font-size:13px}}
+@media(max-width:680px){header{padding:12px 0}.mark{font-size:21px}.mark .mini{display:none}main{display:block}.show{margin-bottom:12px}h1{font-size:25px;margin-top:3px}#view{width:min(53vw,25vh,218px);margin-top:1px}.colors{margin:0}.tone{width:38px;height:38px}.switch button{min-width:55px;padding:9px}.guide{line-height:1.3}#game{padding:18px}.cover{margin:-18px -18px 14px;height:86px}.cover .caption{padding:9px 18px}.caption h3{font-size:18px}.answer{font-size:16px;padding:7px 11px;min-height:46px;gap:10px}.question{font-size:20px;margin:9px 0 12px}.show>.mini{display:none}.done h2{font-size:25px}.done p{font-size:16px}.row{gap:7px}nav{grid-template-columns:repeat(2,1fr)}.colors button.under{color:#eecb88}.tag,.small{font-size:10px}#trail{padding:19px 0 4px}.counter{font-size:13px}.guide{max-width:60%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#premise{margin:12px auto 0;max-width:405px;line-height:1.4;color:#d0e0fa;font-size:17px}.dialog{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.35;color:#273958;margin:0 0 15px}.dialog b{display:block;color:#8a4a19;font-size:14px;margin-bottom:2px}.done .dialog{margin:16px 0}.face{background:#fff1c9;flex-shrink:0;overflow:hidden;border:2px solid #e7bd7b;border-radius:50%;width:58px;height:58px;display:inline-block;position:relative}.face img{position:absolute;width:200%;height:200%;top:0;left:0;object-fit:cover}.face.happy img{top:-100%;left:-100%}.face.whole img{width:100%;height:100%;left:0;top:0;object-fit:contain}.face+.face{margin-left:-28px;margin-top:28px}.casefile{font-size:15px;line-height:1.4;background:#f4ebd8;padding:11px 13px;border-radius:12px;margin-bottom:15px}.casefile div+div{margin-top:6px}nav .face{width:44px;height:44px;margin-bottom:6px}#gate button{margin:8px 0;background:#ffdfa6;color:#172847}.done p+.good{margin-bottom:2px}.done .row{gap:7px}main{gap:0 4%}#view{width:min(88%,40vh,410px)}@media(max-width:680px){#view{width:min(45vw,20vh,196px)}#premise{font-size:14px;margin:7px auto 0}.dialog{font-size:15px;gap:10px;margin:0 0 10px}.face{width:48px;height:48px}nav button{display:grid;grid-template-columns:auto 1fr;gap:0 9px;padding:10px}nav .face{grid-row:1/4;margin:auto 0;width:38px;height:38px}.sub{font-size:12px}.item{font-size:15px}.done .row button{font-size:15px;padding:11px 12px}.good{font-size:15px}.guide{font-size:12px}}@media(max-width:365px){nav .face{display:none}nav button{display:flex}}
+@font-face{font-family:DM;src:url('./sutra-20ccb90498-DMSans_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url('./sutra-b3ee9c6f27-DMSans_600SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:DM;src:url('./sutra-3764a2ce62-DMSans_700Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+[hidden] {
+  display: none !important;
+}
+#atlas {
+  width: 91%;
+  max-width: 1110px;
+  margin: 0 auto 16px;
+  display: grid;
+  grid-template-columns: 1fr minmax(360px, 53%);
+  gap: 5%;
+  align-items: center;
+}
+#atlasBtn {
+  margin-left: auto;
+  border-radius: 30px;
+  min-height: 44px;
+  background: #1c304f;
+  padding: 10px 17px;
+  font-size: 14px;
+  font-weight: 640;
+  color: #f9e8c3;
+}
+#atlasBtn span,
+.gold {
+  color: #ffd07b;
+}
+#valley {
+  position: relative;
+  width: min(100%, 54vh, 630px);
+  min-width: 350px;
+  aspect-ratio: 2/3;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow:
+    0 18px 45px #02082080,
+    0 0 0 1px #d7b47d60;
+  justify-self: center;
+  isolation: isolate;
+}
+#valley > img,
+#thread,
+#spots {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+#thread {
+  fill: none;
+  stroke-linecap: round;
+}
+.glimmer {
+  filter: drop-shadow(0 0 1px #ffaa00);
+}
+.place {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  display: grid;
+  justify-items: center;
+  font-size: clamp(12px, 1.7vh, 15px);
+  font-weight: 680;
+  line-height: 1.25;
+  padding: 4px 6px;
+  min-width: 64px;
+  min-height: 54px;
+}
+.place:active,
+.place:hover:enabled {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.token {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #ffe0a2;
+  background: linear-gradient(#375d8c, #143356);
+  font-size: 17px;
+  color: #fff;
+  box-shadow: 0 2px 8px #070b1b99;
+}
+.strip {
+  display: grid;
+  margin-top: -2px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: #071933f5;
+  border: 1px solid #fcd187b3;
+  box-shadow: 0 3px 7px #030e2285;
+}
+.stars {
+  font-size: 12px;
+  color: #ffda8d;
+  letter-spacing: 2px;
+}
+.found .token {
+  background: linear-gradient(#55bcac, #086260);
+}
+.place:disabled .token {
+  background: #1c2c43;
+}
+.found .strip {
+  background: #063b43;
+}
+.here .token {
+  background: linear-gradient(#fff5ca, #feb639);
+  color: #212b41;
+  box-shadow: 0 0 11px 5px #ffb32189;
+  animation: beckon 3s ease infinite;
+}
+.fort {
+  z-index: 1;
+}
+.fort .strip {
+  font-size: 13px;
+}
+#maptitle {
+  font-size: clamp(42px, 5.1vw, 76px);
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+  margin: 18px 0;
+  font-weight: 590;
+}
+#call {
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.44;
+  color: #e2eafa;
+}
+#pathCta p {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #ccd8ed;
+  max-width: 360px;
+}
+.start {
+  display: block;
+  background: linear-gradient(#ffe6b0, #f7c167);
+  border-radius: 15px;
+  padding: 15px 25px;
+  color: #132447;
+  font-weight: 670;
+  font-size: 18px;
+  margin: 21px 0 6px;
+}
+#record {
+  margin: 28px 0 18px;
+  color: #d5e2f7;
+  font-size: 15px;
+}
+#record b {
+  color: #ffe3a1;
+}
+.meter {
+  display: flex;
+  gap: 5px;
+  margin: 12px 0;
+}
+.meter div {
+  flex: 1;
+  background: #395070;
+  border-radius: 12px;
+}
+.meter i {
+  height: 6px;
+  border-radius: 10px;
+  display: block;
+  background: #ffce73;
+}
+.ledger {
+  max-width: 480px;
+  padding-left: 20px;
+}
+.place:focus-visible {
+  outline: 3px solid white;
+  border-radius: 12px;
+  background-color: #082c56a6;
+}
+@keyframes beckon {
+  50% {
+    box-shadow: 0 0 9px 10px #ffd77e88;
+  }
+}
+@media (max-width: 900px) {
+  #atlas {
+    gap: 4%;
+    grid-template-columns: 1fr 1.1fr;
+  }
+  #valley {
+    min-width: min(330px, 100%);
+  }
+  .ledger {
+    padding-left: 0;
+  }
+  #record {
+    font-size: 13px;
+  }
+  #record .between {
+    gap: 5px;
+  }
+  .mark .mini {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  #atlas {
+    display: flex;
+    flex-direction: column;
+    width: 94%;
+    gap: 12px;
+  }
+  #valley {
+    width: min(100%, 48vh, 435px);
+    min-width: min(100%, 300px);
+    border-radius: 20px;
+  }
+  .ledger {
+    max-width: 440px;
+    width: 100%;
+    display: contents;
+  }
+  #heroName {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  #maptitle {
+    font-size: clamp(26px, 7.9vw, 34px);
+    margin: -7px 0 0;
+  }
+  #call {
+    font-size: 14px;
+    line-height: 1.33;
+    max-width: 390px;
+    text-align: center;
+    margin-top: -3px;
+  }
+  #record {
+    margin: 0;
+    width: min(96%, 420px);
+    font-size: 13px;
+  }
+  .meter {
+    margin: 7px 0 0;
+  }
+  #pathCta {
+    order: 2;
+    width: 100%;
+    text-align: center;
+  }
+  #pathCta p {
+    margin: auto;
+    font-size: 14px;
+  }
+  .start {
+    margin: 11px auto 0;
+    font-size: 16px;
+    padding: 13px 22px;
+  }
+  #atlasBtn {
+    padding: 8px 11px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+  header {
+    gap: 6px;
+  }
+  .token {
+    width: 29px;
+    height: 29px;
+    font-size: 15px;
+  }
+  .place {
+    padding: 1px;
+    min-width: 56px;
+    min-height: 48px;
+    font-size: 12px;
+  }
+  .strip,
+  .fort .strip {
+    font-size: 12px;
+    padding: 2px 7px;
+  }
+  .stars {
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .mark {
+    font-size: 18px;
+  }
+  #atlasBtn {
+    padding: 7px 9px;
+  }
+  .switch button {
+    min-width: 46px;
+    font-size: 13px;
+    padding: 9px 6px;
+  }
+  .place {
+    line-height: 1.14;
+  }
+  .mark .star {
+    display: none;
+  }
+}
+
+.turn {
+  padding: 12px 14px;
+  background: #eeecff;
+  border-radius: 14px;
+  font-size: 15px;
+  color: #273665;
+  line-height: 1.35;
+  margin: 0 0 14px;
+}
+.turn b {
+  color: #51387e;
+  margin-right: 3px;
+}
+.turn div + div {
+  margin-top: 6px;
+}
+.done .turn {
+  margin-top: 12px;
+}
+.partners {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 28px;
+  background: #ffffff15;
+  gap: 3px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.partners button {
+  font-weight: 580;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 24px;
+}
+.partners [aria-pressed='true'] {
+  background: #c9eced;
+  color: #0f3645;
+}
+#team {
+  margin: 4px 0 16px;
+}
+#mode {
+  margin-top: 10px;
+}
+@media (max-width: 720px) {
+  #team {
+    margin: 0;
+  }
+  .partners {
+    font-size: 14px;
+    padding: 2px;
+  }
+  .partners button {
+    min-height: 39px;
+    padding: 7px 13px;
+  }
+  #mode {
+    margin-top: 4px;
+  }
+}
+#opening {
+  width: 91%;
+  max-width: 1070px;
+  margin: 1vh auto 20px;
+}
+#scene {
+  background: #142947;
+  border-radius: 25px;
+  overflow: hidden;
+  border: 1px solid #eeb6733d;
+}
+.plate {
+  height: clamp(190px, 39vh, 410px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.plate > img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.plate .tiny {
+  position: absolute;
+  right: 10%;
+  bottom: 0;
+  height: 75%;
+  filter: drop-shadow(0 0 12px #ffd378ae);
+  animation: appear 0.6s ease-out;
+}
+.sparkle {
+  position: absolute;
+  top: 25%;
+  right: 38%;
+  font-size: 36px;
+  color: #fff5c1;
+  text-shadow: 0 0 12px #ffba39;
+  animation: shine 3s ease-in-out infinite;
+}
+.lines {
+  padding: clamp(19px, 3vw, 34px) 5%;
+  text-align: center;
+}
+.lines h1 {
+  font-size: clamp(29px, 3.5vw, 50px);
+  margin-bottom: 17px;
+}
+.lines p {
+  font-size: clamp(18px, 1.53vw, 22px);
+  max-width: 700px;
+  margin: 7px auto;
+  color: #dbeaff;
+}
+.lines p:first-of-type {
+  font-weight: 600;
+  color: #fff4d7;
+}
+.lines .row,
+.voices,
+.movieBar {
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lines .row {
+  margin-top: 22px;
+}
+.lines .start {
+  margin: 0;
+  padding: 13px 20px;
+  font-size: 16px;
+}
+.voices {
+  color: #ffd582;
+  margin-bottom: 12px;
+}
+.voices .face + .face {
+  margin-top: 0;
+}
+.voices .face {
+  width: 44px;
+  height: 44px;
+}
+.movieBar {
+  margin: 12px auto;
+}
+#film {
+  display: block;
+  margin: auto;
+  max-height: 69vh;
+  max-width: 100%;
+  border-radius: 20px;
+  background: black;
+}
+.movieBar button,
+#readAgain {
+  font-size: 15px;
+  color: #ffdc98;
+  padding: 10px 14px;
+  border: 1px solid #ffdd8861;
+  border-radius: 14px;
+  min-height: 44px;
+}
+#readAgain {
+  margin-top: 12px;
+}
+.movieBar button:hover,
+#readAgain:hover {
+  background: #19335b;
+}
+#opening[hidden] {
+  display: none;
+}
+#atlasBtn {
+  white-space: nowrap;
+}
+@keyframes shine {
+  50% {
+    opacity: 0.3;
+    transform: scale(0.65);
+  }
+}
+@keyframes appear {
+  0% {
+    opacity: 0.15;
+  }
+}
+@media (max-width: 720px) {
+  .plate {
+    height: clamp(150px, 29vh, 38vw);
+    min-height: 165px;
+  }
+  .lines h1 {
+    margin: 6px 0 14px;
+  }
+  .lines .row {
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .lines .row button {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+  .movieBar {
+    gap: 6px;
+  }
+  #readAgain {
+    margin: 0;
+    order: 3;
+  }
+  #opening {
+    margin: 0 auto 14px;
+  }
+  .plate .tiny {
+    right: 4%;
+  }
+  .movieBar button {
+    font-size: 14px;
+  }
+}
+
+body {
+  font-family: DM, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+a:focus-visible {
+  outline: 3px solid #ffcb79;
+  outline-offset: 4px;
+}
+header {
+  padding-top: max(14px, env(safe-area-inset-top));
+  padding-bottom: 0;
+}
+header,
+.switch,
+.partners {
+  flex-wrap: wrap;
+}
+button,
+.switch button,
+.partners button,
+.under,
+summary,
+.tone {
+  min-height: 44px;
+}
+.mark {
+  display: flex;
+  align-items: center;
+  color: #fffaf1;
+  text-decoration: none;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  gap: 8px;
+  min-height: 46px;
+}
+.mark img {
+  width: 2.25em;
+  height: 2.25em;
+  margin: -0.55em -0.5em -0.55em -0.46em;
+}
+#ribbon,
+#alert,
+body > noscript {
+  margin: 0 auto 6px;
+  width: 91%;
+  max-width: 1200px;
+}
+#ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #e0eafc;
+}
+#ribbon a,
+#ribbon button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  padding: 0;
+}
+#ribbon a:before {
+  content: '←';
+  margin-right: 6px;
+}
+#ribbon button {
+  color: #ffda90;
+}
+#ribbon a:hover,
+#ribbon button:hover {
+  text-decoration: underline;
+}
+#alert {
+  background: #fff0c9;
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: #3c1a0f;
+}
+#alert button {
+  text-decoration: underline;
+  font-weight: 700;
+}
+#atlas {
+  padding: 0 0 28px;
+}
+#valley {
+  background: linear-gradient(160deg, #344275, #104557 55%, #342640);
+}
+#atlasBtn {
+  min-height: 44px;
+}
+.plate .tiny {
+  pointer-events: none;
+}
+#screenNote {
+  text-align: center;
+  color: #ffda90;
+}
+#report {
+  font-size: 16px;
+  padding: clamp(16px, 3vw, 30px);
+  color: #dae8fc;
+}
+#report p {
+  max-width: 65ch;
+  margin-top: 12px;
+}
+#report .summaryHead {
+  display: flex;
+  gap: 6px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: start;
+  font-size: 18px;
+}
+#report ul {
+  padding: 12px 0 10px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 16px;
+}
+#report li {
+  border-top: 1px solid #ffffff26;
+  padding-top: 10px;
+}
+.week {
+  display: flex;
+  gap: 4px;
+  width: min(100%, 420px);
+  margin-top: 12px;
+}
+.week span {
+  flex: 1;
+  text-align: center;
+  border-radius: 10px;
+  background: #1b3459;
+  color: #d8e6ff;
+  font-size: 14px;
+  padding: 5px 0;
+}
+.week .played {
+  background: #c9eced;
+  color: #0f3645;
+  font-weight: 700;
+}
+.week .played:after {
+  content: '✓';
+  display: block;
+}
+footer {
+  font-size: 14px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+footer summary {
+  font-size: 16px;
+}
+footer a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+#beginReset {
+  padding: 10px 0;
+  color: #f7c29b;
+  text-decoration: underline;
+}
+#resetBox {
+  font-size: 16px;
+  padding: 18px 0;
+}
+#resetBox button {
+  margin: 10px 10px 0 0;
+  color: #0c2142;
+  padding: 12px 16px;
+  border-radius: 15px;
+  background: #ffdb95;
+  font-weight: 600;
+}
+#resetBox #erase {
+  background: #51232f;
+  color: #ffdad7;
+}
+#game {
+  scroll-margin: 16px;
+}
+#game .between {
+  flex-wrap: wrap;
+}
+#game .under,
+#game .quiet {
+  min-height: 44px;
+}
+#game .under {
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#mode,
+#team {
+  text-align: inherit;
+}
+#colors .tone {
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 720px) {
+  #ribbon {
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+  .mark {
+    font-size: 22px;
+    gap: 5px;
+  }
+  #valley {
+    min-width: min(100%, 320px);
+  }
+  #colors {
+    gap: 6px;
+  }
+  .tone span {
+    width: 21px;
+    height: 21px;
+  }
+  #atlas {
+    padding-bottom: 8px;
+  }
+  #play {
+    display: block;
+  }
+  .lines h1 {
+    font-size: clamp(28px, 7.2vw, 40px);
+  }
+}
+@media (max-width: 390px) {
+  .mark {
+    font-size: 19px;
+  }
+  .mark img {
+    width: 2em;
+    height: 2em;
+  }
+  #ribbon {
+    gap: 2px;
+  }
+  .partners button {
+    padding: 7px 10px;
+  }
+  .switch button {
+    min-width: 45px;
+    font-size: 12px;
+  }
+  #atlasBtn {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  #colors {
+    flex-wrap: wrap;
+  }
+  .lines p {
+    font-size: 16px;
+  }
+  .ledger {
+    max-width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  header {
+    width: 95%;
+  }
+  .mark {
+    font-size: 18px;
+    gap: 3px;
+  }
+  .mark img {
+    display: none;
+  }
+  .partners button {
+    font-size: 13px;
+  }
+  .place .strip,
+  .fort .strip {
+    padding: 2px 5px;
+  }
+  #record .between {
+    flex-wrap: wrap;
+  }
+  .week span {
+    font-size: 12px;
+  }
+}
+</style></head>
+<body><header>
+<a href="./index.html" class="mark" aria-label="Sutra home"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjNhMCIgc3RvcC1vcGFjaXR5PSIuOTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMTgiIHN0b3AtY29sb3I9IiNmZmQzNWEiIHN0b3Atb3BhY2l0eT0iLjcyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjM5IiBzdG9wLWNvbG9yPSIjZmY5NDI2IiBzdG9wLW9wYWNpdHk9Ii4zOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iI2ZmNzIxMSIgc3RvcC1vcGFjaXR5PSIuMTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmM1MTEwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJyYXNzIiB4Mj0iMSIgeTI9Ii4xMiI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM2MjMxMDkiLz48c3RvcCBvZmZzZXQ9Ii4wOCIgc3RvcC1jb2xvcj0iI2RhNzkyMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4yIiBzdG9wLWNvbG9yPSIjZmZlMDgwIi8+PHN0b3Agb2Zmc2V0PSIuMjkiIHN0b3AtY29sb3I9IiNkOTg3MjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDMiIHN0b3AtY29sb3I9IiM4MjM0MGEiLz48c3RvcCBvZmZzZXQ9Ii41MyIgc3RvcC1jb2xvcj0iI2I1NTkxMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii43IiBzdG9wLWNvbG9yPSIjZmZiYzQzIi8+PHN0b3Agb2Zmc2V0PSIuODEiIHN0b3AtY29sb3I9IiNmZmYxYTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuOSIgc3RvcC1jb2xvcj0iI2JkNjExMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU0MjQwOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icmltIiB4Mj0iMSIgeTI9Ii4wMyI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmVkOTciLz48c3RvcCBvZmZzZXQ9Ii4yMyIgc3RvcC1jb2xvcj0iI2RmODUyNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmZmRlNyIvPjxzdG9wIG9mZnNldD0iLjY0IiBzdG9wLWNvbG9yPSIjZmZkNjZhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjg2IiBzdG9wLWNvbG9yPSIjYmE1NjE1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmMzllIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJvaWwiIGN4PSIuNSIgY3k9Ii4zNiIgcj0iLjU2Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmJhYyIvPjxzdG9wIG9mZnNldD0iLjI0IiBzdG9wLWNvbG9yPSIjZmZiNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjYjU1ODA3Ii8+PHN0b3Agb2Zmc2V0PSIuOTQiIHN0b3AtY29sb3I9IiM1NTIwMGQiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNoYWRvdyIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjJhMyIgc3RvcC1vcGFjaXR5PSIuNiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjZmZjNTQ5IiBzdG9wLW9wYWNpdHk9Ii4xMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNzEwMDUiIHN0b3Atb3BhY2l0eT0iLjg2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmaXJlIiB4Mj0iLjA4IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZjc5MTMiLz48c3RvcCBvZmZzZXQ9Ii4yOSIgc3RvcC1jb2xvcj0iI2ZmYjExYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjZmZlZjY3Ii8+PHN0b3Agb2Zmc2V0PSIuODciIHN0b3AtY29sb3I9IiNmZmZhZDMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjc5MDIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8c3R5bGU+CiAgICBAa2V5ZnJhbWVzIHN3YXkgewogICAgICAwJSwxMDAle3RyYW5zZm9ybTpyb3RhdGUoMCl9IDIxJXt0cmFuc2Zvcm06cm90YXRlKC0yLjFkZWcpfQogICAgICA0NCV7dHJhbnNmb3JtOnJvdGF0ZSguNWRlZyl9IDYwJXt0cmFuc2Zvcm06cm90YXRlKC0xZGVnKX0KICAgICAgODMle3RyYW5zZm9ybTpyb3RhdGUoMi44ZGVnKX0KICAgIH0KICAgIEBrZXlmcmFtZXMgYnVybiB7MCUsMTAwJXtvcGFjaXR5Oi45MX0zNyV7b3BhY2l0eTouNzZ9NTcle29wYWNpdHk6Ljk2fTc2JXtvcGFjaXR5Oi44NX19CiAgICBAbWVkaWEgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246bm8tcHJlZmVyZW5jZSkgewogICAgICAjZmxhbWV7dHJhbnNmb3JtLW9yaWdpbjo2MHB4IDYycHg7YW5pbWF0aW9uOnN3YXkgMi4zMnMgZWFzZS1pbi1vdXQgMn0KICAgICAgI2F1cmF7YW5pbWF0aW9uOmJ1cm4gMS41MnMgZWFzZS1pbi1vdXQgM30KICAgIH0KICA8L3N0eWxlPgogIDxlbGxpcHNlIGlkPSJhdXJhIiBjeD0iNjAiIGN5PSI0OCIgcng9IjU4IiByeT0iNDgiIGZpbGw9InVybCgjbGlnaHQpIi8+CiAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iODIiIHJ4PSI0NyIgcnk9IjIxIiBmaWxsPSJ1cmwoI2xpZ2h0KSIgb3BhY2l0eT0iLjMyIi8+CiAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTAwIiByeD0iMjEiIHJ5PSIzIiBmaWxsPSIjMDMwNTBjIiBvcGFjaXR5PSIuNTgiLz4KICA8cGF0aCBkPSJNNTQgODVRNTYgOTIgNDUgOTVRNDIgOTYgNDMgOThRNjAgMTAzIDc3IDk4UTc4IDk2IDc1IDk1UTY0IDkyIDY2IDg1IiBmaWxsPSJ1cmwoI2JyYXNzKSIgc3Ryb2tlPSIjZDY4ZDM0Ii8+CiAgPHBhdGggZD0iTTQ1IDk2UTYwIDk5IDc1IDk2TTUxIDkyUTYwIDk0IDY5IDkyIiBzdHJva2U9InVybCgjcmltKSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICA8cGF0aCBpZD0iY3VwIiBkPSJNMjYgNjNDMzEgODQgNDkgOTAgNjAgOTBDNzUgOTAgODkgODIgOTQgNjNaIiBmaWxsPSJ1cmwoI2JyYXNzKSIgc3Ryb2tlPSIjZTY5MzM0Ii8+CiAgPHBhdGggZD0iTTI2IDYzQzMxIDg0IDQ5IDkwIDYwIDkwQzc1IDkwIDg5IDgyIDk0IDYzWiIgZmlsbD0idXJsKCNzaGFkb3cpIi8+CiAgPHBhdGggZD0iTTMwIDcyUTYwIDg0IDkwIDcyTTQyIDg0UTYwIDkxIDc4IDg0IiBzdHJva2U9InVybCgjcmltKSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMjUgNjJRMzQgNTUgNTcgNTZMNjEgNTNMNjUgNTZRODQgNTUgOTUgNjJDODggNzUgMzMgNzUgMjUgNjJaIiBmaWxsPSJ1cmwoI29pbCkiIHN0cm9rZT0idXJsKCNyaW0pIiBzdHJva2Utd2lkdGg9IjIuOCIvPgogIDxwYXRoIGQ9Ik0yOCA2NVE1NyA4MCA5MiA2NSIgc3Ryb2tlPSIjZmZlNThlIiBzdHJva2Utd2lkdGg9IjIuMSIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik01MSA2NVE1OCA2MSA2MCA1NiIgc3Ryb2tlPSIjNzMzNDEyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxnIGlkPSJmbGFtZSI+CiAgICA8cGF0aCBkPSJNNjAgNjFDNDIgNTYgNDggNDIgNTUgMzFDNTkgMjUgNjAgMjIgNjEgMTVDNjIgMjcgNzQgMzYgNzMgNDhRNzMgNjAgNjAgNjEiIGZpbGw9InVybCgjZmlyZSkiLz4KICAgIDxwYXRoIGQ9Ik02MCA2MEM0OSA1OCA1MSA0OCA1NiA0MFE2MCAzNCA2MSAyOUM2MSAzNyA2OSA0MiA2OCA1MVE2OCA1OSA2MCA2MCIgZmlsbD0iI2ZmZmRlMSIvPgogICAgPHBhdGggZD0iTTU5IDYwUTUzIDU0IDYwIDQ1UTY3IDU0IDYyIDYwIiBmaWxsPSIjZmZmIi8+CiAgPC9nPgo8L3N2Zz4K">Sutra</a>
+<button id="atlasBtn" aria-controls="atlas">Map</button><div class="switch" aria-label="Choose your explorer"><button id="sun">☀ Sun</button><button id="moon">☾ Moon</button></div></header>
+<div id="ribbon"><a id="return" href="./library.html">Back to library</a><button id="openReport" aria-controls="parents">Parent report</button></div>
+<div id="alert" hidden role="alert"><span id="saveMessage"></span> <button id="refreshSlot" hidden>Reload</button></div>
+<noscript>Turn on JavaScript to open the map. <a href="./library.html">Return to the library</a>.</noscript>
+<section id="opening" aria-label="Opening story" hidden><div id="scene" aria-live="polite"></div><video id="film" playsinline muted hidden preload="none" aria-label="The Thirteenth Chime. Silent illustrated prologue with text." src="./sutra-river-prologue-92e10465baae.mp4"></video><div id="screenNote" role="status"></div><div class="movieBar"><button id="movieBtn">▷ Watch the short film</button><button id="skipGuide">Go to map →</button></div></section>
+<section hidden id="atlas"  aria-label="Your adventure map">
+<div class="ledger">
+<div class="mini gold" id="heroName">Sun’s map</div>
+<h1 id="maptitle" tabindex="-1">The Thirteenth Chime</h1>
+<p id="call">You put your pencil down. It keeps drawing. A tiny elephant climbs off the page. “I’ve lost the rest of me.”</p>
+<div id="record"></div>
+<div id="team"></div><div id="pathCta"></div><button id="readAgain">Read the prologue</button>
+</div>
+<div id="valley">
+<img loading="lazy" src="./sutra-river-map-9948886b8f80.webp" alt="The path runs from the clock past the doors and palace, through the forest to the lotus pond, Nani’s house and the fort." />
+<svg id="thread" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+<div id="spots"></div></div>
+</section>
+<main id="play" hidden><section class="show"><div class="mini">Sutra · The river fort</div><h1>The Thirteenth Chime</h1><p id="premise"></p>
+<div id="view"><img alt="Bindu, the little star elephant" src="./sutra-river-bindu-fad9c4ec8b8b.webp"><svg id="layer" viewBox="0 0 1254 1254" role="img" aria-label="Bindu’s gear"></svg></div>
+<div id="colors" class="row colors" aria-label="Jewel colours"></div><div id="mode"></div><div id="gate"></div></section>
+<section id="game" aria-label="Adventure" aria-live="polite"></section>
+<section id="trail"><div class="row"><b id="tally"></b><span class="line"></span><span class="guide">Solve one clue with each guide to open the last chapter.</span></div><nav id="subjects" aria-label="Adventures"></nav></section></main>
+<footer>
+<details id="parents">
+<summary>Parent report · This adventure</summary><div id="report"></div>
+<button id="beginReset">Reset adventure</button>
+<div id="resetBox" hidden><p id="resetMessage" role="alert"></p><button id="keep">Keep playing</button><button id="erase">Delete adventure</button></div>
+</details>
+<span id="saving"></span><a href="./support.html">Help for parents</a>
+</footer>
+<script>// Bindu's six treasures. Transparent SVG layer for the original 1254-square portrait.
+function gear(face, levels = {}, worn = {}, palette = 0) {
+  const rank = (key) => (worn[key] ? Number(levels[key]) || 0 : 0);
+  if (!['ganita', 'vigyan', 'itihas', 'prakriti', 'parampara', 'ghar'].some(rank)) return '';
+  const colors = [
+    ['#d5fff1', '#55efe3', '#058e99', '#06425e'],
+    ['#f8ecff', '#d1a1ff', '#844eda', '#321668'],
+    ['#fff4cf', '#ff9675', '#dc354f', '#731140'],
+  ][palette] || ['#d5fff1', '#55efe3', '#058e99', '#06425e'];
+  const [ice, lit, hue, base] = colors;
+  const id = 'binduGear' + colors[2].slice(1);
+  const paint = (name) => 'url(#' + id + name + ')';
+  const gold = paint('gold'),
+    enamel = paint('enamel'),
+    dial = paint('dial'),
+    bead = paint('bead');
+  const umber = '#753414',
+    light = '#fff4b1',
+    night = '#210f36';
+  const stops = (list) =>
+    list
+      .map((color, i) => '<stop offset="' + i / (list.length - 1) + '" stop-color="' + color + '"/>')
+      .join('');
+  const grad = (key, list) =>
+    '<linearGradient id="' +
+    id +
+    key +
+    '" x1="25%" x2="63%" y1="0%" y2="100%">' +
+    stops(list) +
+    '</linearGradient>';
+  const radial = (key, list) =>
+    '<radialGradient id="' +
+    id +
+    key +
+    '" cx="38%" cy="25%" r="76%">' +
+    stops(list) +
+    '</radialGradient>';
+  const defs =
+    '<defs>' +
+    grad('gold', ['#fff9bc', '#ffce4d', '#c4771a', '#ffdf79', '#ed9821', '#9f4318']) +
+    grad('enamel', [ice, lit, hue, base]) +
+    radial('dial', [hue, base, '#201442']) +
+    radial('bead', ['#fffde0', '#ffe684', '#ffb328', '#af4817']) +
+    '<radialGradient id="' +
+    id +
+    'glow"><stop stop-color="#fff7ae"/><stop offset=".35" stop-color="#ffcd48" stop-opacity=".53"/><stop offset="1" stop-color="#ffb825" stop-opacity="0"/></radialGradient></defs>';
+  const group = (transform, body) => '<g transform="' + transform + '">' + body + '</g>';
+  const at = (x, y, body, angle = 0) =>
+    group('translate(' + x + ' ' + y + ') rotate(' + angle + ')', body);
+  const path = (d, f = 'none', stroke = 'none', w = 0) =>
+    '<path d="' + d + '" fill="' + f + '" stroke="' + stroke + '" stroke-width="' + w + '"/>';
+  const line = (d, c, w) => path(d, 'none', c, w);
+  const orb = (x, y, r, f, stroke = 'none', w = 0) =>
+    '<circle cx="' +
+    x +
+    '" cy="' +
+    y +
+    '" r="' +
+    r +
+    '" fill="' +
+    f +
+    '" stroke="' +
+    stroke +
+    '" stroke-width="' +
+    w +
+    '"/>';
+  const ring = (n, make) =>
+    Array.from({ length: n }, (_, i) => group('rotate(' + (i * 360) / n + ')', make(i))).join('');
+  const jewel = (x, y, r) =>
+    orb(x, y, r + 3, bead, umber, 2) +
+    orb(x, y, r, enamel, base, 2) +
+    orb(x - r * 0.25, y - r * 0.43, r * 0.27, ice);
+  const shine = (x, y, r) =>
+    at(
+      x,
+      y,
+      group(
+        'scale(' + r / 20 + ')',
+        orb(0, 0, 45, paint('glow')) +
+          path('M0 -25 Q3 -3 20 0 Q3 2 0 25 Q-3 2 -20 0 Q-3 -2 0 -25Z', '#fffdda'),
+      ),
+    );
+  const chain = (d) =>
+    line(d, night, 16) + line(d, '#a35413', 12) + line(d, '#ffd257', 8) + line(d, light, 3);
+  const gem = 'M0 -25 L18 -3 0 24 -18 -3Z';
+  const cut =
+    path(gem, enamel, light, 4) + path('M0 -20 L-13 -3 0 0Z', ice) + path('M13 -3 L0 19 0 0Z', base);
+  let out = '';
+
+  // Clock pendant suspended just below the jaw, with twelve separate hour marks.
+  const watch = rank('ganita');
+  if (watch) {
+    out += chain('M546 640 Q610 699 696 716 Q776 691 805 651');
+    out += at(
+      693,
+      787,
+      orb(0, 10, 82, '#190b32aa') +
+        (watch > 1
+          ? ring(8, () => path('M-15 -73 L0 -104 15 -73Z', gold, umber, 3) + jewel(0, -84, 6))
+          : '') +
+        orb(0, -76, 16, gold, umber, 4) +
+        orb(0, -76, 7, night) +
+        orb(0, 0, 78, gold, umber, 4) +
+        orb(0, 0, 73, 'none', light, 3) +
+        orb(0, 0, 64, dial, umber, 4) +
+        orb(0, 0, 60, 'none', '#fff193', 2) +
+        ring(12, (i) =>
+          line(
+            'M0 -51 V' + (i % 3 === 0 ? '-39' : '-47'),
+            i % 3 === 0 ? light : '#ffda77',
+            i % 3 === 0 ? 7 : 4,
+          ),
+        ) +
+        path('M-30 -17 L2 -4 30 -34 7 4 0 9Z', light, umber, 2) +
+        line('M-28 -17 L0 1 30 -34', '#fff4af', 5) +
+        line('M-4 -8 L14 32', '#ffae54', 3) +
+        jewel(0, 0, 8) +
+        (watch > 1 ? shine(53, -56, 19) + shine(-48, 59, 12) : ''),
+      -8,
+    );
+  }
+
+  // A spectral crystal levitates in the clear space over the large ear.
+  const prism = rank('vigyan');
+  if (prism) {
+    const refraction =
+      prism > 1
+        ? ['#ff736c', '#ffc347', '#fff48c', '#59eac7', '#6bcdff', '#b596ff']
+            .map((c, i) => line('M38 1 L' + (187 - i * 7) + ' ' + (-62 + i * 20), c, 9))
+            .join('') +
+          line('M-162 -42 L-33 0', light, 10) +
+          shine(-149, -37, 11) +
+          shine(166, -56, 12)
+        : '';
+    out += at(
+      242,
+      119,
+      refraction +
+        orb(0, 0, 109, paint('glow')) +
+        path('M-78 47 L1 -86 85 46 2 88Z', gold, umber, 5) +
+        path('M-66 41 L1 -72 11 29Z', enamel, ice, 3) +
+        path('M1 -72 L73 40 11 29Z', '#4f70d6', ice, 3) +
+        path('M-66 41 L11 29 73 40 2 76Z', base, lit, 3) +
+        path('M1 -72 L-7 17 -66 41Z', '#d0fffc88') +
+        path('M-6 -60 L-41 27 -62 38Z', '#f9ffffcc') +
+        path('M12 -34 L55 33 34 26Z', '#bdffff88') +
+        line('M-44 4 L12 13 44 -5', '#fffde6', 4) +
+        shine(9, 13, 21) +
+        shine(-1, -77, 11) +
+        (prism > 1 ? shine(79, 46, 15) + jewel(3, 75, 7) : ''),
+      -8,
+    );
+  }
+
+  // Twin bastions and a recess of enamel above the hairline.
+  const crown = rank('itihas');
+  if (crown) {
+    const spire =
+      path('M-25 1 L-20 -34 -27 -41 Q-19 -54 0 -72 Q20 -55 27 -41 L20 -34 25 1Z', gold, umber, 3) +
+      path('M-9 -8 V-24 Q0 -40 9 -24 V-8Z', base) +
+      line('M-22 -39 H22', light, 5) +
+      jewel(0, -55, 8);
+    out += at(
+      652,
+      142,
+      (crown > 1 ? at(-65, -22, spire, -9) + at(65, -22, spire, 9) : '') +
+        path(
+          'M-108 -42 L-65 -14 -36 -46 0 -96 37 -46 66 -15 110 -41 91 32 Q0 13 -91 34Z',
+          gold,
+          umber,
+          5,
+        ) +
+        path('M-91 -20 L-60 1 -30 -32 0 -78 31 -33 61 1 93 -19 83 14 Q0 -1 -83 16Z', dial, light, 3) +
+        line('M-91 24 Q0 3 91 23', light, 5) +
+        at(0, -30, group('scale(1.35)', cut)) +
+        jewel(-79, 0, 8) +
+        jewel(78, -1, 8) +
+        orb(0, -92, 8, bead) +
+        (crown > 1 ? shine(-75, -77, 14) + shine(80, -76, 13) + shine(0, -90, 12) : ''),
+      -9,
+    );
+  }
+
+  // A leaf sprays out from the gold tie at the base of the tail tuft.
+  const leaf =
+    path('M0 0 C-45 19 -48 84 0 129 C48 84 45 19 0 0Z', enamel, umber, 5) +
+    path('M0 2 Q-31 53 0 125 Q13 63 0 2Z', lit) +
+    line('M0 5 Q-4 57 0 121 M-2 54 L-23 30 M0 81 L25 54 M0 97 L-20 76', light, 3);
+  const forest = rank('prakriti');
+  if (forest) {
+    out += at(
+      147,
+      794,
+      (forest > 1
+        ? at(-2, 5, group('scale(.82)', leaf), 48) + at(0, 5, group('scale(.72)', leaf), -13)
+        : '') +
+        at(-1, 8, group('scale(1.15 1.3)', leaf), 17) +
+        path('M-40 1 Q-5 0 12 -36 L25 -12 Q12 15 -27 21Z', gold, umber, 4) +
+        jewel(-4, -4, 14) +
+        (forest > 1 ? jewel(-42, 138, 11) + shine(-78, 81, 14) + shine(-18, -13, 13) : ''),
+    );
+  }
+
+  // A pierced lotus medallion on the lower rim of the large ear.
+  const seal = rank('ghar');
+  if (seal) {
+    out += at(
+      385,
+      845,
+      orb(0, 8, 68, '#140f2f75') +
+        chain('M4 -89 Q18 -62 0 -49') +
+        jewel(5, -92, 13) +
+        (seal > 1
+          ? ring(
+              8,
+              () =>
+                path('M-18 -47 Q-23 -60 0 -80 Q23 -61 18 -47Z', gold, umber, 3) + orb(0, -64, 6, lit),
+            )
+          : '') +
+        orb(0, 0, 57, gold, umber, 4) +
+        orb(0, 0, 49, dial, light, 3) +
+        ring(6, () => path('M0 -8 Q-24 -27 0 -44 Q24 -27 0 -8Z', enamel, light, 3)) +
+        orb(0, 0, 14, bead, umber, 2) +
+        orb(-3, -4, 5, light) +
+        (seal > 1 ? shine(-43, -40, 12) + shine(27, 60, 10) : ''),
+      5,
+    );
+  }
+
+  // The bell ribbon follows the angle of the extended front ankle.
+  const bells = rank('parampara');
+  if (bells) {
+    const bell =
+      orb(0, -13, 8, gold, umber, 2) +
+      orb(0, 4, 18, bead, umber, 3) +
+      line('M-14 8 Q0 14 14 8 M0 11 V20', umber, 3) +
+      orb(-5, -2, 4, light);
+    out += at(
+      682,
+      1030,
+      path('M-96 -33 Q0 -9 96 -33 L99 11 Q0 42 -99 12Z', dial, night, 5) +
+        line('M-96 -33 Q0 -9 96 -33 M-99 12 Q0 42 99 11', '#ffc752', 9) +
+        line('M-96 -36 Q0 -12 96 -36 M-99 9 Q0 39 99 8', light, 3) +
+        [-72, -36, 0, 36, 72].map((x) => jewel(x, 3 - (x * x) / 780, 8)).join('') +
+        (bells > 1
+          ? chain('M-92 20 Q-47 74 0 29 Q47 74 92 20') + at(-43, 57, bell) + at(43, 57, bell)
+          : '') +
+        at(-78, 31, bell, 11) +
+        at(0, 45, bell) +
+        at(78, 31, bell, -11) +
+        (bells > 1 ? shine(69, 23, 13) + shine(-39, -10, 12) : ''),
+      -21,
+    );
+  }
+  return '<g stroke-linejoin="round" stroke-linecap="round">' + defs + out + '</g>';
+}
+
+const TASKS = {
+  ganita: [
+    {
+      ask: 'The tower bell rings at 6:50. The brass elephant wakes 15 minutes later. What time is it?',
+      choices: ['6:55', '7:05', '7:15'],
+      correct: 1,
+      hint: 'An hour has 60 minutes. How many of your 15 minutes get you to 7:00?',
+      why: 'It takes 10 minutes to reach 7:00. You still have 5 minutes left, so the elephant wakes at 7:05.',
+    },
+    {
+      ask: 'A secret stair appears at 8:45 and vanishes at 9:10. How long can Bindu see it?',
+      choices: ['15 minutes', '35 minutes', '25 minutes'],
+      correct: 2,
+      hint: 'Count up to 9:00 first. Then count from 9:00 until the stair fades.',
+      why: 'The stair glows for 15 minutes before 9:00 and 10 more after it. That makes 25 minutes.',
+    },
+    {
+      ask: 'The hour thief rode the clock wheel for 20 minutes and jumped off at 5:05. When did the ride begin?',
+      choices: ['4:45', '4:55', '5:25'],
+      correct: 0,
+      hint: 'You know when the ride ended. Wind the clock back to 5:00. How much farther back must you go?',
+      why: 'Going back 5 minutes gets you to 5:00. Go back the other 15 minutes to reach 4:45.',
+    },
+  ],
+  vigyan: [
+    {
+      ask: 'A brass ring sticks out from a door. Priya shines a torch from the left. Where is the ring’s shadow?',
+      choices: ['Left of the ring', 'Directly behind the ring', 'Right of the ring'],
+      correct: 2,
+      hint: 'Light travels straight. Trace a line from the torch through the ring’s edge and on to the door.',
+      why: 'The ring blocks light travelling from left to right. That leaves a dark patch to its right.',
+    },
+    {
+      ask: 'A stone nose sticks out of a wall. Its shadow points down the wall. Where is the hidden lamp?',
+      choices: ['Above the nose', 'Below the nose', 'Level with the nose'],
+      correct: 0,
+      hint: 'Trace the path backwards from the shadow, past the tip of the nose, towards the light.',
+      why: 'A lamp above the nose shines down. The nose blocks the light that would reach the wall below.',
+    },
+    {
+      ask: 'A puppet stays still. Its shadow must slide left on a screen to catch a fish. Which way should the lamp move?',
+      choices: ['Left', 'Right', 'Up'],
+      correct: 1,
+      hint: 'Picture a line from the lamp through the puppet to the screen. The puppet is the turning point.',
+      why: 'As the lamp moves right, the blocked rays point farther left. The shadow slides left across the screen.',
+    },
+  ],
+  itihas: [
+    {
+      ask: 'Of 4 fort towers, just one is hidden behind another from the gate. How many can the gate guard see?',
+      choices: ['3 towers', '2 towers', '4 towers'],
+      correct: 0,
+      hint: 'Hold one thumb in front of the other and close one eye. How many thumbs can you see if they line up?',
+      why: 'The pair looks like one tower from the gate. The other two stand apart. The guard sees three.',
+    },
+    {
+      ask: 'A boatman drew 5 flags. A guard saw only 3 at the same moment. Which clue could explain both accounts?',
+      choices: [
+        'Two flags went up later',
+        'All five flew in plain sight',
+        'A wall hid two from the guard',
+      ],
+      correct: 2,
+      hint: 'Both people looked at the same time. Think about what stood between each person and the flags.',
+      why: 'A wall can block the view from the road and leave the view from the river clear.',
+    },
+    {
+      ask: 'An old sketch shows one arch. Could a second arch be hidden directly behind it? Which new sketch would help most?',
+      choices: ['A closer view on the same line', 'A view from the side', 'The same view at sunset'],
+      correct: 1,
+      hint: 'Which artist could see the gap between two arches that line up from the front?',
+      why: 'From the side, the arches would stand apart. A drawing from that angle can reveal the hidden one.',
+    },
+  ],
+  prakriti: [
+    {
+      ask: 'Rain dotted the river mud with tiny pits. A calf’s foot pressed some pits flat. Which came first?',
+      choices: ['The footstep', 'The raindrops', 'Both at once'],
+      correct: 1,
+      hint: 'Imagine pressing your thumb into dotted clay. What has to be there before you can flatten it?',
+      why: 'The foot could only squash pits that were already there. The rain fell before that step.',
+    },
+    {
+      ask: 'A deer track crosses a fallen leaf. The hoof punched a hole right through it into the mud. What happened last?',
+      choices: ['The deer stepped there', 'The leaf fell', 'The leaf grew on a branch'],
+      correct: 0,
+      hint: 'Could the hoof punch through a leaf that was still up in the tree?',
+      why: 'The leaf grew, then fell onto the mud. Only then could the hoof punch through it.',
+    },
+    {
+      ask: 'An elephant flattened a wheel track. That wheel had cut across a paw print. Which mark came second?',
+      choices: ['The elephant print', 'The paw print', 'The wheel track'],
+      correct: 2,
+      hint: 'Find the mark that covered an older one and was itself covered by a newer one.',
+      why: 'The wheel crossed the paw print before the elephant stepped on its track. The wheel came in the middle.',
+    },
+  ],
+  parampara: [
+    {
+      ask: 'Kaveri counts tintal from 1 to 16, then starts over. A lotus opens on beat 15. Which beat comes two taps later?',
+      choices: ['Beat 2', 'Beat 16', 'Beat 1'],
+      correct: 2,
+      hint: 'Beat 15 is where you start. Tap once for the next beat, then tap once more.',
+      why: 'The first tap lands on 16. The next takes you back to 1, the first beat of a new round.',
+    },
+    {
+      ask: 'The bell rings on beat 3 of every 16-beat round. The drum has just played beat 14. How many taps until the bell?',
+      choices: ['3 taps', '5 taps', '6 taps'],
+      correct: 1,
+      hint: 'How many taps finish this round? Then count the taps up to the bell in the next round.',
+      why: 'Count 15, 16, then 1, 2, 3. That fifth tap makes the bell ring.',
+    },
+    {
+      ask: 'A dance repeats beats 1 to 16. A petal lights up four beats before beat 2 of the next round. When does it light up?',
+      choices: ['Beat 14', 'Beat 15', 'Beat 6'],
+      correct: 0,
+      hint: 'Start on beat 2 and step backwards. Which number comes just before beat 1?',
+      why: 'One step back is 1. Keep going back through 16, 15 and 14. The petal lights up on 14.',
+    },
+  ],
+  ghar: [
+    {
+      ask: 'Nani folds a paper flower down the middle. A dot sits 2 squares left of the fold. Where will it touch the other half?',
+      choices: [
+        '2 squares right of the fold',
+        '1 square right of the fold',
+        '4 squares right of the fold',
+      ],
+      correct: 0,
+      hint: 'As the paper folds, the dot stays the same distance from the crease.',
+      why: 'The dot travels to the other side of the fold. It lands 2 squares away, at the same height.',
+    },
+    {
+      ask: 'A mirror line runs left to right across a kolam. A bud is 3 steps above the line. Where is its twin?',
+      choices: ['3 steps to the right of the bud', '3 steps above the line', '3 steps below the line'],
+      correct: 2,
+      hint: 'Imagine folding the top half down. Trace a path straight from the bud to the line and keep going.',
+      why: 'The twin sits straight below the bud, just as far from the line on the lower half.',
+    },
+    {
+      ask: 'Two stars on a ribbon are 8 squares apart in a straight row. A fold makes one touch the other. Where is the fold?',
+      choices: [
+        '2 squares from the first star',
+        '4 squares from the first star',
+        '8 squares from the first star',
+      ],
+      correct: 1,
+      hint: 'The fold must be equally far from each star. Split the gap into two equal parts.',
+      why: 'Four squares on each side make eight. Folding at the halfway point brings the stars together.',
+    },
+  ],
+};
+
+const faces={"ganita":"./sutra-river-ganita-437e152604ca.webp","vigyan":"./sutra-river-vigyan-d6bbd8ec316d.webp","itihas":"./sutra-river-itihas-6045cb52b9aa.webp","prakriti":"./sutra-river-prakriti-2b46557ec835.webp","parampara":"./sutra-river-parampara-f4aca9e403c4.webp","ghar":"./sutra-river-ghar-794708eef4ce.webp"};const sets={"clock":"./sutra-river-clock-e032f2344c9d.webp","doors":"./sutra-river-doors-1436a9ee8b47.webp","river":"./sutra-river-river-e1bda1fabc20.webp","tracks":"./sutra-river-tracks-329ba689f742.webp","drums":"./sutra-river-drums-5fb593710eef.webp","tin":"./sutra-river-tin-98232890c2a8.webp","keeper":"./sutra-river-keeper-db6c4255cbb4.webp","lotus":"./sutra-river-lotus-076e8dd64fa4.webp","calf":"./sutra-river-calf-39c5190420a1.webp","ink":"./sutra-river-ink-89b83c7c25ed.webp"};const PLAIN=false;
+const guides = {
+  ganita: [
+    'Aryabhata',
+    '“I can wake the elephant. Priya, can you catch its shadow?”',
+    'At 7:05 the elephant wakes. Your pendant stops the clock. Priya catches a moving shadow in a jar.',
+    'The stair has a brass handrail. It is warm.',
+    'A tiny footprint sits inside the clock.',
+  ],
+  vigyan: [
+    'Priya',
+    '“This shadow has a trunk. Hold my torch while I open the fort.”',
+    'The prism sends light through the right arch. A rolled chart falls into the Archivist’s lap.',
+    'A dot of lamplight moves across the chart.',
+    'The shadow waves. Bindu waves back.',
+  ],
+  itihas: [
+    'The Archivist',
+    '“Arjun, my chart shows four towers at the water gate. You only saw three. Which one moved?”',
+    '“None moved!” The crown lines up with three towers. Arjun spots steps behind the hidden fourth.',
+    'The boatman sketches a footprint on the steps.',
+    'Two sketches meet at the same river bend.',
+  ],
+  prakriti: [
+    'Arjun',
+    '“A calf crossed the mud by those steps. Kaveri, did you hear a bell before the rain or after?”',
+    'The plume shakes off a drop of rain. You follow the newer prints. A calf lifts her foot. Bindu lifts hers too.',
+    'Kaveri finds a little bell under the leaf.',
+    '“Look,” says Arjun. “The calf casts no shadow.”',
+  ],
+  parampara: [
+    'Kaveri',
+    '“The calf’s bell plays Nani’s tune. One beat is missing. Help me find it.”',
+    'Your bells ring on beat one. A stone lotus opens. Inside lies half of Nani’s kolam.',
+    'Nani taps the answer on her tea tin.',
+    'The last note makes the pencil in your hand tremble.',
+  ],
+  ghar: [
+    'Nani',
+    '“I drew a secret path when I was your age. Will you help me finish it?”',
+    'The seal leaves a gold dot on the other half. Nani sends the pattern to Aryabhata. “Now turn your clock over.”',
+    'The old pattern looks just like Bindu’s ear.',
+    'On the back of the clock is a space for a new Keeper.',
+  ],
+};
+const plot = [
+  {
+    art: 'clock',
+    pair: ['ganita', 'vigyan'],
+    scene: 'The hour inside the jar',
+    line: 'Aryabhata wants to wind the clock. “Wait,” says Priya. “You’ll send the shadow to the wrong door.”',
+    ask: 'Set the pendant and aim the prism. Which way opens the fort?',
+    notes: [
+      'The bell rang at 6:50. The elephant woke 15 minutes later.',
+      'Priya shone the torch from the left. The shadow marked the arch.',
+    ],
+    answers: ['7:05 · Left arch', '7:15 · Right arch', '7:05 · Right arch'],
+    right: 2,
+    hint: 'Ten minutes take you to seven. Then add five. The shadow falls away from the torch.',
+    proof:
+      '7:05. A thread of light slips through the right arch. The Archivist unrolls the river chart.',
+  },
+  {
+    art: 'calf',
+    pair: ['itihas', 'prakriti'],
+    scene: 'Two trails to the river',
+    line: '“Four towers,” says the Archivist. “Only three from here,” says Arjun. A calf calls from the reeds.',
+    ask: 'Use the crown and plume. Which trail did the calf take?',
+    notes: [
+      'One of four towers hides behind another at the gate.',
+      'The calf’s foot squashed the little pits made by rain.',
+    ],
+    answers: [
+      'Three in view · After the rain',
+      'Four in view · After the rain',
+      'Three in view · Before the rain',
+    ],
+    right: 0,
+    hint: 'Count the pair in line as one. Pits have to be there before a foot can flatten them.',
+    proof:
+      'Behind the fourth tower, the calf stands safe beside her mother. The calf moves her trunk. Bindu moves hers. Only the calf has no shadow.',
+  },
+  {
+    art: 'lotus',
+    pair: ['parampara', 'ghar'],
+    scene: 'A path for a shadow',
+    line: '“I’m her shadow,” whispers Bindu. “I slipped away to find help. Can I go home and still be your friend?”',
+    ask: 'Ring the bells and press the seal. Where does the path begin?',
+    notes: [
+      'Kaveri tapped twice after beat 15 in a circle of 16.',
+      'Nani folded a dot two squares left of the crease onto its twin.',
+    ],
+    answers: ['Beat 16 · Two right', 'Beat 1 · Two right', 'Beat 1 · One right'],
+    right: 1,
+    hint: 'Count 16, then start again at 1. Fold to the other side, the same distance away.',
+    proof:
+      'On beat one, the dot two squares to the right becomes a star. Six lights spill out of Bindu’s trunk and lead across the water.',
+  },
+];
+function face(k, happy = false) {
+  return (
+    '<span aria-hidden="true" class="face ' +
+    (k === 'ganita' ? 'whole' : '') +
+    (happy ? ' happy' : '') +
+    '"><img alt="" src="' +
+    faces[k] +
+    '"></span>'
+  );
+}
+function crew(k, line, second = null, happy = false) {
+  return (
+    '<div class="dialog">' +
+    face(k, happy) +
+    (second ? face(second, happy) : '') +
+    '<div><b>' +
+    guides[k][0] +
+    (second ? ' &amp; ' + guides[second][0] : '') +
+    '</b><div>' +
+    line +
+    '</div></div></div>'
+  );
+}
+function endScene(p) {
+  const j = p.part,
+    o = plot[j],
+    solved = p.ending,
+    cover = (id, t, label) =>
+      '<div class="cover"><img src="' +
+      sets[id] +
+      '" alt=""><div class="caption"><div class="tag">' +
+      label +
+      '</div><h3>' +
+      t +
+      '</h3></div></div>';
+  if (!o)
+    return (
+      cover('keeper', 'The seventh shadow', 'The Thirteenth Chime · Finale') +
+      '<div class="done"><h2 id="notice" tabindex="-1">Your turn, Keeper.</h2><p>Bindu slips under the calf’s feet. Two trunks curl into one. You wave goodbye. Your own shadow waves twice.</p>' +
+      crew('ghar', '“I was the sixth Keeper. I rubbed out my name to make room for you.”') +
+      '<p>“But how will I see Bindu?”</p><p class="good">You put your pencil down. It draws a tiny elephant wearing your treasures.<br>“Any time you draw me,” says Bindu.</p><div class="row"><button class="primary" id="again">Play the ending again</button><button class="quiet" id="finish">Finish for now</button></div></div>'
+    );
+  const head = cover(o.art, o.scene, 'The Thirteenth Chime · ' + (j + 1) + ' of 3');
+  if (solved)
+    return (
+      head +
+      '<div class="done"><h2 tabindex="-1" id="notice">' +
+      ['The fort opens!', 'You found her!', 'A path of stars!'][j] +
+      '</h2><p>' +
+      o.proof +
+      '</p><div class="row"><button class="primary" id="carry">' +
+      ['Follow the trail', 'Call the shadow home', 'Walk with Bindu'][j] +
+      '</button><button class="quiet" id="finish">Finish for now</button></div></div>'
+    );
+  return (
+    head +
+    crew(o.pair[0], o.line, o.pair[1]) +
+    '<h2 class="question" tabindex="-1" id="question">' +
+    o.ask +
+    '</h2><div class="casefile">' +
+    o.notes.map((s) => '<div>✦ ' + s + '</div>').join('') +
+    '</div>' +
+    o.answers
+      .map(
+        (s, i) =>
+          '<button class="answer" data-lock="' +
+          i +
+          '" ' +
+          (p.wrong.includes(i) ? 'disabled' : '') +
+          '><span class="letter">' +
+          'ABC'[i] +
+          '</span>' +
+          s +
+          '</button>',
+      )
+      .join('') +
+    (p.assist ? '<div class="tip" role="status">' + o.hint + '</div>' : '') +
+    '<div class="between help">' +
+    (!p.assist
+      ? '<button class="under" id="guide">Show a hint</button>'
+      : '<span>Take your time.</span>') +
+    '<button class="under" id="finish">Finish for now</button></div>'
+  );
+}
+
+let mapOpen = true,
+  preferEntry = true;
+const points = [
+  [29, 84],
+  [72, 83],
+  [76, 54],
+  [30, 53],
+  [29, 27],
+  [72, 28],
+  [51, 13],
+];
+const curves = [
+  'M29 84 C44 89 62 90 72 83',
+  'M72 83 C53 73 54 65 76 54',
+  'M76 54 Q55 60 30 53',
+  'M30 53 C45 47 47 39 29 27',
+  'M29 27 Q49 35 72 28',
+  'M72 28 Q76 17 51 13',
+];
+function showMap() {
+  $('atlas').hidden = showing || !mapOpen;
+  $('play').hidden = showing || mapOpen;
+  $('atlasBtn').setAttribute('aria-expanded', String(mapOpen));
+  $('atlasBtn').setAttribute(
+    'aria-label',
+    mapOpen ? 'Play ' + subjects[players[player].focus][0] : 'Open your map',
+  );
+}
+function trail(p) {
+  const counts = keys.map((k) => p.books[k].answers.length),
+    markers = counts.filter(Boolean).length,
+    earned = counts.reduce((x, y) => x + y, 0),
+    ready = markers === 6,
+    finale = p.part + (p.ending ? 1 : 0),
+    reached = p.finished || p.part === 3,
+    chosen =
+      (preferEntry && entry && p.books[entry].answers.length < 3 ? entry : null) ||
+      keys.find((k) => !p.books[k].answers.length) ||
+      (p.books[p.focus].answers.length < 3 ? p.focus : keys.find((k) => p.books[k].answers.length < 3)),
+    action =
+      ready && (!reached || inPlot)
+        ? '<button class="start" data-finale="open">' +
+          (p.part === 3 ? 'Read the ending' : finale ? 'Continue the finale' : 'Enter the fort') +
+          ' →</button>'
+        : chosen
+          ? '<button class="start" data-go="' +
+            chosen +
+            '">' +
+            (p.books[chosen].answers.length ? 'Continue · ' : earned ? 'Next · ' : 'Start · ') +
+            subjects[chosen][0] +
+            ' →</button>'
+          : '<button class="start" data-finale="open">Visit the fort →</button>';
+  $('heroName').textContent = (player ? 'Moon' : 'Sun') + '’s map · The river fort';
+  $('atlasBtn').innerHTML = mapOpen ? 'Play <span>→</span>' : '<span>✧</span> Map · ' + earned + '/18';
+  $('call').textContent = !markers
+    ? 'You put your pencil down. It keeps drawing. A tiny elephant climbs off the page. “I’ve lost the rest of me.”'
+    : reached
+      ? 'You found Bindu’s way home. Your treasures are safe. There’s always time to explore.'
+      : ready
+        ? 'Six guides. One last secret. Carry their clues into the fort together.'
+        : '“I borrowed six stars,” says Bindu. “I only meant to borrow one.” Can you find the others?';
+  $('record').innerHTML =
+    '<div class="between"><b>' +
+    earned +
+    ' / 18 clues</b><span>' +
+    markers +
+    ' / 6 guides</span><span>' +
+    (reached ? 'Keeper ✦' : 'Finale ' + finale + ' / 3') +
+    '</span></div><div class="meter">' +
+    counts.map((c) => '<div><i style="width:' + (c / 3) * 100 + '%"></i></div>').join('') +
+    '</div>';
+  $('team').innerHTML = partnership(p);
+  $('pathCta').innerHTML =
+    '<p>' +
+    (ready
+      ? reached
+        ? 'Revisit a guide or play the finale again.'
+        : 'The last chapter is open.'
+      : 'Solve one clue with each guide to open the fort. Start anywhere.') +
+    '</p>' +
+    action;
+  $('thread').innerHTML = curves
+    .map((d, i) => {
+      const active = counts[i] && (i === 5 ? ready : counts[i + 1]);
+      return (
+        '<path d="' +
+        d +
+        '" stroke="#19152c" stroke-width="1.38" opacity=".6"/><path d="' +
+        d +
+        '" stroke-width=".68" stroke="' +
+        (active ? '#ffe49b' : '#fff2d8') +
+        '" ' +
+        (!active ? 'stroke-dasharray=".8 1.55"' : 'class="glimmer"') +
+        '/>'
+      );
+    })
+    .join('');
+  $('spots').innerHTML = points
+    .map(([x, y], i) => {
+      const end = i === 6,
+        id = keys[i],
+        n = end ? (reached ? 3 : finale) : counts[i],
+        label = end ? 'Fort' : subjects[id][0],
+        hot = end ? ready && !reached : !ready && id === chosen;
+      return (
+        '<button class="place ' +
+        (n ? 'found ' : '') +
+        (hot ? 'here ' : '') +
+        (end ? 'fort' : '') +
+        '" style="left:' +
+        x +
+        '%;top:' +
+        y +
+        '%" ' +
+        (end ? (ready ? 'data-finale="open"' : 'disabled') : 'data-go="' + id + '"') +
+        ' aria-label="' +
+        (end && !ready
+          ? 'Fort. Meet all six guides to enter'
+          : label + (end ? '' : ' with ' + guides[id][0]) + ', ' + n + ' of 3 solved') +
+        '"><span class="token">' +
+        (end ? (ready ? '✦' : '◇') : String(i + 1)) +
+        '</span><span class="strip">' +
+        label +
+        (end && !ready
+          ? ' · ' + markers + '/6'
+          : '<span aria-hidden="true" class="stars">' + '★'.repeat(n) + '☆'.repeat(3 - n) + '</span>') +
+        '</span></button>'
+      );
+    })
+    .join('');
+  showMap();
+  storyboard();
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !mapOpen) {
+    mapOpen = true;
+    trail(players[player]);
+    $('maptitle').focus({ preventScroll: true });
+    window.scrollTo?.(0, 0);
+  }
+});
+
+const pictures={ganita:sets.clock,vigyan:sets.doors,itihas:sets.river,prakriti:sets.tracks,parampara:sets.drums,ghar:sets.tin};
+
+const $=id=>document.getElementById(id);
+const subjects={
+ ganita:['Ganita','Hourkeeper','The Hour Thief','Jewelled rays gleam around the clock.','time across the hour','clock pendant'],
+ vigyan:['Vigyan','Sky Prism','The Door Without a Shadow','Your prism now shines a rainbow.','light and shadows','floating prism'],
+ itihas:['Itihas','Tower Crown','The Vanishing Towers','Two bright spires rise from the crown.','different viewpoints','crown'],
+ prakriti:['Prakriti','Forest Plume','The Trail That Walked Twice','New leaves and drops of dew sparkle on the plume.','which track came first','tail feather'],
+ parampara:['Parampara','Rhythm Bells','The Lotus That Listened','A second chain of bells curls around Bindu’s ankle.','counting around a rhythm','ankle bells'],
+ ghar:['Ghar','Lotus Seal','The Sixth Seal','A ring of golden petals opens around the seal.','mirror symmetry','lotus earring']
+},keys=Object.keys(subjects);
+const fresh=()=>({focus:'ganita',tone:0,pair:true,days:[],read:false,finished:false,part:0,ending:false,wrong:[],assist:false,books:Object.fromEntries(keys.map(k=>[k,{answers:[],paired:0,eliminated:[],hint:false,worn:true}]))});
+// Story-only state. No identity or account data. One independent key per explorer.
+const slotNames = ['Sun', 'Moon'];
+const storageStem = 'sutra.chime.v1.';
+const slotKey = (index) => storageStem + slotNames[index].toLowerCase();
+const chosenKey = storageStem + 'selected';
+const from = new URLSearchParams(window.location.search).get('from');
+const entry = keys.includes(from) ? from : '';
+const returnTopic = entry || (['families', 'find', 'story'].includes(from) ? from : '');
+const slots = slotNames.map(() => ({ snapshot: null, status: 'ready' }));
+const dayKey = (d) =>
+  [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, '0'),
+    String(d.getDate()).padStart(2, '0'),
+  ].join('-');
+function validDay(d) {
+  if (typeof d !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(d)) return false;
+  return dayKey(new Date(d + 'T12:00:00')) === d;
+}
+function lastWeek() {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  return Array.from({ length: 7 }, () => {
+    const k = dayKey(d);
+    d.setDate(d.getDate() - 1);
+    return k;
+  }).reverse();
+}
+function touched(p) {
+  const stamp = dayKey(new Date());
+  if (!p.days.includes(stamp)) {
+    p.days.push(stamp);
+    p.days = p.days.sort().slice(-90);
+  }
+}
+function readSlot(index) {
+  const meta = slots[index];
+  try {
+    meta.snapshot = localStorage.getItem(slotKey(index));
+    meta.status = 'ready';
+  } catch {
+    meta.status = 'blocked';
+    return fresh();
+  }
+  if (meta.snapshot === null) return fresh();
+  try {
+    const data = JSON.parse(meta.snapshot);
+    if (
+      !data ||
+      !data.books ||
+      !keys.every(
+        (k) =>
+          Array.isArray(data.books[k]?.answers) &&
+          data.books[k].answers.length <= 3 &&
+          data.books[k].answers.every((x) => x === 'solo' || x === 'help'),
+      )
+    )
+      throw Error('format');
+    return clean(data);
+  } catch {
+    meta.status = 'damaged';
+    return fresh();
+  }
+}
+function selected() {
+  try {
+    return localStorage.getItem(chosenKey) === 'moon' ? 1 : 0;
+  } catch {
+    return 0;
+  }
+}
+function showSaveStatus() {
+  const state = slots[player].status;
+  const message = {
+    blocked: 'Could not read this save. New play will only last until you close this page.',
+    full: 'Storage unavailable. The latest moves on this page have not been saved.',
+    damaged: 'This save could not be read. Play is temporary. A grown-up can reset this explorer below.',
+    stale: 'Newer work in another tab. Reload to see it. Changes in this tab will not replace it.',
+  };
+  $('alert').hidden = state === 'ready';
+  $('saveMessage').textContent = message[state] || '';
+  $('refreshSlot').hidden = state !== 'stale';
+  $('saving').textContent =
+    state === 'ready' ? 'Sun and Moon save separately in this browser.' : message[state];
+  $('beginReset').disabled = state === 'blocked' || state === 'stale';
+}
+function stale(index) {
+  const meta = slots[index];
+  if (meta.status === 'blocked' || meta.status === 'stale') return true;
+  try {
+    if (localStorage.getItem(slotKey(index)) !== meta.snapshot) {
+      meta.status = 'stale';
+      return true;
+    }
+  } catch {
+    meta.status = 'blocked';
+    return true;
+  }
+  return false;
+}
+function store() {
+  const meta = slots[player];
+  if (meta.status === 'damaged' || stale(player)) return;
+  const raw = JSON.stringify(players[player]);
+  if (raw === meta.snapshot) {
+    meta.status = 'ready';
+    return;
+  }
+  try {
+    localStorage.setItem(slotKey(player), raw);
+    meta.snapshot = raw;
+    meta.status = 'ready';
+  } catch {
+    meta.status = 'full';
+  }
+}
+function detectChange(event) {
+  if (event.type === 'storage' && event.key !== null && event.key !== slotKey(player)) return;
+  if (stale(player)) {
+    hideReset();
+    showSaveStatus();
+  }
+  reportProgress(players[player]);
+}
+function hideReset() {
+  pending = null;
+  $('resetBox').hidden = true;
+  $('beginReset').hidden = false;
+}
+function reset(index) {
+  const meta = slots[index];
+  if (stale(index)) {
+    showSaveStatus();
+    return false;
+  }
+  try {
+    localStorage.removeItem(slotKey(index));
+    meta.snapshot = null;
+    meta.status = 'ready';
+  } catch {
+    meta.status = 'blocked';
+    showSaveStatus();
+    return false;
+  }
+  players[index] = fresh();
+  if (entry) players[index].focus = entry;
+  return true;
+}
+function selectExplorer(index) {
+  const meta = slots[index];
+  if (index !== player) {
+    if (meta.status === 'ready' || meta.status === 'stale') players[index] = readSlot(index);
+    player = index;
+    try {
+      localStorage.setItem(chosenKey, slotNames[index].toLowerCase());
+    } catch {}
+  }
+  if (entry) players[index].focus = entry;
+}
+function firstVisit() {
+  return !players[player].read && !keys.some((k) => players[player].books[k].answers.length);
+}
+function reportProgress(p) {
+  const days = lastWeek(),
+    seen = days.filter((d) => p.days.includes(d)).length;
+  const plays = keys.map((id) => p.books[id].answers.length);
+  const solved = plays.reduce((s, n) => s + n, 0);
+  const earned = plays.filter((n) => n > 0).length;
+  const together = keys.reduce((s, id) => s + p.books[id].paired, 0);
+  const all = keys.flatMap((id) => p.books[id].answers);
+  const first = all.filter((x) => x === 'solo').length;
+  const result = p.finished
+    ? 'Story complete'
+    : earned === 6
+      ? 'Finale open'
+      : 'Found ' + earned + ' of 6 treasures';
+  const dnames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const overview = days
+    .map(
+      (d) =>
+        '<span title="' +
+        d +
+        '" aria-label="' +
+        d +
+        (p.days.includes(d) ? ' played' : ' no puzzles solved') +
+        '" class="' +
+        (p.days.includes(d) ? 'played' : '') +
+        '">' +
+        dnames[new Date(d + 'T12:00:00').getDay()] +
+        '</span>',
+    )
+    .join('');
+  const rows = keys
+    .map((id, i) => {
+      const r = p.books[id];
+      return plays[i]
+        ? '<li><strong>' +
+            subjects[id][0] +
+            '</strong> · ' +
+            subjects[id][4] +
+            '<br>' +
+            plays[i] +
+            ' of 3 solved · ' +
+            r.answers.filter((x) => x === 'solo').length +
+            ' first try without a hint</li>'
+        : '';
+    })
+    .join('');
+  $('report').innerHTML =
+    '<div class="summaryHead"><b>' +
+    slotNames[player] +
+    ' · ' +
+    result +
+    '</b><b>' +
+    solved +
+    ' of 18 clues solved</b></div>' +
+    '<p>Last seven days · ' +
+    seen +
+    ' active ' +
+    (seen === 1 ? 'day' : 'days') +
+    ' in this adventure</p><div class="week">' +
+    overview +
+    '</div>' +
+    '<p>A day counts when this explorer solves a puzzle, including in the finale.</p>' +
+    (solved
+      ? '<ul>' +
+        rows +
+        '</ul><p>' +
+        first +
+        ' of ' +
+        solved +
+        ' correct on the first try without an in-app hint. ' +
+        together +
+        ' solved in Play together mode. Another person may help in either mode.</p>'
+      : '<p>Solve a clue to see the skills you tried here.</p>') +
+    (earned === 6
+      ? '<p>Finale · ' +
+        (p.finished ? 3 : p.part + (p.ending ? 1 : 0)) +
+        ' of 3 guided puzzles solved.' +
+        (p.finished && p.part !== 3 ? ' Replaying now.' : '') +
+        '</p>'
+      : '') +
+    '<p>Try a new example together next week. Ask what gave the answer away.</p>' +
+    '<p>These explorer slots live in this browser, separate from lesson profiles, account backups and installed apps. Anyone using this browser profile can see them. Clearing site data can erase them.</p>';
+  $('beginReset').textContent = 'Reset ' + slotNames[player] + '’s adventure';
+}
+function actOnReport(el) {
+  if (el.id === 'beginReset') {
+    pending = player;
+    $('resetBox').hidden = false;
+    $('beginReset').hidden = true;
+    $('resetMessage').textContent =
+      'Delete ' +
+      slotNames[player] +
+      '’s saved clues, treasures and story history here? This cannot be undone. ' +
+      slotNames[1 - player] +
+      ' and your library lessons will stay as they are.';
+    $('erase').textContent = 'Delete ' + slotNames[player] + '’s adventure';
+    $('keep').focus();
+    return true;
+  }
+  if (el.id === 'keep') {
+    hideReset();
+    $('beginReset').focus();
+    return true;
+  }
+  if (el.id === 'erase') {
+    if (pending === player && !$('resetBox').hidden) {
+      closeMovie();
+      if (reset(player)) {
+        preferEntry = mapOpen = showing = true;
+        page = 0;
+        win = inPlot = rest = false;
+        $('parents').open = false;
+        window.scrollTo?.(0, 0);
+      }
+    }
+    hideReset();
+    draw();
+    return true;
+  }
+  hideReset();
+  if (el.id === 'refreshSlot') {
+    window.location.reload();
+    return true;
+  }
+  if (el.id === 'openReport') {
+    $('parents').open = true;
+    $('parents').querySelector('summary').focus();
+    $('parents').scrollIntoView?.({ block: 'start' });
+    return true;
+  }
+  return false;
+}
+function wireReport() {
+  $('return').href = './library.html' + (returnTopic ? '#' + returnTopic : '');
+  $('return').textContent = entry ? 'Back to ' + subjects[entry][0] : 'Back to library';
+  $('return').addEventListener('click', (event) => {
+    if (
+      (entry || ['families', 'library', 'story', 'find'].includes(from)) &&
+      window.history.length === 1 &&
+      document.referrer
+    ) {
+      try {
+        const base = new URL(document.referrer);
+        if (base.origin === window.location.origin && base.pathname.endsWith('/library.html')) {
+          event.preventDefault();
+          window.close();
+          window.setTimeout(() => {
+            if (!window.closed) window.location.assign($('return').href);
+          }, 260);
+        }
+      } catch {}
+    }
+  });
+  $('parents').addEventListener('toggle', () => {
+    if (!$('parents').open) hideReset();
+  });
+  window.addEventListener('storage', detectChange);
+  window.addEventListener('pageshow', detectChange);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) detectChange({ type: 'resume' });
+  });
+  if (from === 'families') $('openReport').click();
+}
+
+function clean(a){
+ const p=fresh();
+ if(!a||!a.books)return p;
+ p.pair=a.pair!==false;if(Array.isArray(a.days))p.days=[...new Set(a.days.filter(validDay))].sort().slice(-90);
+ p.read=a.read===true;
+ if(keys.includes(a.focus))p.focus=a.focus;
+ if([0,1,2].includes(a.tone))p.tone=a.tone;
+ for(const key of keys){
+  let v=a.books[key],z=p.books[key];if(!v)continue;
+  if(Array.isArray(v.answers)&&v.answers.length<=3&&v.answers.every(x=>x==='solo'||x==='help'))z.answers=[...v.answers];
+  z.paired=Number.isInteger(v.paired)?Math.max(0,Math.min(z.answers.length,v.paired)):0;z.worn=v.worn!==false;
+  z.hint=v.hint===true;
+  if(Array.isArray(v.eliminated))z.eliminated=[...new Set(v.eliminated.filter(x=>[0,1,2].includes(x)&&x!==TASKS[key][z.answers.length]?.correct))];
+ }
+ if(keys.every(k=>p.books[k].answers.length)){
+  p.part=[0,1,2,3].includes(a.part)?a.part:0;
+  p.finished=a.finished===true||p.part===3;
+  p.ending=a.ending===true&&p.part<3;
+  p.wrong=Array.isArray(a.wrong)?a.wrong.filter(z=>[0,1,2].includes(z)&&plot[p.part]?.right!==z):[];
+  p.assist=a.assist===true||!!p.wrong.length;
+ }
+ return p;
+}
+let player=selected(),players=slotNames.map((_,i)=>readSlot(i)),win=false,rest=false,inPlot=false,pending=null;
+if(entry)players[player].focus=entry;
+const palettes=['Peacock','Violet','Ruby'];
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function draw(){
+ const p=players[player],k=p.focus,b=p.books[k],n=b.answers.length,[name,item,title,upgrade,skill,kind]=subjects[k],q=TASKS[k][n];
+ trail(p);
+ const levels={},worn={};let total=0;
+ for(const id of keys){levels[id]=Math.min(2,p.books[id].answers.length);worn[id]=p.books[id].worn;if(levels[id])total++}
+ $('sun').setAttribute('aria-pressed',String(player===0));$('moon').setAttribute('aria-pressed',String(player===1));
+ showSaveStatus();
+ $('layer').innerHTML=gear(null,levels,worn,p.tone);
+ $('layer').setAttribute('aria-label',keys.filter(x=>levels[x]&&worn[x]).map(x=>subjects[x][1]).join(', ')||'No gear yet');
+ $('layer').classList.toggle('bloom',win);$('view').classList.toggle('lit',total===6);
+ $('colors').innerHTML='<span>Jewel colour</span>'+['#23d6d1','#b695fb','#fe7460'].map((c,i)=>'<button class="tone" aria-pressed="'+(p.tone===i)+'" data-tone="'+i+'" aria-label="'+palettes[i]+'"><span style="--color:'+c+'"></span></button>').join('');
+ $('tally').textContent=total+' of 6 treasures';
+ $('subjects').innerHTML=keys.map(id=>{
+ let amt=p.books[id].answers.length;
+ return '<button data-go="'+id+'" aria-pressed="'+(k===id)+'" aria-label="'+subjects[id][0]+', '+guides[id][0]+', '+amt+' of 3 solved">'+face(id,!!amt)+'<span class="item">'+subjects[id][0]+'</span><span class="sub">'+guides[id][0]+'</span><span class="pips">'+[0,1,2].map(i=>'<span class="pip '+(i<amt?'earned':'')+'"></span>').join('')+'</span></button>'}).join('');
+ const character=(n&&!PLAIN?'<button id="wear" class="under">'+(b.worn?'Take off':'Wear')+' '+item+'</button>':'');
+ const head='<div class="cover"><img src="'+pictures[k]+'" alt=""><div class="caption"><div class="tag">'+name+(PLAIN?'':' &nbsp; / &nbsp; '+item)+'</div><h3>'+title+'</h3></div></div>';
+ const next=keys.slice(keys.indexOf(k)+1).concat(keys.slice(0,keys.indexOf(k))).find(x=>!p.books[x].answers.length)||keys.find(x=>p.books[x].answers.length<3);
+ let body='',cta=next?'<button class="primary" data-go="'+next+'">Try '+subjects[next][0]+'</button>':'';
+ const join=total===6?'<button id="enter" class="primary">'+(p.part===3?'Read the ending':p.part||p.ending?'Continue the finale':'Open the last chapter')+'</button>':'';
+ $('gate').innerHTML=(total===6&&!inPlot&&!rest)?join:'';
+ $('premise').textContent=inPlot&&!rest?'The six need your help.':total===6?'All six guides are here.':total?'“I borrowed six stars,” says Bindu. “I only meant to borrow one.”':'You put your pencil down. It keeps drawing. A tiny elephant climbs off the page. “I’ve lost the rest of me.”';
+ if(rest){
+  body='<div class="done"><div class="small">A good place to stop</div><h2>See you, explorer.</h2><p>Your discoveries are yours to keep. Bindu can wait as long as you like.</p><div class="row"><button class="primary" id="resume">Back to Bindu</button><button class="quiet" id="homeMap">Map</button></div></div>';
+ }else if(inPlot){body=endScene(p)}
+ else if(win||n===3){
+  const msg=PLAIN?['','First clue solved!','Second clue solved!','You solved all three!'][n]:n===1?'You found the '+item+'!':n===2?item+' upgraded!':'You solved all three!';
+  const note=PLAIN&&n<3?'You have solved '+n+' of 3 clues.':n===1?'Bindu now has a '+kind+'. Try a different puzzle to reveal its second design.':n===2?upgrade:'Can you make up a new puzzle about '+skill+' for someone at home?';
+  body='<div class="done"><div class="small">'+name+' · '+n+' of 3 solved</div><h2 tabindex="-1" id="notice">'+msg+'</h2>'+crew(k,guides[k][1+n],null,true)+'<p>'+note+'</p><div class="good">'+esc(TASKS[k][n-1].why)+'</div>'+turn(p,k,n-1,true)+'<div class="row">'+(n<3?'<button class="'+(n===1?'quiet':'primary')+'" id="next">'+(n===1?(PLAIN?'Next clue':'Upgrade it'):'One more puzzle')+'</button>':'')+(n!==2?(n===1&&join?join:cta):'')+'<button class="quiet" id="finish">Finish for now</button></div>'+character+'</div>';
+ }else{
+  body=(p.pair?turn(p,k,n):n?'':crew(k,guides[k][1]))+'<div class="between"><div class="small">'+(PLAIN?name:n===0?'Find the '+item:n===1?'Upgrade the '+item:'Use your new skill')+'</div><div class="counter">Clue '+(n+1)+' of 3</div></div><h2 class="question" id="question" tabindex="-1">'+esc(q.ask)+'</h2>'+
+  q.choices.map((a,i)=>'<button class="answer" data-pick="'+i+'" '+(b.eliminated.includes(i)?'disabled':'')+'><span class="letter" aria-hidden="true">'+('ABC'[i])+'</span>'+esc(a)+'</button>').join('')+
+  ((b.hint||b.eliminated.length)?'<div role="status" class="tip">'+(b.eliminated.length?'Try another way. ':'')+esc(q.hint)+'</div>':'')+
+  '<div class="between help">'+(!b.hint&&!b.eliminated.length?'<button id="help" class="under">Show a hint</button>':'<span>Hints are free.</span>')+'<button id="finish" class="under">Finish for now</button></div>'+character;
+ }
+ $('game').innerHTML=(inPlot&&!rest?'':head)+body;
+ $('mode').innerHTML=partnership(p);
+ if(PLAIN){$('layer').innerHTML='';$('layer').setAttribute('aria-label','Bindu');$('colors').innerHTML='';$('tally').textContent=total+' of 6 guides';}
+ if($('game').querySelector('#enter'))$('gate').innerHTML='';
+ reportProgress(p);
+}
+function focusGame(){const t=$('notice')||$('question')||$('resume');t?.focus({preventScroll:true});if(window.innerWidth<=720&&!win&&!rest)$('game').scrollIntoView?.({block:'start'});else window.scrollTo?.(0,0)}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el||el.disabled||!document.contains(el))return;
+ const p=players[player],b=p.books[p.focus],n=b.answers.length,q=TASKS[p.focus][n],a=el.dataset;
+ let focus=false,tone=null;
+ if(actOnReport(el))return;
+ if(a.pair){p.pair=a.pair==='yes';store();draw();document.querySelector((mapOpen?'#team':'#mode')+' [data-pair="'+a.pair+'"]')?.focus({preventScroll:true});return}
+ if(bookAction(el))return;
+ if(el.id==='atlasBtn'||el.id==='homeMap'){mapOpen=!mapOpen;if(!mapOpen)preferEntry=false;showMap();trail(p);if(mapOpen){$('maptitle').focus({preventScroll:true});window.scrollTo?.(0,0)}else focusGame();return}
+ if(el.id!=='sun'&&el.id!=='moon')mapOpen=false;
+ if(el.id==='sun'||el.id==='moon'){selectExplorer(el.id==='sun'?0:1);preferEntry=mapOpen=true;showing=firstVisit();inPlot=rest=win=false;draw();return}
+ else if(a.go&&keys.includes(a.go)){p.focus=a.go;preferEntry=false;inPlot=rest=win=false;focus=true}
+ else if((el.id==='enter'||a.finale==='open')&&keys.every(id=>p.books[id].answers.length)){inPlot=true;rest=win=false;focus=true}
+ else if(inPlot&&el.id==='again'){p.part=0;p.ending=false;p.assist=false;p.wrong=[];focus=true}
+ else if(inPlot&&el.id==='guide'){p.assist=true}
+ else if(inPlot&&el.id==='carry'&&p.ending){p.part++;if(p.part===3)p.finished=true;p.ending=false;p.wrong=[];p.assist=false;focus=true}
+ else if(inPlot&&a.lock!==undefined&&plot[p.part]&&!p.ending){
+  if(Number(a.lock)===plot[p.part].right){touched(p);p.ending=true;focus=true}
+  else {p.wrong.push(Number(a.lock));p.assist=true}
+ }
+ else if(a.tone!==undefined){p.tone=Number(a.tone);tone=a.tone}
+ else if(el.id==='help'){b.hint=true}
+ else if(el.id==='wear'){b.worn=!b.worn}
+ else if(el.id==='finish'){rest=true;win=false;focus=true}
+ else if(el.id==='resume'||el.id==='next'){rest=win=false;focus=true}
+ else if(!inPlot&&a.pick!==undefined&&q&&!win&&!rest){
+  if(Number(a.pick)!==q.correct){b.eliminated.push(Number(a.pick))}
+  else{touched(p);if(p.pair)b.paired++;b.answers.push(b.eliminated.length||b.hint?'help':'solo');b.eliminated=[];b.hint=false;if(n===0)b.worn=true;win=true;focus=true;}
+ }else return;
+ store();draw();
+ if(focus)focusGame();else if(el.id==='wear') $('wear')?.focus({preventScroll:true});else if(el.disabled||el.id==='help'||el.id==='guide'||a.pick!==undefined||a.lock!==undefined) { const tip=document.querySelector('#game .tip');if(tip){tip.tabIndex=-1;tip.focus({preventScroll:true});tip.scrollIntoView?.({block:'nearest'})} }
+ if(tone!==null) document.querySelector('[data-tone="'+tone+'"]')?.focus({preventScroll:true})
+});
+const prompts = {
+  ganita: [
+    [
+      'Be the bell. Say “Ding! It’s 6:50.”',
+      'Wake the elephant 15 minutes later. You pick the time.',
+      'Ask your grown-up to try it with 20 minutes instead. Can they show their steps?',
+    ],
+    [
+      'Say “I saw the stair at 8:45.”',
+      'Count how long it stays. Explain where you split the time.',
+      'Show two ways to count the gap. Which feels easier?',
+    ],
+    [
+      'Be the clock. Announce the end of the ride.',
+      'Wind the ride backwards and find when it began.',
+      'Choose a different end time. Can your grown-up work it out?',
+    ],
+  ],
+  vigyan: [
+    [
+      'Use one hand as a pretend torch on the left.',
+      'Be the ring. Point to where your shadow will land.',
+      'Switch sides. Where would the shadow go now?',
+    ],
+    [
+      'Point down the wall like the shadow of a nose.',
+      'Use your hand to show where the lamp is.',
+      'Make a different shadow direction for your partner to explain.',
+    ],
+    [
+      'Hold a finger still as a puppet.',
+      'Pretend to move the lamp. Watch which way the shadow would go.',
+      'Trade roles and send the shadow the other way.',
+    ],
+  ],
+  itihas: [
+    [
+      'Line up two thumbs, one behind the other.',
+      'Close one eye and play the guard. Count what you can see.',
+      'Move your head to one side. Tell your partner what changed.',
+    ],
+    [
+      'Be the boatman. Say “I saw five flags!”',
+      'Be the guard. Find a way you could both be right.',
+      'Take turns hiding two fingers behind a hand. Can both witnesses be honest?',
+    ],
+    [
+      'Line up two pencils as arches.',
+      'Choose a new place to stand to see what is hidden.',
+      'Ask your partner to draw the view from each side.',
+    ],
+  ],
+  prakriti: [
+    [
+      'Tap your fingertips like rain. Now press a palm down.',
+      'Be the tracker. Decide which mark was there first.',
+      'Switch the order. What would the rain leave inside the footprint?',
+    ],
+    [
+      'Pretend your hand is a leaf falling on the mud.',
+      'Use one finger for the deer’s hoof. Which action had to come last?',
+      'Tell the story of the leaf in reverse order.',
+    ],
+    [
+      'Read out the three marks slowly.',
+      'Use three fingers to put the tracks in order.',
+      'Invent a trail that somebody else can put in order.',
+    ],
+  ],
+  parampara: [
+    [
+      'Hold up one finger for each of the next two taps.',
+      'Start at 15. Count the next beats aloud.',
+      'Swap roles. Start at 16 this time. Where do two taps take you?',
+    ],
+    [
+      'Be the bell on beat 3.',
+      'Count aloud from 14 and watch for the bell.',
+      'Ask your partner for a new bell beat. Count around again.',
+    ],
+    [
+      'Point at an imaginary circle of 16 beats.',
+      'Walk back four beats from 2.',
+      'Ask your partner to count forward again to check.',
+    ],
+  ],
+  ghar: [
+    [
+      'Hold a hand upright as the fold.',
+      'Point to the dot and show where its twin should go.',
+      'Move the dot nearer. Does its twin move too?',
+    ],
+    [
+      'Trace a line across the table.',
+      'Point to the bud and show where its twin belongs.',
+      'Turn the imaginary paper a quarter turn. Where do the buds go?',
+    ],
+    [
+      'Put two fingers apart for the stars.',
+      'Choose where to fold so that the stars meet.',
+      'Draw two dots and fold a piece of paper to check your idea.',
+    ],
+  ],
+};
+function partnership(p) {
+  const s = p.pair;
+  return (
+    '<div class="partners" role="group" aria-label="How to play"><button data-pair="yes" aria-pressed="' +
+    s +
+    '">Play together</button><button data-pair="no" aria-pressed="' +
+    !s +
+    '">Play solo</button></div>'
+  );
+}
+function turn(p, k, n, after = false) {
+  if (!p.pair) return '';
+  const q = prompts[k][n];
+  return (
+    '<div class="turn">' +
+    (after
+      ? '<b>Your turn to ask</b> ' + q[2]
+      : '<div><b>Grown-up</b> ' + q[0] + '</div><div><b>Detective</b> ' + q[1] + '</div>') +
+    '</div>'
+  );
+}
+
+let showing = !(players[player].read || keys.some((k) => players[player].books[k].answers.length)),
+  page = 0;
+const pages = [
+  [
+    'ink',
+    'The Thirteenth Chime',
+    'You put your pencil down. It keeps drawing.',
+    'The clock strikes thirteen. A tiny elephant steps off the page. “I’m Bindu. I’ve lost the rest of me.”',
+  ],
+  [
+    'clock',
+    'An hour in a jar',
+    '“I can tell you when,” says Aryabhata. “I need to know where.”',
+    'Priya holds up a jar. Something inside waves its trunk. “Can you help me catch a shadow?”',
+    'ganita',
+    'vigyan',
+  ],
+  [
+    'river',
+    'A tower goes missing',
+    '“Four towers on my chart,” says the Archivist. “Arjun, how many can you see?”',
+    '“Three. And look! Tiny footprints. They go straight into the wall.”',
+    'itihas',
+    'prakriti',
+  ],
+  [
+    'drums',
+    'A song with a hole in it',
+    'Kaveri taps a tune. One beat is missing. Nani drops her spoon.',
+    '“I know that tune! The last time I heard it, I was your age.”',
+    'parampara',
+    'ghar',
+  ],
+  [
+    'doors',
+    'Your first move',
+    'Pick any place on the map. Solve one clue with each guide to open the fort.',
+    PLAIN
+      ? 'The stars show how many clues you’ve solved. Hints are free. You can stop and come back.'
+      : 'The first clue earns a treasure for Bindu. A second makes it grow. Hints are free. You can stop and come back.',
+  ],
+];
+function storyboard() {
+  $('opening').hidden = !showing;
+  if (!showing) {
+    $('scene').innerHTML = '';
+    return;
+  }
+  const [im, title, lead, copy, a, b] = pages[page];
+  const art =
+    '<div class="plate"><img alt="" src="' +
+    sets[im] +
+    '"><span class="sparkle" aria-hidden="true">✦</span>' +
+    (page === 0
+      ? '<img class="tiny" alt="Bindu the star elephant" src="' +
+        $('view').querySelector('img').getAttribute('src') +
+        '">'
+      : '') +
+    '</div>';
+  const speakers = a
+    ? '<div class="voices">' +
+      face(a) +
+      face(b) +
+      '<span>' +
+      guides[a][0] +
+      ' &amp; ' +
+      guides[b][0] +
+      '</span></div>'
+    : '';
+  $('scene').innerHTML =
+    art +
+    '<div class="lines"><div class="mini gold">Solve a mystery together &nbsp; · &nbsp; ' +
+    (page + 1) +
+    ' of 5</div><h1 id="chapter" tabindex="-1">' +
+    title +
+    '</h1>' +
+    speakers +
+    '<p>' +
+    lead +
+    '</p><p>' +
+    copy +
+    '</p><div class="row">' +
+    (page ? '<button id="prior" class="quiet">Back</button>' : '') +
+    '<button class="start" id="forward">' +
+    (page === 4 ? 'Open my map' : 'Turn the page') +
+    ' →</button></div></div>';
+  $('movieBtn').hidden = !$('film').getAttribute('src') || !!$('film').error;
+  $('atlasBtn').textContent = 'Skip to map';
+  $('atlasBtn').setAttribute('aria-label', 'Skip to map');
+}
+function closeMovie() {
+  $('film').pause?.();
+  $('film').hidden = true;
+  $('film').controls = false;
+  $('scene').hidden = false;
+  $('movieBtn').textContent = '▷ Watch the short film';
+}
+function closeGuide() {
+  closeMovie();
+  players[player].read = true;
+  showing = false;
+  page = 0;
+  mapOpen = true;
+  store();
+  draw();
+  $('maptitle').focus({ preventScroll: true });
+  window.scrollTo?.(0, 0);
+}
+function bookAction(el) {
+  if (el.id === 'readAgain') {
+    page = 0;
+    showing = true;
+    mapOpen = true;
+    trail(players[player]);
+    window.scrollTo?.(0, 0);
+    return true;
+  }
+  if (!showing) return false;
+  if (el.id === 'atlasBtn' || el.id === 'skipGuide') {
+    closeGuide();
+    return true;
+  }
+  if (el.id === 'movieBtn') {
+    const v = $('film');
+    if (v.hidden) {
+      v.hidden = false;
+      v.controls = true;
+      $('scene').hidden = true;
+      $('movieBtn').textContent = 'Back to the book';
+      v.play?.()?.catch(() => {
+        if (!v.hidden) {
+          closeMovie();
+          $('screenNote').textContent = 'The film could not start. You can turn the pages instead.';
+        }
+      });
+    } else closeMovie();
+    return true;
+  }
+  if (el.id === 'forward' || el.id === 'prior') {
+    if (el.id === 'forward' && page === 4) {
+      closeGuide();
+      return true;
+    }
+    page = Math.max(0, Math.min(4, page + (el.id === 'forward' ? 1 : -1)));
+    storyboard();
+    $('chapter').focus({ preventScroll: true });
+    window.scrollTo?.(0, 0);
+    return true;
+  }
+  if (el.id === 'sun' || el.id === 'moon') {
+    closeMovie();
+    page = 0;
+  }
+  if (!['sun', 'moon'].includes(el.id)) showing = false;
+  return false;
+}
+$('film').addEventListener('error', () => {
+  if (!$('film').hidden) closeMovie();
+  $('movieBtn').hidden = true;
+  $('screenNote').textContent = 'The film is unavailable. Read the same story at your own pace.';
+});
+$('film').addEventListener('ended', () => {
+  closeMovie();
+  page = 4;
+  storyboard();
+  window.scrollTo?.(0, 0);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && showing) closeGuide();
+});
+
+draw();wireReport();
+</script></body></html>

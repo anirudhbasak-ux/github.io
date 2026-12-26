@@ -125,6 +125,123 @@ body{display:flex;flex-direction:column}#root{flex:1;min-height:0;height:auto}
 .s-recall-sub{padding-left:10px;margin-left:2px;border-left:1px solid #5e708c;color:#d2e0f2;font:400 14px/1.3 DMRegular,system-ui,sans-serif}
 .s-recall:hover{border-color:#ffcf84}.s-recall:focus-visible{outline:3px solid #ffcf84;outline-offset:4px}
 @media(max-width:425px){.s-recall-sub{display:none}}
+</style><style>#river-entry[hidden] {
+  display: none;
+}
+#river-entry {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  background: #081a32;
+  border-top: 1px solid #2d4564;
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+#river-go {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  text-decoration: none;
+  color: #15213a;
+  background: linear-gradient(#ffe5b0, #ffca75);
+  border-radius: 25px;
+  padding: 0 16px;
+  font:
+    400 16px/1.25 DMSemibold,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+#river-go:focus-visible {
+  outline: 3px solid #fce5aa;
+  outline-offset: 3px;
+}
+#river-go:hover {
+  background: #ffebc3;
+}
+#river-go .river-sub {
+  font:
+    400 14px/1.25 DMRegular,
+    system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  border-left: 1px solid #856142;
+  padding-left: 12px;
+  margin-left: 4px;
+}
+#river-entry[data-shelf='yes'] {
+  padding-top: 5px;
+  padding-bottom: 0;
+}
+#river-entry[data-shelf='yes'] + #daily {
+  border-top: 0;
+}
+@supports selector(:has(*)) {
+  body:has(#river-entry[data-shelf='yes']:not([hidden])):has(.s-shelf) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  body:has(#river-entry[data-shelf='yes']:not([hidden])):has(.s-shelf) #root {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  body:has(.s-shelf) #river-entry[data-shelf='yes'] {
+    justify-content: flex-end;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.s-shelf) #river-entry[data-shelf='yes'] + #daily {
+    text-align: left;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid #2d4564;
+  }
+}
+@media (max-width: 930px) {
+  #river-go .river-sub {
+    display: none;
+  }
+}
+@media (max-width: 690px) {
+  #river-go,
+  .s-recall {
+    padding: 0 11px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .s-recall-sub {
+    display: none;
+  }
+  #river-entry[data-shelf='yes'] #river-label {
+    font-size: 0;
+  }
+  #river-entry[data-shelf='yes'] #river-label:before {
+    content: 'Play together';
+    font-size: 14px;
+  }
+}
+@media (max-width: 400px) {
+  #river-entry[data-shelf='yes'] #river-go,
+  .s-recall {
+    padding: 0 9px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  #river-entry[data-shelf='yes'] #river-go > span:first-child {
+    display: none;
+  }
+  #river-entry[data-shelf='yes'] #river-label:before {
+    font-size: 13px;
+  }
+}
+@media (max-width: 340px) {
+  .s-recall span[aria-hidden] {
+    display: none;
+  }
+}
 </style></head>
 
   <body>
@@ -135,6 +252,37 @@ body{display:flex;flex-direction:column}#root{flex:1;min-height:0;height:auto}
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
   <script src="./sutra-library-f510b9abd4.js" defer></script>
+<aside id="river-entry" hidden aria-label="The Thirteenth Chime">
+  <a id="river-go" href="./adventure.html?from=library" target="_blank" rel="noopener">
+    <span aria-hidden="true">✦</span><span id="river-label">Solve a mystery together</span>
+    <span class="river-sub">The Thirteenth Chime</span><span aria-hidden="true">↗</span>
+  </a>
+</aside>
+<script>
+(() => {
+ const bar=document.getElementById('river-entry');
+ const go=document.getElementById('river-go');
+ const label=document.getElementById('river-label');
+ const worlds={ganita:'Ganita',vigyan:'Vigyan',itihas:'Itihas',prakriti:'Prakriti',parampara:'Parampara',ghar:'Ghar'};
+ function sync(){
+  const key=location.hash.slice(1);
+  const app=Object.hasOwn(worlds,key);
+  const family=key==='families';
+  const shelf=key==='';
+  bar.hidden=!(app||family||shelf||key==='story'||key==='find');
+  if(bar.hidden)return;
+  const title=app?worlds[key]+' · Play the mystery':family?'Adventure parent report':'Solve a mystery together';
+  label.textContent=title;
+  go.href='./adventure.html?from='+(key||'library');
+  go.setAttribute('aria-label',title+' · The Thirteenth Chime · opens in a new tab');
+  bar.dataset.shelf=shelf?'yes':'no'
+ }
+ window.addEventListener('hashchange',sync);
+ window.addEventListener('pageshow',sync);
+ sync()
+})();
+</script>
+
 <aside id="daily" hidden><a class="s-recall" href="./return.html"><span aria-hidden="true">✦</span>A little more<span class="s-recall-sub">One quick question</span><span aria-hidden="true">→</span></a></aside>
 <script>
 (() => {
