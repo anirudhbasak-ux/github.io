@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-oCONTZvC2i0sxB2w3dXWKFM8nfa+jOlo74JMHfSBym8='; connect-src https://sutra-accounts.anirudh-abf.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-4uamJL0aylXMVwoHhX3+eUilHplEKUsUYgkqI2y5vEw='; connect-src https://sutra-accounts.anirudh-abf.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#060f21">
 <link rel="icon" href="./sutra-icon.png">
 <title>Sutra · The Thirteenth Chime</title>
@@ -3376,6 +3376,405 @@ function arrivalAction(el) {
   }
   return true;
 }
+
+// The Mirror River and the story extras. build.mjs adds this to the adventure, inside its own scope.
+// Its progress has its own key (sutra.mirror.v1.<player>); saved adventures are not rewritten.
+const NX={view:null,memo:{},misses:{},quiet:{},g:{}};
+const nxKey=()=>'sutra.mirror.v1.'+slotNames[player].toLowerCase();
+const nxLoad=()=>{try{const v=JSON.parse(localStorage.getItem(nxKey()));if(v&&v.owner===(players[player]._chime?.owner||''))return v}catch{}return{owner:players[player]._chime?.owner||'',done:{},helped:{},keep:{}}};
+const nxSave=f=>{const v=nxLoad();f(v);try{localStorage.setItem(nxKey(),JSON.stringify(v))}catch{}};
+const has=k=>players[player].books[k].answers.length>0;
+
+const GOLD='margin:0 auto;color:#06172d;background:linear-gradient(168deg,#ffe8b5,#ffc375);border:1px solid #ffdfa8;font-size:17px;padding:12px 22px';
+
+// ---------- drawing helpers ----------
+const nxB=(x,label,hand='control0',extra='')=>`<button type="button" data-hand="${hand}" data-x="${x}" ${extra}>${label}</button>`;
+const nxMain=(x,label)=>`<div class="labAction" style="width:100%">${nxB(x,label,'gate')}</div>`;
+const nxLinks=list=>`<div class="labHelp" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">${list.map(([x,l])=>nxB(x,l,'hint')).join('')}</div>`;
+const nxGrid2=html=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%">${html}</div>`;
+const nxStack=html=>`<div style="display:grid;gap:9px;width:100%">${html}</div>`;
+const nxTip=t=>t?`<p class="labAsk" role="status" style="background:#ffedc5;color:#805219;border-radius:13px;padding:10px 14px">${t}</p>`:'';
+function nxCard(art,tag,title,body,act,scroll){
+ Hands.clear();mapOpen=false;showMap();
+ const root=$('game');
+ root.innerHTML=DEFS+`<div class="cover"><img alt="" src="${sets[art]}"></div><div class="fieldKit"><div class="handsLab"><div class="mini gold">${tag}</div><h2 class="labTitle" id="nxTitle" tabindex="-1">${title}</h2>${body}</div></div>`;
+ root.querySelectorAll('[data-x]').forEach(el=>el.addEventListener('click',()=>{const x=el.dataset.x;act(x);$('game').querySelector(`[data-x="${x}"]`)?.focus({preventScroll:true})}));
+ if(scroll){$('nxTitle').focus({preventScroll:true});root.scrollIntoView?.({block:'start'})}
+}
+function nxMap(){NX.view=null;mapOpen=true;draw();$('maptitle').focus({preventScroll:true});window.scrollTo?.(0,0)}
+const anyTreasure=()=>keys.some(has);
+function openWorld(scroll=true){
+ NX.view={world:true};const done=nxLoad().done,src=$('valley').querySelector('img').getAttribute('src');
+ const spot=(x,y,token,name,label,go,dim)=>`<button type="button" data-hand="gate" data-x="${go}" aria-label="${label}" style="position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);background:none;border:0;padding:0;min-width:56px;min-height:48px;display:grid;justify-items:center;gap:2px;opacity:${dim?.8:1}"><span style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:${dim?'#1c2c43':'linear-gradient(#e6fbff,#7fd6e8)'};color:${dim?'#cfe0ee':'#082c56'};border:2px solid #dff8ff;box-shadow:${dim?'none':'0 0 12px 4px #7fd6e877'};font-size:15px">${token}</span><span style="background:#10163fe6;color:#f2f6ff;border-radius:9px;padding:2px 8px;font-size:12px;white-space:nowrap">${name}</span></button>`;
+ const made=Object.keys(STRANGE);
+ const body=`<p class="labAsk">When the clock struck thirteen, a second river woke. Here the rules are different, and nobody will tell you what they are. Try things, notice, guess, then use it.</p><p class="labAsk" style="color:#93eadd;font-size:15px">${made.filter(i=>done[i]).length} of ${made.length} mysteries cracked</p>
+ <div style="position:relative;width:100%"><img alt="The river path, seen backwards under a different sky" src="${src}" style="width:100%;aspect-ratio:4/7;object-fit:cover;display:block;border-radius:18px;transform:scaleX(-1);filter:hue-rotate(165deg) saturate(.85) brightness(.82)">
+ ${[['echo',28,91],['stones',72,80],['clock',28,69],['shadow',72,57],['tree',28,45],['scales',72,33]].map(([i,x,y])=>spot(x,y,done[i]?'✓':'?',STRANGE[i].name.replace('The ',''),STRANGE[i].name+(done[i]?', cracked':''),'go-'+i)).join('')}
+ ${spot(28,21,'☂','Rain garden','Rain garden, play any time','garden')}${spot(72,10,'♪','Bell dance','Bell dance, play any time','dance')}</div>`+nxMain('story','Back to the story');
+ nxCard('river','A parallel world · a challenge when you want one','The Mirror River',body,x=>{
+  if(x==='story')return nxMap();
+  if(x==='garden')return garden(true);
+  if(x==='dance')return dance();
+  openStrange(x.slice(3),false);
+ },scroll);
+ $('game').querySelector('.cover')?.remove();
+}
+
+// ---------- tap with the beat (silent, generous, nothing lost) ----------
+function dance(){
+ NX.view={dance:true};let beat=0,at=0,hits=0,used=new Set(),timer=null;const every=900;
+ const body=`<p class="labAsk">Ring your bells when the big circle says <b>1</b>. Close counts. Nothing is lost if you miss.</p>${stage('drums',diya(36,180,1.1)+diya(324,180,1.1),{h:200,dim:.05,align:'xMidYMin'})}<div id="nxBeat" aria-hidden="true" style="width:118px;height:118px;margin-top:-46px;position:relative;border-radius:50%;display:grid;place-items:center;font-size:52px;font-weight:700;color:#fff6e2;background:#173761;border:6px solid #e2973c;box-shadow:0 0 0 2px #ffe4a0,0 0 26px 6px #ffb93266">•</div><p class="labAsk" id="nxHits" role="status" style="color:#93eadd">On the beat: 0</p>`+nxMain('ring','Ring the bells')+nxLinks([['start','Start the beat'],['map','Back to the Mirror River']]);
+ nxCard('drums','For the joy of it','Dance with the bells',body,x=>{
+  if(x==='map'){clearInterval(timer);return openWorld()}
+  if(x==='start'){clearInterval(timer);beat=0;hits=0;used=new Set();const step=()=>{const el=$('nxBeat');if(!el||!el.isConnected)return clearInterval(timer);beat++;at=Date.now();const n=(beat-1)%4+1;el.textContent=n;el.style.background=n===1?'#ffda88':'#173761';el.style.color=n===1?'#07152b':'#fff6e2'};step();timer=setInterval(step,every)}
+  if(x==='ring'&&beat){const n=(beat-1)%4+1,late=Date.now()-at;const bar=n===1&&late<550?beat:n===4&&late>every-300?beat+1:0;if(bar&&!used.has(bar)){used.add(bar);hits++;$('nxHits').textContent='On the beat: '+hits+' ✦'}else $('nxHits').textContent='On the beat: '+hits+'. Watch for the 1.'}
+ },true);
+ $('game').querySelector('.cover')?.remove();
+}
+
+// ---------- rain garden: three simple rules that affect each other ----------
+function garden(scroll){
+ NX.view={garden:true};const G=NX.gd||(NX.gd={wet:false,sun:'Left',cells:[0,0,0,0,0].map(()=>({print:'',pits:false,mud:false}))});
+ const have=k=>G.cells.some(c=>c.print&&c.pits===k);
+ const body=`<p class="labAsk">Try things and see what happens. <b>Rain</b> makes mud. <b>Feet</b> leave prints only in mud. Rain <b>after</b> a print dots it.</p>
+ ${stage('tracks',(G.sun==='Left'?C_(46,46,34,'url(#nxGlow)')+C_(46,46,15,'#fff0a8',K_,2):C_(314,46,34,'url(#nxGlow)')+C_(314,46,15,'#fff0a8',K_,2))+`<ellipse cx="${G.sun==='Left'?232:128}" cy="124" rx="66" ry="10" fill="url(#nxShade)"/>`+P_('M174 126L177 76H183L186 126Z','url(#nxClay)')+leaf(160,70,24)+leaf(202,70,24)+leaf(181,52,30)+bloom(168,48)+bloom(198,66)+bloom(154,74),{h:140,label:`Sun on the ${G.sun}. The tree’s shadow falls ${G.sun==='Left'?'right':'left'}.`,dim:.2,align:'xMaxYMid'})}
+ <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%">${G.cells.map((c,i)=>`<button type="button" data-hand="cell" data-x="step${i}" aria-label="Spot ${i+1}: ${c.mud?'mud':'dry ground'}${c.print?', '+c.print+(c.pits?' with rain dots':' print'):''}" style="min-width:0;height:78px;padding:0;border-radius:14px;border:2px solid #c98a35;overflow:hidden;background:none"><svg viewBox="0 0 60 78" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><rect width="60" height="78" fill="${c.mud?'#5a3a26':'#c2a272'}"/>${c.mud?P_('M4 20Q20 12 36 22T60 18M0 54Q18 46 34 58T60 52','none','#8a6040',3):P_('M8 18h8M34 30h12M12 56h14M40 64h8','none','#9c7d52',2)}${c.print?`<g fill="#2b170d"><ellipse cx="30" cy="48" rx="13" ry="11"/>${[[14,32],[25,25],[37,25],[47,33]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="6"/>`).join('')}</g>`:''}${c.pits?[[10,12],[24,16],[44,10],[30,46],[22,52],[38,50],[50,60],[12,66],[34,70],[18,32]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#f0d9b0" opacity=".85"/>`).join(''):''}</svg></button>`).join('')}</div>
+ <p class="labAsk" style="font-size:15px;color:#93eadd">Tap a spot to walk there.<br>${have(true)?'✓':'○'} Make a print with rain dots · ${have(false)?'✓':'○'} Make a print without</p>`+nxGrid2(nxB('rain','Rain 🌧')+nxB('dry','Sunshine dries','control1')+nxB('move','Move the sun','control2')+nxB('clear','Start again'))+nxMain('map','Back to the Mirror River');
+ nxCard('tracks','Play and notice','Rain garden',body,x=>{
+  if(x==='map')return openWorld();
+  if(x==='rain')G.cells.forEach(c=>{if(c.print)c.pits=true;c.mud=true});
+  if(x==='dry')G.cells.forEach(c=>{if(!c.print)c.mud=false});
+  if(x==='move')G.sun=G.sun==='Left'?'Right':'Left';
+  if(x==='clear'){NX.gd=null;return garden()}
+  if(x.startsWith('step')){const c=G.cells[+x.slice(4)];if(c.mud){c.print='paw print';c.pits=false}}
+  garden();
+ },scroll);
+ $('game').querySelector('.cover')?.remove();
+}
+
+// ---------- better second hint ----------
+const STEPS={
+ 'ganita0':['6:50','+10','7:00','+5','?'],'ganita1':['8:45','+15','9:00','+10','how long in all?'],'ganita2':['5:05','−5','5:00','−15','?'],
+ 'vigyan0':['🔦 light','→','◯ ring','→','where does the dark go?'],'vigyan1':['shadow is below','←','nose','←','so the lamp is…'],'vigyan2':['lamp moves one way','↔','shadow slides the other'],
+ 'itihas0':['4 towers','2 in a line','look like 1','so you count…'],'itihas1':['5 flags','you','▮ something','2 flags out of sight'],'itihas2':['from the front: ▮','from the side: ▮  ▮'],
+ 'prakriti0':['dotted mud','then a foot','flat patch, no dots'],'prakriti1':['leaf on tree','↓ falls','on mud','hoof goes through'],'prakriti2':['paw','then ?','then ?','last on top'],
+ 'parampara0':['15','→ 16','→ ?','after 16 comes 1'],'parampara1':['14','→15 →16','2 taps','→1 →2 →3','how many in all?'],'parampara2':['2','← 1','← 16','← 15','← ?'],
+ 'ghar0':['● ○ | ○ ○','the twin is as far on the other side'],'ghar1':['● above','—— line ——','○ same distance below'],'ghar2':['★ · · · · · · · ★','fold in the middle of 8'],
+ 'fort0':['6:50 +15 = ?','light from the left','shadow goes…'],'fort1':['4 towers, 2 in line','pits first, then the foot'],'fort2':['15 → 16 → ?','2 left of the fold → 2 …'],
+};
+const clueKey=()=>{const p=players[player];if(mapOpen||arrival||showing||NX.view)return null;if(inPlot)return p.part<3&&!p.ending?'fort'+p.part:null;const n=p.books[p.focus].answers.length;return !win&&!rest&&n<3?p.focus+n:null};
+function secondHint(){
+ const k=clueKey();if(!k||(NX.misses[player+k]||0)<2||!STEPS[k]||$('nxSteps'))return;
+ const d=document.createElement('div');d.id='nxSteps';d.setAttribute('role','status');d.style.cssText='background:#ffedc5;color:#3f2a0c;border-radius:16px;padding:14px;margin:12px 0';
+ d.innerHTML='<b>Let’s picture it</b><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">'+STEPS[k].map(s=>`<span style="background:#fff9ee;border:1px solid #e7bd7b;border-radius:10px;padding:6px 10px;font-weight:600">${s}</span>`).join('')+'</div>';
+ $('game').appendChild(d);
+}
+document.addEventListener('click',e=>{
+ if(!e.target.closest?.('#game [data-hand="check"],#game [data-pick],#game [data-lock]'))return;
+ const k=clueKey();if(!k)return;
+ setTimeout(()=>{if(clueKey()===k){NX.misses[player+k]=(NX.misses[player+k]||0)+1;secondHint()}},250);
+},true);
+
+// ---------- fort: a quiet moment, a choice of three, all treasures together ----------
+const QUIET=['Before the first lock: tell each other about a time you waited for something. How long did it feel?','Before the next lock: look out of a window together. What can one of you see that the other cannot?','Before the last lock: what would you want a friend to remember about home?'];
+const GIFTS=[['🌼','A marigold'],['⛵','A paper boat'],['🥁','A tiny drum']];
+function fortExtras(){
+ const p=players[player],g=$('game');if(!inPlot||arrival||rest||NX.view)return;
+ const card=(html,style)=>{const d=document.createElement('div');d.className='nxExtra';d.style.cssText='border-radius:18px;padding:16px;margin:0 0 14px;text-align:center;'+style;d.innerHTML=html;return d};
+ if(p.pair&&p.part<3&&!p.ending&&!NX.quiet[player+':'+p.part]){
+  const c=card(`<div class="mini" style="color:#8a5a12">A quiet moment</div><p style="margin:10px 0 14px;font-size:17px">${QUIET[p.part]}</p><button type="button" data-hand="gate" data-quiet="ready" style="${GOLD}">We’re ready</button>`,'background:#ffedc5;color:#3f2a0c');
+  const hidden=[...g.children];hidden.forEach(e=>e.hidden=true);g.prepend(c);
+  c.querySelector('button').addEventListener('click',()=>{NX.quiet[player+':'+p.part]=true;draw();$('question')?.focus({preventScroll:true})});
+ }
+ if(p.part<3&&p.ending){
+  const chosen=nxLoad().keep[p.part];
+  const c=card(`<b>What should Bindu carry to the next place?</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">${GIFTS.map(([i,n],x)=>`<button type="button" data-hand="gift" data-g="${x}" aria-pressed="${chosen===x}" style="border-radius:14px;padding:10px 4px;border:2px solid ${chosen===x?'#b4740f':'#e7bd7b'};background:${chosen===x?'#ffdf9e':'#fff9ee'};color:#3f2a0c"><span style="font-size:30px;display:block">${i}</span>${n}</button>`).join('')}</div><p style="margin:10px 0 0;font-size:14px">All three are good. Pick the one you like.</p>`,'background:#ffedc5;color:#3f2a0c');
+  c.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{nxSave(v=>{v.keep[p.part]=+b.dataset.g});c.remove();fortExtras()}));
+  g.appendChild(c);
+ }
+ if(p.part===3){
+  const keep=Object.values(nxLoad().keep).map(i=>GIFTS[i]?.[0]).join(' ');
+  const names=keys.map(k=>subjects[k][1]);
+  const c=card(`<style>@keyframes nxGlow{0%{opacity:.25;transform:scale(.9)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.nxLit{animation:none!important}}<\/style><button type="button" data-hand="gate" style="${GOLD}">Light all six together</button><div id="nxLights" role="status"></div>${keep?`<p style="margin:12px 0 0">Bindu still has: ${keep}</p>`:''}`,'background:linear-gradient(160deg,#11375b,#071e38);color:#fff6e2');
+  c.querySelector('button').addEventListener('click',()=>{$('nxLights').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px">'+names.map((n,i)=>`<span class="nxLit" style="animation:nxGlow .7s ${i*.35}s both;background:#ffda88;color:#07152b;border-radius:20px;padding:8px 13px;font-weight:700;box-shadow:0 0 18px #ffda88">✦ ${n}</span>`).join('')+'</div><p style="margin:14px 0 0">All together, the whole fort shines.</p>'});
+  g.prepend(c);
+ }
+}
+
+// ---------- artwork: the site's paintings behind, gilded brass, lapis and jade in front ----------
+const G_='url(#nxBrass)',L_='url(#nxLapis)',J_='url(#nxJade)',K_='#ffe4a0';
+const P_=(d,fill,stroke='none',w=1)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const C_=(x,y,r,fill,stroke='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+const T_=(x,y,t,size=15,fill='#fff3c5',weight=700)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="middle">${t}</text>`;
+const jewel=(x,y,r,f=J_)=>C_(x,y,r,f,K_)+C_(x-r*.3,y-r*.32,r*.24,'#effffa');
+const spark=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${P_('M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6Z','#fff2be')}</g>`;
+const diya=(x,y,s=1,lit=true)=>`<g transform="translate(${x} ${y}) scale(${s})">${lit?C_(0,-7,23,'url(#nxGlow)'):''}${P_('M-11 0Q0 13 11 0Z M-4 7L-9 10H9L4 7Z',G_,K_,.8)}${lit?P_('M0-16Q-10-5 0-1Q8-3 0-16','#fff7b5','#f9b142',1.4):''}</g>`;
+const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="nxBrass" x1="0%" y1="0%" x2="78%" y2="100%"><stop offset="0%" stop-color="#d47d2b"/><stop offset="16%" stop-color="#ffeaa5"/><stop offset="30%" stop-color="#a75618"/><stop offset="49%" stop-color="#ffe487"/><stop offset="68%" stop-color="#e2973c"/><stop offset="84%" stop-color="#8a4216"/><stop offset="100%" stop-color="#ffcb68"/></linearGradient>
+<radialGradient id="nxLapis" cx="48%" cy="42%" r="62%"><stop offset="0%" stop-color="#1778ab"/><stop offset="58%" stop-color="#123a74"/><stop offset="100%" stop-color="#06122f"/></radialGradient>
+<radialGradient id="nxJade" cx="32%" cy="23%" r="76%"><stop offset="0%" stop-color="#b2ffed"/><stop offset="37%" stop-color="#18c7be"/><stop offset="82%" stop-color="#007179"/><stop offset="100%" stop-color="#063148"/></radialGradient>
+<radialGradient id="nxGlow"><stop offset="0%" stop-color="#fff1a4"/><stop offset="38%" stop-color="#ffa923" stop-opacity=".5"/><stop offset="100%" stop-color="#ffb932" stop-opacity="0"/></radialGradient>
+<radialGradient id="nxBlue"><stop offset="0%" stop-color="#e6fbff"/><stop offset="40%" stop-color="#49b6ff" stop-opacity=".55"/><stop offset="100%" stop-color="#49b6ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="nxShade"><stop offset="0%" stop-color="#030712" stop-opacity=".92"/><stop offset="70%" stop-color="#030712" stop-opacity=".7"/><stop offset="100%" stop-color="#030712" stop-opacity="0"/></radialGradient>
+<radialGradient id="nxCap" cx="35%" cy="28%" r="80%"><stop offset="0%" stop-color="#ff9aa8"/><stop offset="50%" stop-color="#d23c62"/><stop offset="100%" stop-color="#691d45"/></radialGradient>
+<linearGradient id="nxClay" x1="0" x2="1"><stop offset="0%" stop-color="#6d2c22"/><stop offset="38%" stop-color="#e08a4c"/><stop offset="100%" stop-color="#7a3224"/></linearGradient>
+<linearGradient id="nxCream" x1="0" x2="1"><stop offset="0%" stop-color="#cdb693"/><stop offset="45%" stop-color="#fff6de"/><stop offset="100%" stop-color="#b79c7a"/></linearGradient>
+<linearGradient id="nxFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1440" stop-opacity=".25"/><stop offset="100%" stop-color="#050a24" stop-opacity=".82"/></linearGradient>
+</defs></svg>`;
+// a painted window: the river's paintings seen in mirror, under an indigo sky, inside a jewelled frame
+function stage(art,inner,{h=220,label='',dim=.34,align='xMidYMid'}={}){
+ return `<svg viewBox="0 0 360 ${h}" width="100%" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'} style="display:block;filter:drop-shadow(0 10px 18px #0007)"><clipPath id="nxClip${h}"><rect x="4" y="4" width="352" height="${h-8}" rx="20"/></clipPath><g clip-path="url(#nxClip${h})"><g transform="translate(360 0) scale(-1 1)"><image href="${sets[art]}" x="0" y="0" width="360" height="${h}" preserveAspectRatio="${align} slice"/></g><rect width="360" height="${h}" fill="#1b1466" opacity="${dim}"/><rect width="360" height="${h}" fill="url(#nxFade)"/>${inner}</g><rect x="4" y="4" width="352" height="${h-8}" rx="20" fill="none" stroke="${G_}" stroke-width="6"/><rect x="10" y="10" width="340" height="${h-20}" rx="15" fill="none" stroke="${K_}" stroke-opacity=".55"/>${[[18,18],[342,18],[18,h-18],[342,h-18]].map(([x,y])=>jewel(x,y,5)).join('')}</svg>`;
+}
+function bellArt(n,x,y,s=1,lit=false){return `<g transform="translate(${x} ${y}) scale(${s})">${lit?C_(0,34,52,'url(#nxGlow)'):''}${P_('M0-30V2','none',K_,2)}${C_(0,4,6,'none',G_,4)}${P_('M-22 52C-22 34-20 12 0 10C20 12 22 34 22 52L31 62H-31Z',G_,'#6b3418',1.4)}${P_('M-22 42Q0 50 22 42L23 50Q0 58-23 50Z',L_,K_,.8)}${P_('M-33 62H33L30 68H-30Z',G_,K_,.8)}${C_(0,74,6,G_,'#6b3418')}${jewel(0,46,3)}${C_(0,28,11,'#091d3e',K_,1.4)}${T_(0,33,n,15)}</g>`}
+function medallionArt(on,label=''){return `<svg viewBox="-40 -40 80 80" width="100%" aria-hidden="true">${on?C_(0,0,39,'url(#nxGlow)'):''}${C_(0,0,33,on?G_:'#1a2f55',on?'#fff0c2':'#6e8fb8',2)}${C_(0,0,27,on?'#7a3d12':L_)}${Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45})">${P_('M0-25C9-17 8-8 0-4C-8-8-9-17 0-25Z',on?G_:'#24466f',on?'#fff6d0':'#6e8fb8',1)}</g>`).join('')}${on?jewel(0,0,7):C_(0,0,6,'#0d1c3a','#6e8fb8')}${label?T_(0,5,label,13):''}${on?spark(20,-22,1)+spark(-24,18,.6):''}</svg>`}
+function potArt(n){return `<svg viewBox="-30 -34 60 62" width="100%" style="max-width:54px" aria-hidden="true">${P_('M-12-20H12L9-13C24-6 26 20 8 26H-8C-26 20-24-6-9-13Z','url(#nxClay)','#f0b478',1.2)}${P_('M-15-27H15L12-19H-12Z',G_,K_,.8)}${P_('M-21 2Q0 10 21 2L20 9Q0 17-20 9Z',G_)}${jewel(0,8,3)}${C_(0,-6,8,'#091d3e',K_)}${T_(0,-2,n,11)}</svg>`}
+const THINGS=[
+ ()=>`${P_('M-16 14C-6-14 10-20 20-18C18-4 6 10-8 12Z',J_,K_,1)}${P_('M-18 17Q0-2 18-17','none',K_,1.6)}`,
+ ()=>`${P_('M-20-6L-10-14H22L12-6Z','#f0a36b')}${P_('M-20-6H12V14H-20Z','url(#nxClay)','#f7c290',1)}${P_('M12-6L22-14V6L12 14Z','#6d2c22')}`,
+ ()=>`${P_('M-20 14V-2C-20-16 6-20 14-8C24-8 24 4 20 14C18 20 12 18 14 12C16 8 14 6 12 8V14H4V6H-8V14Z','#a9b4d6','#eef2ff',1)}${P_('M-2-12C-14-14-16 4-4 4Z','#8390bd','#eef2ff',1)}${C_(10,-4,2,'#12203f')}${P_('M-18-4H-2',G_,G_,3)}`,
+ ()=>`${P_('M-14 10C-16-2 0-8 14 6L20 10H-10Z','#c9cbe0','#fff',1)}${C_(-2,-4,7,'#e8b9c8','#fff')}${C_(10,5,1.6,'#12203f')}${P_('M-14 10Q-26 14-22 2','none','#e8b9c8',2)}`,
+ ()=>`${[[-8,-4],[2,-4],[11,-3],[-3,5],[7,5],[2,13]].map(([x,y])=>C_(x,y,6,'#7a4bb0','#e3c6ff',1)).join('')}${P_('M1-10Q4-20 12-20','none','#6fbf73',2.5)}`,
+ ()=>`${P_('M-22-4C-22 26 22 26 22-4Z','#1f8a4c','#b9f5c4',1.4)}${P_('M-18-4C-18 20 18 20 18-4Z','#e9425a')}${[[-7,4],[5,2],[0,10],[10,8]].map(([x,y])=>C_(x,y,1.6,'#2b0f16')).join('')}`];
+function scalePans(left,right,up){
+ const ang=up===0?9:up===1?-9:0,r=ang*Math.PI/180,ends=[[180-112*Math.cos(r),62-112*Math.sin(r)],[180+112*Math.cos(r),62+112*Math.sin(r)]];
+ const say=up===null?'Nothing weighed yet.':up===-1?'The scales stay level.':`The ${up===0?'left':'right'} side goes up.`;
+ const load=(v,x,y)=>{if(v===''||v==null)return '';if(typeof v==='number')return `<g transform="translate(${x} ${y-24}) scale(1.25)">${THINGS[v]()}</g>`;
+  return v.map((n,i)=>{const col=i%3,row=Math.floor(i/3),len=Math.min(3,v.length-row*3);return `<g transform="translate(${x+(col-(len-1)/2)*25} ${y-17-row*27}) scale(.62)">${P_('M-12-20H12L9-13C24-6 26 20 8 26H-8C-26 20-24-6-9-13Z','url(#nxClay)','#f0b478',1.4)}${P_('M-15-27H15L12-19H-12Z',G_)}${T_(0,9,n,20)}</g>`}).join('')};
+ const pan=([x,y],v)=>`<g style="transition:transform .5s">${P_(`M${x} ${y}L${x-44} ${y+82}M${x} ${y}L${x+44} ${y+82}M${x} ${y}V${y+82}`,'none',K_,1.2)}${load(v,x,y+82)}${P_(`M${x-52} ${y+82}H${x+52}Q${x+40} ${y+102} ${x} ${y+102}Q${x-40} ${y+102} ${x-52} ${y+82}Z`,G_,'#6b3418',1.2)}${jewel(x,y+91,4)}</g>`;
+ const beam=`<g transform="rotate(${ang} 180 62)">${P_('M68 62Q180 46 292 62Q180 72 68 62Z',G_,'#6b3418',1.2)}${C_(68,62,6,G_,K_)}${C_(292,62,6,G_,K_)}</g>`;
+ const art=stage('ink',diya(34,200,1)+diya(326,200,1)+P_('M172 62L168 192H192L188 62Z',G_,'#6b3418')+P_('M132 206Q180 178 228 206Z',G_,K_)+beam+pan(ends[0],left)+pan(ends[1],right)+C_(180,62,15,L_,G_,5)+jewel(180,62,7)+C_(180,36,7,G_,K_),{h:218,dim:.5});
+ return art+`<p class="labAsk" role="status" style="color:#93eadd;font-size:15px">${say}</p>`;
+}
+function tenClock(t){
+ const at=(a,r)=>[180+r*Math.sin(a*Math.PI/180),118-r*Math.cos(a*Math.PI/180)];
+ const ticks=Array.from({length:100},(_,i)=>{const[a,b]=at(i*3.6,79),[c,d]=at(i*3.6,i%10?76:71);return `M${a} ${b}L${c} ${d}`}).join('');
+ const nums=Array.from({length:10},(_,i)=>{const a=(i+1)*36,[x,y]=at(a,60),[jx,jy]=at(a,90);return jewel(jx,jy,4.2)+T_(x,y+6,i+1,17,'#ffedc6')}).join('');
+ const hand=(a,d,f)=>`<g transform="translate(180 118) rotate(${a})">${P_(d,f,'#fffada',1.2)}</g>`;
+ const face=C_(180,118,108,'url(#nxGlow)')+C_(180,118,99,G_,K_,1.4)+C_(180,118,93,'#601e13')+C_(180,118,86,L_,K_,2)+P_(ticks,'none',K_,1.1)+C_(180,118,48,'none','#c99245',.9)+C_(180,118,38,'none','#437982',.7)+nums+
+  hand((t%100)*3.6,'M-4 10L-4-30L-9-36L0-52L9-36L4-30L4 10Z',G_)+hand(t%10*36,'M-3 12L-2-62L-7-68L0-84L7-68L2-62L3 12Z','#9dffee')+C_(180,118,11,G_,K_)+jewel(180,118,6);
+ return stage('doors',face+diya(40,206,1.2)+diya(320,206,1.2)+spark(62,42)+spark(300,70,.7),{h:236,label:'A clock with ten numbers showing '+timeSay(t),dim:.45});
+}
+function shadowScene(P,g){
+ const{v,lit}=shadowState(P,g),c=lampColors(P,g),w=Math.abs(v)*62;
+ const say=!lit?'It is dark. Nothing to see.':v===0?'No shadow to be seen.':`The shadow falls to the ${v<0?'left':'right'}${Math.abs(v)===2?' and it is long':''}.`;
+ const lamp=(x,on,col)=>{const glow=col==='gold'?'url(#nxGlow)':'url(#nxBlue)',glass=on?(col==='gold'?'#fff0a8':'#bfe9ff'):(col==='gold'?'#5b4a2a':'#23456e');
+  return (on?C_(x,66,72,glow):'')+P_(`M${x-3} 92H${x+3}L${x+5} 176H${x-5}Z`,G_)+P_(`M${x-18} 186Q${x} 164 ${x+18} 186Z`,G_,K_)+P_(`M${x-14} 50H${x+14}L${x+10} 84Q${x} 94 ${x-10} 84Z`,glass,G_,4)+P_(`M${x-19} 50Q${x} 26 ${x+19} 50Z`,G_,K_)+C_(x,30,4,G_,K_)+(on?spark(x,66,1.3):'')};
+ const toad=P_('M168 138Q172 156 166 178Q180 186 194 178Q188 156 192 138Z','url(#nxCream)','#8a6f52',1)+P_('M132 142C136 90 224 90 228 142Q204 154 180 146Q156 154 132 142Z','url(#nxCap)','#ffc4cd',1.2)+[[160,118,7],[190,108,5],[206,128,6],[175,135,4],[148,134,3.5]].map(([x,y,r])=>C_(x,y,r,'#fff2e4')).join('')+C_(172,160,2.6,'#3b2233')+C_(189,160,2.6,'#3b2233')+P_('M175 168Q181 172 187 168','none','#3b2233',1.6);
+ return stage('river',(lit?'':`<rect width="360" height="220" fill="#02040f" opacity=".82"/>`)+P_('M0 172Q180 156 360 172V220H0Z',lit?'#2e5a55':'#0b1a1f')+(lit&&v?`<ellipse cx="${180+Math.sign(v)*w/2}" cy="186" rx="${w/2+22}" ry="11" fill="url(#nxShade)"/>`:'')+lamp(46,g.l,c[0])+lamp(314,g.r,c[1])+toad,{h:220,label:say,dim:lit?.3:.6})+`<p class="labAsk" role="status" style="color:#93eadd;font-size:15px">${say}</p>`;
+}
+const timeSay=t=>`${Math.floor(t/10)||10} o’clock and ${t%10} minute${t%10===1?'':'s'}`;
+const lampColors=(P,g)=>g.swap?[...P.colors].reverse():P.colors;
+function shadowState(P,g){const c=lampColors(P,g);let v=0;if(g.l)v+=c[0]==='gold'?-1:1;if(g.r)v+=c[1]==='gold'?1:-1;return{v,lit:+g.l+ +g.r}}
+function echoStage(g){
+ return stage('river',P_('M26 30Q180 6 334 30L330 44Q180 22 30 44Z',G_,'#6b3418')+[1,2,3].map((n,i)=>bellArt(n,80+i*100,[62,54,62][i],1.05,g.ring[g.ring.length-1]===n)).join('')+diya(36,170)+diya(324,170)+spark(130,40,.8)+spark(248,150,.7),{h:188,dim:.45});
+}
+// a full canopy: layered pointed leaves, darker behind and lit from the upper left, with marigold blooms
+const leaf=(cx,cy,r)=>C_(cx,cy,r*.86,'#0d3f3a')+Array.from({length:Math.round(r*1.5)},(_,i)=>{const a=i*2.39996,d=r*Math.sqrt((i+.5)/(r*1.5)),x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*.82,lift=(cy-y+(cx-x)*.6)/r,f=lift>.55?'#b7d86a':lift>.1?['#55b96f','#3fa66c','#79c36a'][i%3]:lift>-.5?'#24805f':'#155a50';return `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*57.3+90)%360|0})" d="M0-9Q6-2 0 9Q-6-2 0-9Z" fill="${f}" stroke="#0b332f" stroke-width=".6"/>`}).join('');
+const bloom=(x,y)=>Array.from({length:8},(_,i)=>`<circle cx="${x+Math.cos(i*.785)*4}" cy="${y+Math.sin(i*.785)*4}" r="3" fill="${i%2?'#ffb23e':'#ff8a2b'}"/>`).join('')+C_(x,y,3,'#ffe487');
+function treeStage(g){
+ const last=g.fed[g.fed.length-1];
+ const fruit=(x,y,t,big)=>`${P_(`M${x} ${y-34}V${y-16}`,'none',K_,1.5)}${C_(x,y,big?32:18,'url(#nxGlow)')}${C_(x,y,big?21:12,G_,'#6b3418')}${C_(x,y,big?16:9,L_,K_)}${T_(x,y+(big?6:4),t,big?19:11)}`;
+ return stage('tracks',P_('M164 232Q176 170 162 130L120 96L134 90L174 118L176 66H188L190 112L232 82L244 92L200 134Q188 170 200 232Z','url(#nxClay)','#f0b478',1)+leaf(112,80,44)+leaf(250,76,44)+leaf(182,52,52)+leaf(148,90,32)+leaf(218,94,32)+[[96,62],[150,34],[222,40],[268,92],[190,88],[124,104]].map(([x,y])=>bloom(x,y)).join('')+
+  (last?fruit(268,154,last[1],true)+`<rect x="50" y="138" width="56" height="34" rx="12" fill="#fff6de" stroke="${G_}" stroke-width="3"/>${T_(78,161,last[0],18,'#3f2a0c')}${P_('M110 155H132M125 148L133 155L125 162','none',K_,2.5)}`:fruit(268,154,'?',true))+diya(40,212)+diya(322,212)+spark(96,40)+spark(286,46,.8),{h:232,dim:.3,align:'xMinYMid'});
+}
+
+// ---------- strange places: invented rules the child has to work out ----------
+const cross=(i,n)=>[i,i%n>0?i-1:-1,i%n<n-1?i+1:-1,i-n,i+n];
+function flip(cells,i,cols){cross(i,cols).forEach(j=>{if(j>=0&&j<cells.length)cells[j]=!cells[j]})}
+// bell tones, made in the browser (no audio files)
+const BELLS={1:523.25,2:659.25,3:783.99};
+let nxAudio=null,nxVoices=[];
+function bellTone(n,delay=0){
+ if(NX.mute)return;
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  nxAudio=nxAudio||new C();if(nxAudio.state==='suspended')nxAudio.resume()?.catch(()=>{});
+  const t=nxAudio.currentTime+delay;
+  [[1,.22,1.1],[2.76,.05,.45]].forEach(([mult,vol,len])=>{
+   const o=nxAudio.createOscillator(),g=nxAudio.createGain();o.type='sine';o.frequency.value=BELLS[n]*mult;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+   o.connect(g);g.connect(nxAudio.destination);o.start(t);o.stop(t+len+.05);nxVoices.push(o);o.onended=()=>{nxVoices=nxVoices.filter(v=>v!==o)};
+  });
+ }catch{}
+}
+const bellStop=()=>{nxVoices.forEach(o=>{try{o.stop()}catch{}});nxVoices=[]};
+const echoSound=echo=>echo.forEach((n,i)=>bellTone(n,.6+i*.45));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bellStop()});
+
+const STRANGE={
+ echo:{name:'The Echo Cave',art:'drums',
+  intro:'Three bells hang in the dark. Ring any three and listen to what the cave says back.',
+  q:'What is the cave doing?',a:['Saying the same tune','Saying it backwards','Ringing only bell 1'],c:1,
+  goal:'Now use it. Make the <b>echo</b> ring <b>1, 2, 3</b>.',rule:r=>[...r].reverse(),
+  hint:'Which bell did you ring last? Where did it turn up in the echo?',
+  home:'Here, echoes come back backwards. At home an echo keeps the same order. Call “one, two, three” in a stairwell and listen.',
+  hard:{intro:'Deeper in, the cave has a new habit. Ring some tunes and find out what changed.',q:'What is the cave doing now?',a:['Only backwards','Same order, each bell one higher','Backwards, and each bell one higher (after 3 comes 1)'],c:2,
+   goal:'Make the <b>echo</b> ring <b>1, 2, 3</b>.',rule:r=>[...r].reverse().map(b=>b%3+1),hint:'Ring 1, 1, 1 first. What happens to a single bell? Then ring 1, 1, 2.'}},
+ stones:{name:'The Swapping Stones',art:'lotus',
+  intro:'These stones are restless. Touch them and watch closely.',
+  q:'When you touch a stone, what changes?',a:['Only that stone','That stone and the ones touching its sides','Every stone'],c:1,
+  goal:'Now use it. Make <b>every stone gold</b>.',cols:4,count:4,start:[0,2],
+  hint:'The end stones have only one neighbour. Which touch changes the first stone without changing the third?',
+  home:'Here, one stone changes its neighbours. Real stones stay as they are. Play it with cups: turn one over, and the cups beside it too.',
+  hard:{intro:'Nine stones now. Does the same rule hold? Try it.',q:'Which stones change when you touch the middle one?',a:['All nine','The middle one and the four beside, above and below it','The middle one and the four corners'],c:1,goal:'Make <b>every stone gold</b>.',cols:3,count:9,start:[0,4,8],hint:'Try the corners and the middle.'}},
+ clock:{name:'The Ten-Hour Clock',art:'clock',
+  intro:'This clock is not like yours. Make time pass and watch both hands.',
+  q:'How many minutes make one hour here?',a:['60','10','5'],c:1,start:38,goalTime:53,
+  goal:'It is <b>3 o’clock and 8 minutes</b>. Set the clock to <b>15 minutes later</b>.',
+  hint:'First fill up the hour: how many minutes take you to 4 o’clock?',
+  home:'Here an hour has 10 minutes and the clock has 10 hours. At home an hour has 60 minutes and the clock shows 12. Find a clock and count the small steps from 12 round to 1.',
+  hard:{intro:'Stay with the clock. What happens late in the day?',q:'Which hour comes after 10 o’clock here?',a:['11','1','There is no more time'],c:1,start:86,goalTime:13,
+   goal:'It is <b>8 o’clock and 6 minutes</b>. Set the clock to <b>27 minutes later</b>.',hint:'Count two whole hours first. Then add the last 7 minutes.'}},
+ shadow:{name:'The Shy Shadows',art:'ink',
+  intro:'A toadstool stands between two lamps. Its shadow is shy, and has its own ideas.',
+  q:'With one lamp on, where does the shadow go?',a:['Away from the lamp','Towards the lamp','It never moves'],c:1,colors:['gold','gold'],
+  goals:[{v:1,say:'A bee wants shade on the <b>right</b>.'},{v:0,lit:2,say:'A moth wants <b>light, but no shadow at all</b>.'},{v:-1,say:'A frog wants shade on the <b>left</b>.'}],
+  hint:'Try every mix of the two lamps, and watch the toadstool each time.',
+  home:'Here, shadows lean towards a lamp, and two lamps can hide them. At home a shadow falls away from the light, and two torches make two shadows. Stand a cup on the table and try.',
+  hard:{intro:'One lamp has turned blue. Is the rule the same for both?',q:'What does the blue lamp do?',a:['Pulls the shadow towards it','Pushes the shadow away','Turns the shadow off'],c:1,colors:['gold','blue'],
+   goals:[{v:2,say:'A fox wants a <b>long shadow on the right</b>.'}],hint:'You can swap the lamps. Which side should the blue one stand on to push right?'}},
+ tree:{name:'The Number Tree',art:'keeper',
+  intro:'Hang a number on the tree and it drops a different one. Feed it a few.',
+  q:'What does the tree do to a number?',a:['Adds 2','Doubles it, then adds 1','Only doubles it'],c:1,
+  fn:n=>n*2+1,want:11,need:1,goal:'Make the tree drop an <b>11</b>.',
+  hint:'Work backwards from 11. What did the tree do last?',
+  home:'This tree had a secret rule. At home, make one of your own: think of a rule, let your grown-up feed you numbers, and see how fast they find it.',
+  hard:{intro:'This tree is moodier. Feed it lots of numbers and compare.',q:'What is its rule now?',a:['Everything gets 3 more','Everything is cut in half','Odd numbers get 3 more, even numbers are cut in half'],c:2,
+   fn:n=>n%2?n+3:n/2,want:4,need:2,goal:'Make the tree drop a <b>4</b> in <b>two different ways</b>.',hint:'Try one odd number and one even number.'}},
+ scales:{name:'The Upside-Down Scales',art:'tin',
+  intro:'These scales are odd. Weigh some things you know and watch which side moves.',
+  q:'Which side goes up here?',a:['The lighter side','The heavier side','Neither side moves'],c:1,pots:3,turns:1,
+  goal:'One pot is heavier than the others. Find it with <b>only one weighing</b>.',
+  hint:'Leave one pot on the shelf. What would it mean if the scales stayed level?',
+  home:'Here the heavier side goes up. At home it goes down. Hang two bags from a coat hanger and see.',
+  hard:{intro:'First remind yourself how these scales behave.',pots:9,turns:2,goal:'Nine pots, one heavier. Find it with <b>only two weighings</b>.',hint:'Split them into three groups of three.'}},
+};
+const PAIRS=[['Feather','Brick'],['Elephant','Mouse'],['Grape','Melon']],HEAVY=[1,0,1];
+function newPots(P,g){g.heavy=Math.floor(Math.random()*P.pots);g.side=Array(P.pots).fill(0);g.cand=[...Array(P.pots).keys()];g.used=0;g.result=null}
+const goldStart=P=>{const c=Array(P.count).fill(true);P.start.forEach(i=>flip(c,i,P.cols));return c};
+const strangeSpec=()=>{const{id,hard}=NX.view;return hard?{...STRANGE[id],...STRANGE[id].hard}:STRANGE[id]};
+function openStrange(id,hard){
+ NX.view={id,hard,strange:true};const P=strangeSpec();
+ NX.g={stage:'try',ring:[],echo:null,tries:0,wrong:0,tip:'',cells:id==='stones'?goldStart(P):null,t:P.start,l:false,r:false,swap:false,step:0,fed:[],found:[],pair:null,heavy:0,side:[],cand:[],used:0,result:null};
+ if(id==='scales')newPots(strangeSpec(),NX.g);
+ strangeScreen(true);
+}
+function strangeScreen(scroll){
+ const{id,hard}=NX.view,P=strangeSpec(),g=NX.g,pair=players[player].pair;
+ if(g.stage==='done'){
+  const body=`<p class="labAsk">You worked out a rule that nobody told you, and then you used it.</p>${stage(P.art,diya(40,150,1.2)+diya(320,150,1.2)+spark(90,40,1.4)+spark(280,54)+spark(180,30,1.8),{h:176,dim:.12})}${nxTip(STRANGE[id].home)}`+nxLinks([...(hard?[]:[['harder','Go deeper']]),['again','Play it again']])+nxMain('map','Back to the Mirror River');
+  nxCard(P.art,'You cracked it',P.name,body,strangeAct,scroll);return $('game').querySelector('.cover')?.remove();
+ }
+ let body=`<p class="labAsk">${g.stage==='use'?(id==='shadow'?P.goals[g.step].say+(P.goals.length>1?` <span style="font-size:14px">(${g.step+1} of ${P.goals.length})</span>`:''):P.goal):P.intro}</p>`+(pair?`<p class="labAsk" style="font-size:15px"><b>Grown-up</b> No telling, even if you spot it. Ask: “What did you notice?”</p>`:'');
+ if(id==='echo'){
+  const chip=(n,delay)=>`<span class="nxLit" style="display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3bd,#e6a13c 60%,#8a4216);border:2px solid #ffe4a0;box-shadow:0 0 14px 3px #ffb93277;color:#2b1505;font-weight:700;font-size:20px;animation:nxPulse .6s ${delay}s both">${n}</span>`;
+  body+=echoStage(g)+`<style>@keyframes nxPulse{0%{opacity:.15;transform:scale(.7)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.nxLit{animation:none!important}}<\/style>
+  <p class="labAsk" role="status" style="color:#ffda88">You rang: ${g.ring.join(', ')||'…'}</p>
+  <div role="status" aria-label="${g.echo?'The echo: '+g.echo.join(', '):'No echo yet'}" style="display:flex;gap:10px;justify-content:center;align-items:center;min-height:52px">${g.echo?'<span style="color:#93eadd">Echo</span>'+g.echo.map((n,i)=>chip(n,.6+i*.45)).join(''):'<span style="color:#8fa8c4">Ring three bells</span>'}</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%">${[1,2,3].map(n=>nxB('bell'+n,`<svg viewBox="-36 -2 72 84" width="54" height="62" aria-hidden="true">${bellArt(n,0,0,1)}</svg>`,'control0',`aria-label="Bell ${n}" style="min-height:74px"`)).join('')}</div>`+nxLinks(g.echo?[['replay','Hear the echo again']]:[]);
+ }else if(id==='clock'){
+  body+=tenClock(g.t)+`<p class="labAsk" role="status" style="color:#93eadd;font-size:15px">${timeSay(g.t)}</p>`+(g.stage==='use'?
+   nxGrid2(nxB('hour','Hour hand +1')+nxB('min','Minute hand +1','control1'))+nxMain('ringclock','Ring the clock'):
+   nxGrid2(nxB('tick1','+1 minute')+nxB('tick5','+5 minutes','control1'))+nxLinks([['reset','Turn it back']]));
+ }else if(id==='tree'){
+  const last=g.fed[g.fed.length-1];
+  body+=treeStage(g)+`<p class="labAsk" role="status" style="font-size:22px;color:#ffda88">${last?`${last[0]} → ${last[1]}`:'Hang a number'}</p>`+(g.fed.length>1?`<p class="labAsk" style="font-size:15px;color:#93eadd">Earlier: ${g.fed.slice(0,-1).slice(-5).map(([a,b])=>a+' → '+b).join(' · ')}</p>`:'')+
+   `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%">${[1,2,3,4,5,6,7,8,9].map(n=>nxB('feed'+n,n,'control0','style="font-size:19px"')).join('')}</div>`;
+ }else if(id==='scales'){
+  if(g.stage==='try'){
+   body+=scalePans(g.pair===null?'':g.pair*2,g.pair===null?'':g.pair*2+1,g.pair===null?null:HEAVY[g.pair])+nxStack(PAIRS.map(([a,b],i)=>nxB('pair'+i,`Weigh ${a} and ${b}`)).join(''));
+  }else{
+   const on=v=>g.side.map((x,i)=>x===v?i+1:null).filter(Boolean);
+   body+=scalePans(on(1),on(2),g.result)+`<p class="labAsk" style="font-size:15px">Tap a pot: shelf, then left, then right. Weighings left: ${P.turns-g.used}</p>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%">${g.side.map((v,i)=>nxB('pot'+i,`${potArt(i+1)}<br><small>${['shelf','left','right'][v]}</small>`,'control0',`aria-label="Pot ${i+1}, on the ${['shelf','left side','right side'][v]}"`)).join('')}</div>`+nxMain('weigh','Weigh')+
+   `<p class="labAsk">Which pot is the heavy one?</p><div style="display:grid;grid-template-columns:repeat(${P.pots>3?5:3},1fr);gap:7px;width:100%">${g.side.map((_,i)=>nxB('pick'+i,i+1,'control2')).join('')}</div>`+nxLinks([['reset','New pots']]);
+  }
+ }else if(id==='shadow'){
+  const c=lampColors(P,g);
+  body+=shadowScene(P,g)+nxGrid2(nxB('lampl',`Left ${c[0]} lamp`,'control0',`aria-pressed="${g.l}"`)+nxB('lampr',`Right ${c[1]} lamp`,'control1',`aria-pressed="${g.r}"`))+(hard?nxLinks([['swap','Swap the lamps']]):'')+(g.stage==='use'?nxMain('look','Is this right?'):'');
+ }else{
+  body+=`<div style="width:100%;padding:14px 8px;box-sizing:border-box;border-radius:22px;border:5px solid #c98a35;box-shadow:inset 0 0 0 1px #ffe4a0,0 10px 24px #0007;background:linear-gradient(#0c1644b8,#050a24e0),url('${sets.lotus}') center/cover"><div style="display:grid;grid-template-columns:repeat(${P.cols},1fr);gap:6px;max-width:${P.cols*80}px;margin:auto">${g.cells.map((on,i)=>`<button type="button" data-hand="cell" data-x="stone${i}" aria-label="Stone ${i+1}: ${on?'gold':'blue'}" style="aspect-ratio:1;min-width:0;min-height:0;padding:0;border:0;background:none">${medallionArt(on)}</button>`).join('')}</div></div>`+nxLinks([['reset','Put the stones back']]);
+ }
+ const ready=g.tries>={echo:1,stones:2,clock:3,shadow:2,tree:3,scales:2}[id];
+ if(g.stage==='try')body+=ready?`<p class="labAsk"><b>${P.q}</b> <span style="font-size:14px">Keep trying first if you are not sure.</span></p>`+nxStack(P.a.map((a,i)=>nxB('guess'+i,a)).join('')):'<p class="labAsk" style="color:#93eadd;font-size:15px">Try, and watch.</p>';
+ if(id==='clock'&&g.stage==='try')body+='<p class="labAsk" style="font-size:13px;color:#bfd0de">For grown-ups: this is a made-up clock. It is best once your child can read a real one, around age 8.</p>';
+ body+=nxTip(g.tip)+nxLinks([['map','Come back later'],['mute',NX.mute?'Sound is off':'Sound is on']]);
+ nxCard(P.art,hard?'Deeper in · optional':g.stage==='use'?'You found the rule':'Find the hidden rule',P.name,body,strangeAct,scroll);
+ $('game').querySelector('.cover')?.remove();
+}
+function strangeAct(x){
+ const{id,hard}=NX.view,P=strangeSpec(),g=NX.g;
+ if(x==='map'){bellStop();return openWorld()}
+ if(x==='replay'){bellStop();echoSound(g.echo);g.playCount=(g.playCount||0)+1;return strangeScreen()}
+ if(x==='mute'){NX.mute=!NX.mute;if(NX.mute)bellStop();return strangeScreen()}
+ if(x==='harder')return openStrange(id,true);
+ if(x==='again')return openStrange(id,hard);
+ if(x.startsWith('bell')){
+  if(g.ring.length===3){g.ring=[];g.echo=null}
+  g.ring.push(+x.slice(4));g.tip='';bellTone(+x.slice(4));
+  if(g.ring.length===3){g.echo=P.rule(g.ring);g.tries++;echoSound(g.echo);
+   if(g.stage==='use'){if(g.echo.join()==='1,2,3')return strangeWin();g.wrong++;g.tip='The echo said '+g.echo.join(', ')+'. Not yet.'+(g.wrong>=2?' '+P.hint:'')}}
+ }
+ else if(x.startsWith('stone')){flip(g.cells,+x.slice(5),P.cols);g.tries++;g.tip='';
+  if(g.stage==='use'){if(g.cells.every(Boolean))return strangeWin();if(++g.wrong>=8)g.tip=P.hint}}
+ else if(x==='reset'&&id==='scales'){newPots(P,g);g.tip=''}
+ else if(x==='reset'){if(g.cells)g.cells=goldStart(P);g.t=P.start;g.tip=''}
+ else if(x.startsWith('feed')){const n=+x.slice(4),out=P.fn(n);g.fed.push([n,out]);g.tries++;g.tip='';
+  if(g.stage==='use'){if(out===P.want){if(!g.found.includes(n))g.found.push(n);if(g.found.length>=P.need)return strangeWin();g.tip='That is one way. Find another.'}
+   else{g.wrong++;g.tip='It dropped '+out+'.'+(g.wrong>=2?' '+P.hint:'')}}}
+ else if(x.startsWith('pair')){g.pair=+x.slice(4);g.tries++;g.tip=''}
+ else if(x.startsWith('pot')){const i=+x.slice(3);g.side[i]=(g.side[i]+1)%3;g.result=null;g.tip=''}
+ else if(x==='weigh'){
+  if(g.used>=P.turns)g.tip='No weighings left. Pick a pot, or ask for new pots.';
+  else if(!g.side.includes(1)||!g.side.includes(2))g.tip='Put at least one pot on each side.';
+  else{const total=v=>g.side.reduce((t,x,i)=>x===v?t+10+(i===g.heavy?1:0):t,0),l=total(1),r=total(2);g.result=l===r?-1:l>r?0:1;g.used++;
+   g.cand=g.cand.filter(i=>{const w=v=>g.side.reduce((t,x,j)=>x===v?t+10+(j===i?1:0):t,0),a=w(1),b=w(2);return (a===b?-1:a>b?0:1)===g.result});g.tip=''}}
+ else if(x.startsWith('pick')){const i=+x.slice(4);
+  if(g.cand.length===1&&g.cand[0]===i)return strangeWin();
+  g.wrong++;g.tip=g.cand.includes(i)?'It might be that one, but you cannot be sure yet.':'Not that one. Look again at what the scales showed.';if(g.wrong>=2)g.tip+=' '+P.hint}
+ else if(x==='tick1'||x==='tick5'){g.t=(g.t+(x==='tick5'?5:1))%100;g.tries++;g.tip=''}
+ else if(x==='hour'){g.t=(g.t+10)%100;g.tip=''}
+ else if(x==='min'){g.t=g.t-g.t%10+(g.t%10+1)%10;g.tip=''}
+ else if(x==='ringclock'){if(g.t===P.goalTime)return strangeWin();g.wrong++;g.tip='The clock stays quiet. Not that time yet.'+(g.wrong>=2?' '+P.hint:'')}
+ else if(x==='lampl'||x==='lampr'){const k=x.slice(4);g[k]=!g[k];g.tries++;g.tip=''}
+ else if(x==='swap'){g.swap=!g.swap;g.tries++;g.tip=''}
+ else if(x==='look'){const want=P.goals[g.step],now=shadowState(P,g);
+  if(now.lit&&now.v===want.v&&(want.lit===undefined||now.lit===want.lit)){if(++g.step===P.goals.length)return strangeWin();g.wrong=0;g.tip='Yes! Someone else is waiting.'}
+  else{g.wrong++;g.tip='Not quite what was asked.'+(g.wrong>=2?' '+P.hint:'')}}
+ else if(x.startsWith('guess')){
+  if(+x.slice(5)===P.c){g.stage='use';g.tip='Yes! That is the rule of this place.';g.wrong=0;g.ring=[];g.echo=null;if(g.cells)g.cells=goldStart(P);g.t=P.start;g.l=g.r=g.swap=false;g.step=0;g.fed=[];g.found=[];if(id==='scales')newPots(P,g)}
+  else g.tip='Test that idea. Try again and see whether it always happens.';
+ }
+ strangeScreen();
+}
+function strangeWin(){const{id,hard}=NX.view;if(id!=='echo')[1,2,3].forEach((n,i)=>bellTone(n,i*.16));NX.g.stage='done';nxSave(v=>{v.done[id+(hard?':hard':'')]=true});strangeScreen(true)}
+
+// ---------- map markers, return nudge ----------
+const trailBase=trail;
+trail=function(p){
+ trailBase(p);$('nxMapTip')?.remove();
+ const open=anyTreasure(),b=document.createElement('button');
+ b.type='button';b.className='place'+(open?' here':'');b.setAttribute('data-hand','gate');b.style.left='50%';b.style.top='41%';
+ b.setAttribute('aria-label',open?'Mirror River, open':'Mirror River, locked');
+ b.innerHTML=`<span class="token">${open?'⇄':'&#128274;'}</span><span class="strip">Mirror River</span>`;
+ b.addEventListener('click',()=>{
+  if(anyTreasure())return openWorld();
+  let tip=$('nxMapTip');if(!tip){tip=document.createElement('p');tip.id='nxMapTip';tip.setAttribute('role','status');tip.style.cssText='background:#ffedc5;color:#805219;border-radius:13px;padding:12px 15px;margin:12px 0 0';$('valley').after(tip)}
+  tip.textContent='The door to the Mirror River is shut. Earn your first treasure to open it.';
+ });
+ $('spots').appendChild(b);
+};
+const drawBase=draw;
+draw=function(){
+ NX.view=null;drawBase();
+ const p=players[player];if(arrival)return;
+ if(win&&!inPlot&&p.books[p.focus].answers.length===1){
+  const id=Object.keys(STRANGE).find(k=>!nxLoad().done[k]);
+  if(id){const d=document.createElement('div');d.style.cssText='background:#ffedc5;color:#3f2a0c;border-radius:16px;padding:14px;margin:0 0 14px;text-align:center';d.innerHTML=`<p style="margin:0 0 10px"><b>Bindu’s ears twitch.</b> Something strange is humming across the river. The rules are different over there.</p><button type="button" data-hand="gate" style="${GOLD}">Cross the river →</button>`;d.querySelector('button').addEventListener('click',()=>openWorld());$('game').prepend(d)}
+ }
+ fortExtras();secondHint();
+};
+
 
 draw();wireReport();
 document.querySelectorAll(".syncLink").forEach(a=>a.hidden=!(linkedOwner(0)||linkedOwner(1)));
