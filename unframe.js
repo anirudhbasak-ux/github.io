@@ -1,0 +1,1 @@
+if(window.self===window.top)document.documentElement.removeAttribute('hidden');else document.documentElement.remove();document.addEventListener('DOMContentLoaded',()=>document.getElementById('cancel-parent')?.addEventListener('click',()=>document.getElementById('parent-confirm').close()))

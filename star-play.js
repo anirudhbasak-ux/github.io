@@ -11,7 +11,7 @@ const status=(msg,t)=>{const node=el('syncStatus');if(node&&(!game||current===t)
 function choose(t){
  if(t!==0&&t!==1)return
  current=t
- try{sessionStorage.setItem('sutra.lastTrail',String(t))}catch{}
+ try{sessionStorage.setItem('sutra.lastTrail',String(t));localStorage.setItem('sutra.chime.v1.selected',names[t].toLowerCase())}catch{}
 }
 function alive(){return visible&&session.getItem(slot)===token}
 function notify(t){window.dispatchEvent(new CustomEvent('kautara-restored',{detail:t}))}
@@ -65,7 +65,7 @@ try{
  if(['0','1'].includes(param))choose(+param)
  else if(map&&['0','1'].includes(session.getItem('sutra.lastTrail'))){
  const t=+session.getItem('sutra.lastTrail')
- if(grant(store,t)?.active){choose(t);document.querySelectorAll('.switch button')[t]?.click()}
+ {choose(t);document.querySelectorAll('.switch button')[t]?.click()}
  }
  if(!game&&!map){
  const v=readLocal(store)
@@ -82,7 +82,17 @@ try{
  })
  if(token&&[0,1].some(t=>grant(store,t)?.active)){
  client=createClient({origin:api,web:location.origin,send:fetch.bind(window),session})
- window.KCloud={sync:queue}
+ window.KCloud={sync(t,solved){
+ const a=grant(store,t)
+ if(solved&&a?.active&&[0,1].includes(t)&&/^(ganita|vigyan|itihas|ghar|parampara|prakriti)\.html$/.test(location.pathname.split('/').pop())){
+ try{
+ const now=new Date(),key='kautara.dates.'+a.id,date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')
+ const history=JSON.parse(store.getItem(key)||'[]')
+ store.setItem(key,JSON.stringify([...new Set([...history,date])].sort().slice(-100)))
+ }catch{}
+ }
+ queue(t)
+ }}
  window.addEventListener('online',()=>status('Checking saved progress…',current))
  window.addEventListener('offline',()=>status('Offline · saved on this browser.',current))
  if(game)window.setInterval(()=>{if(!document.hidden&&alive()&&!job&&navigator.onLine)queue()},60000)

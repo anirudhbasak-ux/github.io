@@ -30,7 +30,7 @@ const errors = {
   changed_adventure: 'An explorer changed. Please review the two copies again.',
   adventure_cloud_saved: 'The online copy was saved but this browser could not finish. Check storage, then sync the same explorer again.',
   unavailable: 'Parent accounts are unavailable right now. You can still use the library on this device.',
-  insecure: 'Use the secure Sutra website to open a parent account.',
+  insecure: 'Use the secure Kautara website to open a parent account.',
   network:
     'No response from the account service. Check your connection and review the current account before retrying.',
   invalid_email: 'Enter a complete email address.',
@@ -65,7 +65,7 @@ const errors = {
   nothing_selected: 'Choose at least one subject to copy.',
   too_large: 'A subject is too large to sync. Try a progress-only backup without private notes.',
   legacy: 'Open Ganita in the library first to load your earlier records.',
-  forbidden: 'This website cannot access the account service. Return to the official Sutra site.',
+  forbidden: 'This website cannot access the account service. Return to the official Kautara site.',
   mismatch: 'The passwords do not match.',
   choose_profiles: 'Choose an existing profile or a new one for every subject.',
 };
@@ -135,7 +135,7 @@ const parent = (name) => input('Family name', 'name', 'text', 'maxlength="32" au
 const intro = (tag, heading, copy) =>
   `<div class="intro"><p class="eyebrow">${e(tag)}</p><h1 tabindex="-1">${e(heading)}</h1>${copy ? `<p>${e(copy)}</p>` : ''}</div>`;
 const privacyText = `<div class="privacy-copy">
-<p>Children can use the library without an account. A parent or guardian decides whether to save family information online. Sutra uses no advertising or analytics in this portal.</p>
+<p>Children can use the library without an account. A parent or guardian decides whether to save family information online. Kautara uses no advertising or analytics in this portal.</p>
 <h2>What you choose to save</h2>
 <p>Your account stores your name, email and consent. Adding a learner saves their nickname and starting level. Leave children’s full names, contact details and schools out of profiles and notes.</p>
 <p>You choose which subjects to sync. Progress can include activities, scores, practice dates and maths lab work. Written journal entries, family stories and sightings stay local unless you separately agree to include them in a transfer.</p>
@@ -155,7 +155,7 @@ const privacyText = `<div class="privacy-copy">
 const details = action('privacy', 'How family information is used', 'link privacy-button');
 const auth = (heading, body) => `<div class="auth">
 <aside class="art"><div class="stack"><p class="eyebrow">Six subjects · One family</p><h2>Pick up where you left off.</h2><p>Keep a separate trail for each learner and choose which discoveries travel with you.</p></div></aside>
-<section class="card stack"><p class="eyebrow">Sutra for parents</p><h1 tabindex="-1">${e(heading)}</h1>${body}</section></div>`;
+<section class="card stack"><p class="eyebrow">Kautara for parents</p><h1 tabindex="-1">${e(heading)}</h1>${body}</section></div>`;
 const narrow = (heading, body, back = 'home', caption = 'Your family') =>
   `<div class="narrow">${action(back, '← Back', 'back')}<section class="card stack"><p class="eyebrow">${e(caption)}</p><h1 tabindex="-1">${e(heading)}</h1>${body}</section></div>`;
 const states = {
@@ -220,7 +220,7 @@ export function mount(win, doc, client, storage) {
       if (result.review || result.waiting)
         message(result.review ? 'A copy needs review. Open Review progress or Sync adventure to compare versions.' : 'Close the other game tabs and reopen your parent account to load the latest work.',true);
       else if (result.sent || result.received) message('Saved to account · '+result.sent+'   Loaded here · '+result.received+'. Check each learner’s progress for details.');
-      else if (only) message('Automatic sync is on. Nothing transferred on this check. Use Review progress or Sync adventure to see what is saved.');
+      else if (only) message('Automatic sync is on. No new changes to transfer.');
     } catch (error) {
       if (!alive()) return;
       if (['unauthorized','session_changed','learners_changed'].includes(error.message)) showIssue(error);
@@ -247,7 +247,7 @@ export function mount(win, doc, client, storage) {
     view.innerHTML = html;
     logout.hidden = !family;
     const h = view.querySelector('h1');
-    doc.title = (h?.textContent || 'Parent account') + ' · Sutra';
+    doc.title = (h?.textContent || 'Parent account') + ' · Kautara';
     h?.focus({ preventScroll: true });
     win.scrollTo(0, 0);
   }
@@ -463,7 +463,7 @@ export function mount(win, doc, client, storage) {
     if(family!==parent||learner!==child)throw Error('changed')
     await client.check(parent)
     const days=new Set(),lines=[]
-    let retry='',example=''
+    let retry='',example='',math='',success='',practice='',question=''
     subjects.forEach((id,i)=>{
       const p=data[i]
       for(const d of p?.days||[])if(within(d))days.add(d)
@@ -471,22 +471,36 @@ export function mount(win, doc, client, storage) {
       for(const row of rows)days.add(row.day)
       let text=rows.length+' saved '+(id==='ganita'?(rows.length===1?'session':'sessions'):(rows.length===1?'activity':'activities'))
       if(rows.length&&id==='ganita'){
+        const skills=["", "Squares ending in 5", "Multiply by 9, 99 or 999", "Divisibility tests", "Multiply near 100", "Two-digit multiplication", "Divide by 9 or 11", "Squares near a base", "Evenly spaced sums", "Check a product", "Multiply near 50", "Common factors", "Solve two equations", "Ratios in equations", "Fraction equations", "Complete the square", "Factor quadratics"];const misses=rows.find(x=>x.total>x.correct)
+        const best=rows.find(x=>x.total>0&&x.correct===x.total)
+        if(best)math='Answered all '+best.total+' questions correctly in a maths session'+(best.skill?' on '+(skills[best.skill]||'maths'):'')+'.'
+        if(misses)practice='Try another question on '+(skills[misses.skill]||'maths')+'. Ask which step felt tricky.'
         text+=' · '+rows.reduce((v,x)=>v+x.correct,0)+' of '+rows.reduce((v,x)=>v+x.total,0)+' correct'
       }else if(rows.length){
         const missed=rows.filter(x=>x.correct===false)
         if(missed.length){text+=' · '+missed.length+' to revisit';retry||=missed[0].title}
+        const hit=rows.find(x=>x.correct===true)
+        if(hit&&!success){success='Answered correctly in “'+hit.title+'”.';question=hit.prompt||''}
         example||=rows.find(x=>x.correct!==false)?.title||''
       }
       lines.push('<div class="row"><strong>'+title(id)+'</strong><span>'+e(p===undefined?'Could not load':text)+'</span></div>')
     })
     const progress=data[7]===undefined?'Unavailable':Object.values(data[7]||{}).filter(x=>x.round>0||x.stage===4).length+' of 6 lights'
     const river=data[6]===undefined?'Unavailable':clues(data[6]?.river)+' of 18 clues'
+    const libraryCount=days.size
+    const riverDates=new Set((data[6]?.river?.days||[]).filter(within))
+    const starDates=new Set()
+    try{
+      const t=Stars.slotFor(storage,parent,child),a=t===undefined?null:Stars.grant(storage,t)
+      if(a?.active)for(const d of JSON.parse(storage.getItem('kautara.dates.'+a.id)||'[]'))if(within(d))starDates.add(d)
+    }catch{}
+    for(const d of [...riverDates,...starDates])days.add(d)
     const which=monthly?'month':'week'
     const prompt=retry?'Try “'+retry+'” again together. Ask what they would do differently.':example?'Ask your child to teach you one idea from “'+example+'”.':'Let your child pick a world. Ask what they expect to happen before trying the first clue.'
     render('report',narrow(learnerName(child)+' · '+(monthly?'Monthly':'Weekly')+' report',
       '<div class="buttons noprint">'+action('report-week','Weekly',monthly?'link':'outline',child.id)+action('report-month','Monthly',monthly?'outline':'link',child.id)+'</div>'+
-      '<p>'+pretty(first)+' – '+pretty(offset?last:when)+'</p><h2>'+days.size+' active library '+(days.size===1?'day':'days')+'</h2>'+lines.join('')+
-      '<p class="hint">Only synced work is shown. Journal activities use their latest saved date. Missing data can make totals incomplete.</p><h2>Story so far · all time</h2><p>Star map · '+progress+'<br>River Fort · '+river+'</p><h2>Try together</h2><p>'+e(prompt)+'</p>'+
+      '<p>'+pretty(first)+(day(first)===day(offset?last:when)?'':' – '+pretty(offset?last:when))+'</p><h2>'+(days.size?days.size+' recorded '+(days.size===1?'day':'days'):'No dated activity yet')+'</h2><p>'+libraryCount+' active library '+(libraryCount===1?'day':'days')+' · River Fort days '+riverDates.size+' · Star map days here '+starDates.size+'</p><small>Library and River Fort dates come from synced saves. Star puzzle dates are recorded on this browser after linking. Earlier or remote star play may only appear below.</small>'+lines.join('')+
+      '<p class="hint">Journal activities use their latest saved date. Missing data can make totals incomplete.</p><h2>Story so far · all time</h2><p>Star map · '+progress+'<br>River Fort · '+river+'</p><h2>What they learned</h2><p>'+e([math,success].filter(Boolean).join(' ')||(example?'Explored “'+example+'”. Ask them to explain one discovery.':days.size?'Practice was saved. Ask your child to show you one puzzle they solved.':'No dated answers for this period.'))+'</p><h2>Where they may need help</h2><p>'+e([retry?'Revisit “'+retry+'”. Let your child explain their first idea.':'',practice].filter(Boolean).join(' ')||'No specific difficulty appears in the saved answers.')+'</p><h2>Try together this weekend</h2><p>'+e(question||((math||practice)&&!retry?'Make a pretend shop. Take turns choosing two prices, adding them and checking the change from ₹100.':prompt))+'</p>'+
       '<div class="buttons noprint">'+action(offset?'report':'report-previous',(offset?'This ':'Previous ')+which,'outline',child.id)+action('print-report','Print or save PDF','primary',child.id)+'</div><small>Updates when opened. Your preferred period is remembered in this browser when storage is available. No email is sent.</small>'))
   }
   function household() {
@@ -512,8 +526,8 @@ export function mount(win, doc, client, storage) {
         if(paired)try {recoverable=lessonRecoveries(storage,family,l).length>0} catch {issue=errors.storage}
         const active = paired && subjects.every((id) => snapshot.books[id].active === paired[id]);
         return `<article class="panel stack"><div class="row"><div class="identity"><span class="avatar" aria-hidden="true">${e(Array.from(l.nickname)[0].toUpperCase())}</span><div><h3>${e(learnerName(l))}</h3><p class="kind">${bandLabel[l.band]}</p></div></div>${action('edit', 'Edit', 'link', l.id)}</div>
-        ${trailCard(l,paired)}${reportCard(l)}<div class="story" data-story="${e(l.id)}"><p>Bindu’s adventure: checking…</p></div>
-        <details class="saving"><summary>Saving options</summary><div class="stack">
+        ${trailCard(l,paired)}${reportCard(l)}<div class="story" data-story="${e(l.id)}"><p>River Fort: checking…</p></div>
+        <details class="saving"><summary>More options</summary><div class="stack">
         <p>${active ? 'Selected across all six worlds in this browser.' : paired ? 'Linked to six profiles in this browser.' : stale ? 'A browser profile changed. Disconnect the old link to choose again.' : 'Choose existing profiles or make a fresh set in this browser.'}</p>
         ${
           paired
@@ -530,7 +544,7 @@ export function mount(win, doc, client, storage) {
         ${recoverable ? action('recover-list','Recover an earlier lesson copy','link',l.id):''}
         ${auto.lessons ? '<div class="line stack"><small>Automatic lesson sync is on</small>' + action('stop-lessons','Turn off lesson sync','link',l.id) + '</div>' :
           paired ? action('auto-lessons','Set up automatic lesson sync','link',l.id) : ''}
-        <div class="line stack"><p>Bindu · The Thirteenth Chime</p>${action('adventure', 'Sync adventure', 'outline', l.id)}
+        <div class="line stack"><p>River Fort · The Thirteenth Chime</p>${action('adventure', 'Sync adventure', 'outline', l.id)}
         ${auto.adventure ? '<small>Automatic adventure sync is on</small>' + action('stop-adventure','Turn off adventure sync','link',l.id) : '<small>Choose an explorer to set up automatic adventure sync.</small>'}</div></div></details></article>`;
       })
       .join('');
@@ -551,9 +565,9 @@ export function mount(win, doc, client, storage) {
       }
       ${issue ? `<p role="alert">${e(issue)} ${action('home', 'Try again')}</p>` : ''}
       <p class="hint">Automatic sync runs in a signed-in tab. Open this page after offline play to catch up. People sharing this browser can switch profiles. Sign out when you finish.</p></section>
-      <article class="panel stack"><h3>Family saves</h3><p>Check local copies, manage explorers and review recovered work on this browser.</p><a href="./family-saves.html">Manage family saves</a></article>
+      <details class="saving"><summary>Family and account options</summary><article class="panel stack"><h3>Family saves</h3><p>Check local copies, manage explorers and review recovered work on this browser.</p><a href="./family-saves.html">Manage family saves</a></article>
       <div class="grid"><article class="panel stack"><h3>Mobile devices</h3><p>Connect a Sutra app using a code from your phone or tablet.</p><div class="buttons">${action('pair', 'Link a device', 'outline')}${action('revoke', 'Disconnect devices')}</div></article>
-      <article class="panel stack"><h3>Account settings</h3><p>${e(family.email)}</p><div class="buttons">${action('settings', 'Manage account', 'outline')}${action('change', 'Change password')}</div></article></div>
+      <article class="panel stack"><h3>Account settings</h3><p>${e(family.email)}</p><div class="buttons">${action('settings', 'Manage account', 'outline')}${action('change', 'Change password')}</div></article></div></details>
     </div>`,
     );
   }
@@ -562,11 +576,11 @@ export function mount(win, doc, client, storage) {
   async function storyProgress() {
     const expected = family;
     for (const box of view.querySelectorAll('[data-story]')) {
-      let text = 'Bindu’s adventure: nothing saved online yet', done = 0;
+      let text = 'River Fort: nothing saved online yet', done = 0;
       try {
         const { data } = await saved(box.getAttribute('data-story'), 'adventure');
-        if (data?.river) { done = clues(data.river); text = 'Bindu’s adventure: ' + done + ' of 18 clues saved online'; }
-      } catch { text = 'Bindu’s adventure: could not check just now'; }
+        if (data?.river) { done = clues(data.river); text = 'River Fort: ' + done + ' of 18 clues saved online'; }
+      } catch { text = 'River Fort: could not check just now'; }
       if (family !== expected || screen !== 'home') return;
       box.innerHTML = '<p>' + e(text) + '</p><progress max="18" value="' + done + '" aria-label="Clues saved">' + done + ' of 18</progress>';
     }
@@ -580,7 +594,7 @@ export function mount(win, doc, client, storage) {
         if (id === 'adventure') { if (data?.river) text = clues(data.river) + ' of 18 clues'; }
         else if (data && hasWork(id, data)) text = summary(id, data);
       } catch { text = 'Could not check'; }
-      rows.push('<div class="row"><span>' + e(id === 'adventure' ? 'Bindu’s adventure' : title(id)) + '</span><b>' + e(text) + '</b></div>');
+      rows.push('<div class="row"><span>' + e(id === 'adventure' ? 'River Fort' : title(id)) + '</span><b>' + e(text) + '</b></div>');
       if (family !== expected || screen !== 'edit' || learner !== person) return;
     }
     const box = view.querySelector('[data-done]');
@@ -787,7 +801,7 @@ export function mount(win, doc, client, storage) {
       'confirm-profiles',
       narrow(
         'Check the six profiles',
-        `<p>Close other Sutra tabs before connecting. This selects these profiles for ${e(learner.nickname)}. Linking alone keeps progress here. Choose automatic sync below to exchange work online.</p>
+        `<p>Close other Kautara tabs before connecting. This selects these profiles for ${e(learner.nickname)}. Linking alone keeps progress here. Choose automatic sync below to exchange work online.</p>
       ${subjects
         .map((id) => {
           const p = ids[id] && person(snapshot, ids, id);
@@ -866,9 +880,9 @@ export function mount(win, doc, client, storage) {
       `${action('home', '← All learners', 'back')}
       ${intro(learner.nickname, 'Review progress', 'Compare the two columns for each subject. Leave a choice unchanged until you know which copy to keep.')}
       <section class="card stack">${different ? '<p class="caution">Matching activity totals can hide different answers, starting levels or notes. Review both devices before replacing work.</p>' : ''}
-      <p class="hint">${stored?stored+' of 6 subjects saved online.':'No lessons saved online yet.'} Bindu’s adventure is checked separately.</p>
+      <p class="hint">${stored?stored+' of 6 subjects saved online.':'No lessons saved online yet.'} River Fort is checked separately.</p>
       <div class="row"><h2>Six subjects</h2>${action('refresh', 'Refresh copies')}</div>${form('review', table)}
-      <p class="hint">A browser backup stays here if you load over existing work. Close other Sutra tabs before applying changes. Sync includes levels, activity dates, scores and maths lab work.</p>
+      <p class="hint">A browser backup stays here if you load over existing work. Close other Kautara tabs before applying changes. Sync includes levels, activity dates, scores and maths lab work.</p>
       <div class="buttons">${action('learn', 'Open this learner’s library', 'soft', learner.id)}${action('unlink', 'Disconnect browser', 'link', learner.id)}</div></section>`,
     );
   }
@@ -1011,7 +1025,7 @@ export function mount(win, doc, client, storage) {
             }
             code = '';
             signIn();
-            return message('Signed out. Browser profiles stay on this device.');
+            return message('Signed out. Names and progress remain on this browser. Use Browser saves to review or remove local copies.');
           case 'home':
             return household();
           case 'settings':
@@ -1069,7 +1083,7 @@ export function mount(win, doc, client, storage) {
             Stars.select(storage,family,learner,t)
             if(cmd==='trail-fort'){
               storage.setItem('sutra.chime.v1.selected',Stars.names[t].toLowerCase())
-              win.location.assign('./adventure.html')
+              win.location.assign('./adventure.html?trail='+t)
             }else win.location.assign('./index.html?trail='+t+'#worlds')
             return
           }
@@ -1293,7 +1307,7 @@ export function mount(win, doc, client, storage) {
         }
         if (!stopped) {
           household();
-          return message('Could not confirm both sync settings. Sign out of all Sutra tabs in this browser and check browser storage before retrying.', true);
+          return message('Could not confirm both sync settings. Sign out of all Kautara tabs in this browser and check browser storage before retrying.', true);
         }
         try {
           snapshot = disconnect(storage, snapshot, family.id, learner.id);
@@ -1339,7 +1353,7 @@ export function mount(win, doc, client, storage) {
         return message(
           editing
             ? 'Account details updated. Local profiles keep their own settings.'
-            : 'Learner added. Choose browser profiles or link a mobile app to sync.',
+            : 'Learner added. Choose Set up family sync on their card.',
         );
       }
       if(cmd==='recover-lesson'){
@@ -1415,6 +1429,30 @@ export function mount(win, doc, client, storage) {
       for (const b of old) b.disabled = false;
     }
   }
+  async function protectedAction(cmd,id='',payload){
+    const mutates=payload?['import','auto-lessons','sync-adventure','apply','connect','connect-now','unlink','revoke','rename','learner'].includes(cmd):['stop-trail','stop-adventure','stop-lessons','download-data'].includes(cmd)
+    if(!family||!mutates)return handle(cmd,id,payload)
+    const dialog=doc.getElementById('parent-confirm')
+    if(!dialog||dialog.open||busy)return
+    const field=dialog.querySelector('input'),error=dialog.querySelector('p')
+    const parent=family,kid=learner,epoch=generation
+    field.value='';error.textContent='Confirm this change with your parent password.'
+    dialog.showModal()
+    field.focus()
+    dialog.onclose=()=>{field.value='';dialog.onsubmit=null}
+    dialog.onsubmit=async ev=>{
+      ev.preventDefault()
+      const key=field.value;field.value=''
+      if(!key)return
+      const valid=()=>dialog.open&&family===parent&&kid===learner&&generation===epoch
+      try{
+        const result=await client.request('/parent/check',{password:key})
+        if(!valid()||!result.verified||result.familyId!==parent.id)throw Error()
+        dialog.close()
+        return handle(cmd,id,payload)
+      }catch{error.textContent='Could not confirm. Check your password and connection, then try again.'}
+    }
+  }
   doc.addEventListener('click', (event) => {
     if (event.target.closest?.('[data-close-privacy]')) {
       doc.getElementById('privacy-dialog').close();
@@ -1432,7 +1470,7 @@ export function mount(win, doc, client, storage) {
     const button = event.target.closest?.('button[data-action]');
     if (button) {
       event.preventDefault();
-      void handle(button.dataset.action, button.dataset.id);
+      void protectedAction(button.dataset.action, button.dataset.id);
     }
   });
   doc.addEventListener('input', (event) => {
@@ -1465,7 +1503,7 @@ export function mount(win, doc, client, storage) {
         const password=f.querySelector?.('[name="password"]');
         if(password)password.value='';
       }
-      void handle(f.dataset.form, '', payload);
+      void protectedAction(f.dataset.form, '', payload);
     }
   });
   win.addEventListener('online',()=>{if(!busy)void catchUp()});

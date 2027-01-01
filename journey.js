@@ -12,7 +12,7 @@ function load(i){
  }catch{return null}
 }
 function save(){
- if(!locked)try{let k=Lights.key(world,t),v=JSON.stringify(state);localStorage.setItem(k,v);if(localStorage.getItem(k)===v){el('save').textContent=trail[t]+' · Saved in this browser';if(typeof KCloud!=='undefined')KCloud.sync(t);return}}catch{}
+ if(!locked)try{let k=Lights.key(world,t),v=JSON.stringify(state);localStorage.setItem(k,v);if(localStorage.getItem(k)===v){el('save').textContent=trail[t]+' · Saved in this browser';if(typeof KCloud!=='undefined')KCloud.sync(t,state.solved);return}}catch{}
  el('save').textContent='Session only. Keep this page open. Previous saves have been left alone.'
 }
 const button=(act,text,attr='')=>'<button data-op="'+act+'" '+attr+'>'+text+'</button>';
@@ -22,7 +22,7 @@ function paint(id,open=false){
  art.classList.toggle('chest',open);
  const sheet=id<0?'worlds':['memory','rainbow','forest','river'][Math.floor(id/4)];
  const pos=id<0?-1-id:id%4;
- art.style.setProperty('--scene','url('+(open?'chest':sheet)+'.png)');
+ art.style.setProperty('--scene','url('+(open?'chest':sheet)+'.webp)');
  art.style.setProperty('--scale',open?'100%':'201.5%');
  art.style.setProperty('--x',pos%2?'100%':'0%');art.style.setProperty('--y',pos>1?'100%':'0%');
  art.setAttribute('aria-label',open?'The chest is open and filled with golden light':id<0?places[pos]:scenes[id]);

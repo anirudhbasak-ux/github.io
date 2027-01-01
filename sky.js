@@ -9,7 +9,7 @@ function load(i){
  if(a.stage===0&&a.solved!==(a.n===3))return null;return a}catch{return null}
 }
 function save(){
- if(!blocked)try{let value=JSON.stringify(s);localStorage.setItem(key+slot,value);if(localStorage.getItem(key+slot)===value){$('save').textContent=slots[slot]+' · Saved in this browser';if(typeof KCloud!=='undefined')KCloud.sync(slot);return}}catch{}
+ if(!blocked)try{let value=JSON.stringify(s);localStorage.setItem(key+slot,value);if(localStorage.getItem(key+slot)===value){$('save').textContent=slots[slot]+' · Saved in this browser';if(typeof KCloud!=='undefined')KCloud.sync(slot,s.solved);return}}catch{}
  $('save').textContent='Session only. Keep this page open. Existing unreadable saves are left alone.'
 }
 function menu(){

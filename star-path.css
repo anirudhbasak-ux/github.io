@@ -23,3 +23,9 @@
 @media(prefers-reduced-motion:reduce){#worlds .door:hover i{transform:none}}
 #parents .syncIntro{margin-bottom:0}#parents .notes{margin-top:18px}
 @media print{.noprint,header,footer,.back,#signout{display:none!important}body,main,.card,.narrow,.panel{background:white!important;color:black!important;box-shadow:none!important}body *{color:black!important}main,.card{padding:0!important}body{font-size:11pt}}
+
+header a{min-height:44px;box-sizing:border-box}
+@media print{#internal-test,body>a,#parent-confirm{display:none!important}}
+#parent-confirm{max-width:min(90vw,400px);background:#101e38;color:#fff1cf}
+#parent-confirm::backdrop{background:#040a1cdd}
+#river-entry .parentpath,.parentpath,#starmap{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;vertical-align:middle}

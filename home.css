@@ -5,7 +5,7 @@ header{padding:18px 6%}nav{font-size:16px}
 a{color:inherit;text-decoration:none}
 nav a:hover,#parents a:hover{color:var(--aqua)}
 .hero{isolation:isolate;position:relative;display:flex;align-items:center;min-height:clamp(490px,46vw,740px)}
-.night{position:absolute;inset:0 0 0 32%;background:url(bindu.png) center center/cover;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-composite:intersect}
+.night{position:absolute;inset:0 0 0 32%;background:url(bindu.webp) center center/cover;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-composite:intersect}
 .copy{margin-left:7%;width:40%;padding:32px 0;text-shadow:0 2px 14px #04091b}
 h1,h2{font:normal clamp(50px,6.2vw,104px)/1.02 Georgia;letter-spacing:-.045em;margin:20px 0}
 small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
@@ -22,13 +22,13 @@ button[aria-pressed=true]{background:var(--cream);color:var(--night)}
 .doors{display:grid;grid-template-columns:repeat(6,1fr);gap:2vw;margin:40px 0}
 .door{font:clamp(21px,2vw,32px) Georgia}
 .door span{display:block;font:15px DM;margin-top:7px;color:#bfcdea}
-.door i{display:block;aspect-ratio:.81;border-radius:50% 50% 8px 8px;outline:1px solid var(--edge);outline-offset:5px;background:url(worlds.png) 21% 0/390% 202%;margin-bottom:24px;transition:transform .25s}
+.door i{display:block;aspect-ratio:.81;border-radius:50% 50% 8px 8px;outline:1px solid var(--edge);outline-offset:5px;background:url(worlds.webp) 21% 0/390% 202%;margin-bottom:24px;transition:transform .25s}
 .door:hover i{transform:translateY(-5px)}
-.door:first-child i{background:url(sky.png) 17% 0/374% 202%}
+.door:first-child i{background:url(sky.webp) 17% 0/374% 202%}
 .door:nth-child(3) i{background-position:75% 0}
 .door:nth-child(4) i{background-position:14% 100%}
 .door:nth-child(5) i{background-position:78% 100%}
-.door:last-child i{background:url(tales.png) 7% 0/760% 406%}
+.door:last-child i{background:url(tales.webp) 7% 0/760% 406%}
 #parents{border-top:1px solid #ffffff20;background:radial-gradient(ellipse at bottom,#14214b,transparent 70%)}
 #parents a{display:inline-block;padding:12px;color:var(--gold)}
 @media(max-width:940px){.doors{grid-template-columns:repeat(3,1fr);gap:34px}.hero{display:block}.night{position:relative;aspect-ratio:1.5;inset:auto;mask-image:linear-gradient(transparent,#000 12%,#000 68%,transparent)}.copy{margin:-13% auto 0;padding:0 6%;width:auto;text-align:center}.copy p{margin:18px auto 26px}}
@@ -42,11 +42,13 @@ button[aria-pressed=true]{background:var(--cream);color:var(--night)}
 .tracing span{position:absolute;bottom:9%;left:38%;color:var(--gold)}
 .replay{border:0;margin-left:6px;padding:8px;font-size:15px}
 @media(max-width:940px){.tracing{top:0;width:100%;transform:none}.tracing span{bottom:17%}.hero.discover .copy{margin-top:0}}
-.door:last-child i{background:url(chest.png) center/cover}
+.door:last-child i{background:url(chest.webp) center/cover}
 
 .door i,.door:nth-child(n) i{background-size:374% auto}
-.door:last-child i{background:url(memory.png) 16% 0/374% auto}
-.hero.mysterious .night,.hero.discover .night{filter:none;background:radial-gradient(ellipse at 52% 24%,#12224de6 0%,#051336ba 37%,transparent 64%),url(bindu.png) center/cover}
+.door:last-child i{background:url(memory.webp) 16% 0/374% auto}
+.hero.mysterious .night,.hero.discover .night{filter:none;background:radial-gradient(ellipse at 52% 24%,#12224de6 0%,#051336ba 37%,transparent 64%),url(bindu.webp) center/cover}
 .hero.discover .night{filter:brightness(.65)}
 
 .hero.mysterious .night:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 58%,ivory 0 2px,#ffbd4488 3px,transparent 12px),radial-gradient(circle at 40% 35%,ivory 0 3px,#ffbd4488 4px,transparent 16px),radial-gradient(circle at 55% 31%,ivory 0 2px,#ffbd4488 3px,transparent 12px),radial-gradient(circle at 61% 53%,ivory 0 2px,#ffbd4488 3px,transparent 12px),radial-gradient(circle at 75% 36%,ivory 0 2px,#ffbd4488 3px,transparent 12px),radial-gradient(circle at 77% 12%,ivory 0 4px,#ffbd4488 5px,transparent 24px)}
+
+@media(max-width:800px){header a,nav a,a[href*="#worlds"],#returnMap{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}header nav{flex-wrap:wrap}}

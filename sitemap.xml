@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://sutra.school/</loc></url>
-<url><loc>https://sutra.school/library.html</loc></url>
 <url><loc>https://sutra.school/adventure.html</loc></url>
-<url><loc>https://sutra.school/tour.html</loc></url>
+<url><loc>https://sutra.school/app-privacy.html</loc></url>
+<url><loc>https://sutra.school/ganita.html</loc></url>
+<url><loc>https://sutra.school/ghar.html</loc></url>
+<url><loc>https://sutra.school/guide.html</loc></url>
+<url><loc>https://sutra.school/itihas.html</loc></url>
+<url><loc>https://sutra.school/library.html</loc></url>
+<url><loc>https://sutra.school/parampara.html</loc></url>
+<url><loc>https://sutra.school/prakriti.html</loc></url>
 <url><loc>https://sutra.school/return.html</loc></url>
 <url><loc>https://sutra.school/support.html</loc></url>
-<url><loc>https://sutra.school/app-privacy.html</loc></url>
+<url><loc>https://sutra.school/tour.html</loc></url>
+<url><loc>https://sutra.school/vigyan.html</loc></url>
+<url><loc>https://sutra.school/web-privacy.html</loc></url>
 </urlset>

@@ -13,8 +13,8 @@ header,footer{font-size:15px}
 #map i{width:6vw;height:1px;background:var(--edge);margin:0 14px}
 article{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--edge);border-radius:30px;overflow:hidden;background:linear-gradient(135deg,#182659,#0b1430 80%);box-shadow:0 20px 80px #01041399}
 #art{position:relative;overflow:hidden;min-height:490px;align-self:center;aspect-ratio:1.32;width:100%;border-radius:22px}
-#art:before{content:"";position:absolute;inset:0;background:url(sky.png) var(--x,0%) var(--y,0%)/204% 204%}
-#art.intro:before{background:url(aryabhata.png) 55% center/cover}
+#art:before{content:"";position:absolute;inset:0;background:url(sky.webp) var(--x,0%) var(--y,0%)/204% 204%}
+#art.intro:before{background:url(aryabhata.webp) 55% center/cover}
 #art:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0,#ffce54 1px,transparent 3px) 38px 60px/125px 103px;animation:glow 3s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.12;transform:translateY(10px)}to{opacity:.95;transform:translateY(-8px)}}
 #art em{position:absolute;left:8%;bottom:10%;font:50px Georgia;color:gold;text-shadow:0 0 15px orange;animation:rise 1s ease-out both}
@@ -59,7 +59,7 @@ article{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .mentor{display:flex;align-items:center;gap:14px}
 .mentor img{width:52px;height:52px}
 body[data-world] #art:before{background-image:var(--scene);background-size:var(--scale) var(--scale)}
-body[data-world] #art.homecoming:before{background:url(sky.png) right bottom/201% 201%}
+body[data-world] #art.homecoming:before{background:url(sky.webp) right bottom/201% 201%}
 body[data-world] h1{font-size:clamp(30px,3vw,46px)}
 body[data-world] button{font-size:16px;padding:9px 14px}
 .strip,.shade{width:100%;padding:10px;color:var(--gold);background:#060e26;border-radius:12px}
@@ -70,7 +70,7 @@ body[data-world] button{font-size:16px;padding:9px 14px}
 .sparks span{animation:rise .36s ease-out var(--delay) both}
 .sceneIntro{font:italic 19px/1.4 Georgia;color:var(--gold)}
 @media(max-width:500px){.sceneIntro{font-size:17px}.mentor small{letter-spacing:.08em}body[data-world] button{padding:8px 12px}}
-#art.homecoming:before,body[data-world] #art.homecoming:before{background:url(bindu.png) center/cover}
+#art.homecoming:before,body[data-world] #art.homecoming:before{background:url(bindu.webp) center/cover}
 img.guide{object-fit:cover;object-position:8.55% 1.1%;clip-path:circle(50%)}
 button[data-slot],button[data-op^="slot"]{flex-direction:column;min-width:122px;border-radius:18px;gap:3px}
 button strong{font:24px Georgia;color:var(--gold)}
@@ -82,8 +82,8 @@ input,select{font:inherit;padding:10px;border:1px solid var(--edge);border-radiu
 #login label{display:block}
 #syncStatus{font-size:15px;color:var(--aqua)}
 
-#art.closed:before{background:url(gate.png) center/cover}
-#art.opened:before{background:url(gate-open.png) center/cover}
+#art.closed:before{background:url(gate.webp) center/cover}
+#art.opened:before{background:url(gate-open.webp) center/cover}
 #art.opened:before,.homecoming:before{animation:dawn .7s ease-out}
 @keyframes dawn{from{filter:brightness(1.8)}to{filter:brightness(1)}}
 #art .spinning{animation:spin 2.2s ease-out both}
@@ -103,4 +103,6 @@ article{background:radial-gradient(ellipse at 20% 48%,#233365 0%,transparent 53%
 @media(min-width:901px){article{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px}#art{width:96%}}
 @media(max-width:900px){#art{margin-top:15px;width:94%;border-radius:16px}}
 
-.face.arya{background:url(aryabhata.png) 50.5% 9% /430% auto}
+.face.arya{background:url(aryabhata.webp) 50.5% 9% /430% auto}
+
+@media(max-width:800px){header a,nav a,a[href*="#worlds"],#returnMap{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}header nav{flex-wrap:wrap}}
