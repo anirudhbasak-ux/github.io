@@ -1,6 +1,6 @@
 import {items,hooks} from './atlas-data.js?v=9'
-import {reader,complete,record} from './atlas-store.js?v=9'
-import {play} from './atlas-studio.js?v=10'
+import {reader,complete,record} from './atlas-store.js?v=paint16'
+import {play} from './atlas-studio.js?v=paint16'
 const $=id=>document.getElementById(id),root=$('atlas'),q=new URLSearchParams(location.search),t=['0','1'].includes(q.get('trail'))?+q.get('trail'):-1
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),link=(to,text,c='')=>'<a class="'+c+'" href="'+to+'">'+text+'</a>'
 const base='atlas.html?trail='+t,world=q.get('world'),url=w=>base+'&world='+w,back=w=>link(w+'.html?trail='+t,'‹ Back to Bindu')
@@ -32,9 +32,9 @@ function show(){
  root.innerHTML='<small>'+cap(w)+' · '+(side?'Side quest':g+' · '+x.order+' / '+set.length)+'</small><h1>'+title(x)+'</h1><div class="paper" id="game"></div><nav>'+back(w)+link(u,'More in '+cap(w))+'</nav>'
  const finish=async (text,stats)=>{
  try{
- const save=()=>record(s,t,r.owner,x,stats)
+ let place;const save=()=>place=record(s,t,r.owner,x,stats)
  if(navigator.locks?.request)await navigator.locks.request('sutra.play.lessons',AbortSignal.timeout?{signal:AbortSignal.timeout(3000)}:{},save);else save()
- window.KCloud?.sync(t,false)
+ if(place==='local-only')text+=' Saved on this device only. Your family history is full. Please tell a parent.';else window.KCloud?.sync(t,false)
  }catch{$('hint').textContent='Could not save. Close other lessons and check the selected trail before trying again.';return false}
  const linkId=x.subject==='ganita'?x.id.slice(7):x.id
  const library='library.html?atlasTrail='+t+'&atlasWorld='+w+'#'+x.subject+'/try-'+band+'/'+linkId

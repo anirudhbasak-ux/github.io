@@ -15,17 +15,18 @@ export function known(r,x){
 export function record(s,t,owner,x,stats={}){
  const r=reader(s,t)
  if(owner!==r.owner)throw Error('Trail changed')
+ const local=()=>s.setItem('kautara.atlas.1.'+owner+'.'+x.id,'1')
  const id='ganita'
  if(r.link){
  const p=person(r.snapshot,r.link,id),day=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
  if(!known(r,x)){
  
- if(p.sessions.length>=400)throw Error('History full')
+ if(p.sessions.length>=400){local();return 'local-only'}
  p.sessions.push({day,mode:'focus',skill:x.subject==='ganita'?+x.id.slice(7):0,level:1+['start','core','advanced'].indexOf(p.track),keys:['atlas.'+x.id],total:1+(stats.misses||0),correct:1,helped:stats.helped?1:0,seconds:stats.seconds||0})
  if(!p.days.includes(day))p.days.push(day)
  project(id,p);fresh(s,r.snapshot)
  s.setItem(id==='ganita'?'sutra.family.v2':'sutra.'+id+'.v1',JSON.stringify(r.snapshot.books[id]))
  }
- }else s.setItem('kautara.atlas.1.'+owner+'.'+x.id,'1')
+ }else local()
 }
 export function complete(s,r,x){return known(r,x)||s.getItem('kautara.atlas.1.'+r.owner+'.'+x.id)==='1'}

@@ -18,7 +18,7 @@
 @media(prefers-reduced-motion:reduce){.fx{animation:none!important}}
 
 #reward h2:focus{outline:none}
-@media(orientation:landscape) and (max-height:500px){#atlas>h1{font-size:26px;margin:4px auto}#atlas>small{display:none}header{padding:4px 0}#game{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 16px;padding:10px;margin:4px auto}#picture{grid-row:1/9}#game>:not(#picture){margin-block:3px;min-width:0}#game .sky{border-radius:30px 30px 12px 12px}}
+@media(orientation:landscape) and (max-height:500px), (min-width:960px) and (orientation:landscape){#atlas>h1{font-size:26px;margin:4px auto}#atlas>small{display:none}header{padding:4px 0}#game{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 16px;padding:10px;margin:4px auto}#picture{grid-row:1/9}#game>:not(#picture){margin-block:3px;min-width:0}#game .sky{border-radius:30px 30px 12px 12px}}
 .rethink{animation:rethink .55s ease-out}.bounce9{animation:b9 1.6s ease-out 2}@keyframes b9{0%{transform:translateY(-124px)}35%,85%{transform:translateY(0)}58%{transform:translateY(var(--lift))}}@keyframes rethink{0%{transform:translateY(-20px);opacity:.2}40%{transform:translateX(9px)}70%{transform:translateX(-6px)}}#hint{max-width:42em;margin:.6em auto}#game button{overflow-wrap:anywhere;max-width:100%}#game button:focus-visible{outline:3px solid #90fff5;outline-offset:2px}@media(prefers-reduced-motion:reduce){.rethink,.bounce9{animation:none}}
 .spin9{animation:top9 .44s linear 6}.tumble9{transform-origin:0 65px;animation:fall9 1.2s ease-out both}@keyframes top9{50%{transform:scaleX(.78) skewX(2deg)}}@keyframes fall9{40%{transform:rotate(-13deg)}100%{transform:rotate(61deg)}}@media(prefers-reduced-motion:reduce){.spin9,.tumble9{animation:none}.tumble9{transform:rotate(61deg)}}
 #game .guide9{outline:3px solid #9defff;background:#105b66}#game .rune{overflow-wrap:anywhere}#game .controls button{min-height:46px}#game .controls{gap:9px}
@@ -29,3 +29,14 @@
 .sky .study10{filter:drop-shadow(0 6px 6px #05071d)}
 .sky .plate10{filter:drop-shadow(0 4px 5px #03051d)}
 @media(prefers-reduced-motion:reduce){.sky .study10,.sky .plate10{animation:none!important}}
+
+@media (min-width:960px) and (orientation:landscape){
+ main:has(#game){width:min(96%,1230px)}
+ #game{padding:16px;gap:4px 22px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ #game #picture{align-self:start;position:sticky;top:12px}
+ #game>:not(#picture){grid-column:2}
+ #game #reward h2{font-size:23px;margin:.25em auto}
+ #game #reward p{margin:.35em auto}
+ #game #picture .sky{border-radius:48px 48px 16px 16px}
+ #game #reward{overflow-wrap:anywhere}
+}

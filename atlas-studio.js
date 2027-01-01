@@ -5,7 +5,7 @@ const orb=(x,y,r,c='url(#sun)')=>r>=5&&r<=36&&[gold,sea,rose,ink,'#123363','#455
 const label=(x,y,v)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+v+'</text>'
 const path=(d,c='url(#bronze)')=>'<path d="'+d+'" fill="'+enamel9(c)+'" stroke="#ffdc90" stroke-width="2"/>'
 const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
-const shell=inside=>'<div class="sky"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><clipPath id="cameo9"><circle cx="0" cy="0" r="29"/></clipPath>'+materials9(inside)+'<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#52edf2"/><stop offset="1" stop-color="#0e4192"/></linearGradient><radialGradient id="jade"><stop stop-color="#9bedba"/><stop offset="1" stop-color="#096459"/></radialGradient><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="sun" cx=".4" cy=".3" r=".72"><stop stop-color="white"/><stop offset=".4" stop-color="#ffdf74"/><stop offset="1" stop-color="#c25b0e"/></radialGradient><linearGradient id="bronze"><stop stop-color="#6e2916"/><stop offset=".27" stop-color="#ffbd65"/><stop offset=".65" stop-color="#9e3e18"/><stop offset="1" stop-color="#441331"/></linearGradient></defs>'+inside+'</svg><div class="calf"></div></div>'
+const shell=inside=>'<div class="sky"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><pattern id="current11" width="1" height="1" viewBox="877 840 612 125" preserveAspectRatio="xMidYMid slice"><image href="river.webp" width="1536" height="1024"/></pattern><pattern id="earth11" width="1" height="1" viewBox="656 174 255 113" preserveAspectRatio="xMidYMid slice"><image href="river.webp" width="1536" height="1024"/></pattern><clipPath id="cameo9"><circle cx="0" cy="0" r="29"/></clipPath>'+materials9(inside)+'<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#52edf2"/><stop offset="1" stop-color="#0e4192"/></linearGradient><radialGradient id="jade"><stop stop-color="#9bedba"/><stop offset="1" stop-color="#096459"/></radialGradient><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="sun" cx=".4" cy=".3" r=".72"><stop stop-color="white"/><stop offset=".4" stop-color="#ffdf74"/><stop offset="1" stop-color="#c25b0e"/></radialGradient><linearGradient id="bronze"><stop stop-color="#6e2916"/><stop offset=".27" stop-color="#ffbd65"/><stop offset=".65" stop-color="#9e3e18"/><stop offset="1" stop-color="#441331"/></linearGradient></defs>'+inside+'</svg><div class="calf"></div></div>'
 const pot=(x,y)=>J(80,x,y,124)
 const lab={
 5:['Raman’s notebook is blank. Test both samples, then repeat the first reading.',['Water','Oil'],[0,1,0],'A tiny part of the light scattered by molecules changes colour. The repeated line is our clue.'],
@@ -182,6 +182,8 @@ hint.textContent=n===8?'Slide to '+['the left edge','','the middle','','the righ
  if(!result){busy=false;k--;draw();return}
  try{sessionStorage.removeItem(key)}catch{};root.classList.add('won');picture.style.cursor='';picture.style.touchAction='';root.querySelector('.controls').previousElementSibling.remove();root.querySelector('.controls').remove();slider?.remove()
  root.querySelector('#reward').innerHTML=result
+ const painting=subject10(n)
+ if(small12()&&painting!=null)root.querySelector('#reward h2').insertAdjacentHTML('afterend','<svg aria-hidden="true" width="148" height="148" viewBox="0 0 200 200">'+(painting<0?J:F)(painting<0?-painting-1:painting,100,100,198)+'</svg>')
  const won=root.querySelector('#reward h2');won.tabIndex=-1;won.focus({preventScroll:true})
  root.querySelector('#reward').scrollIntoView({block:'nearest'})
  }
@@ -196,10 +198,10 @@ const rect=(x,y,w,h,c=ink,r=8)=>w>=23&&w<=62&&h>=23&&Math.abs(w-h)<6&&[ink,sea,j
 const arc=(x,y,w,h,c='none',s='#ffe4a1')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+enamel9(c)+'" stroke="'+s+'" stroke-width="2"/>'
 const fx=(type,b)=>'<g class="fx '+type+'">'+b+'</g>',spin=b=>fx('rotate',b),pulse=b=>fx('spark',b),wave=b=>fx('sway',b)
 const rays=(x,y)=>pulse(J(43,x,y,105))
-const water=(y=196,c=sea)=>P('M38 '+y+' q55 -14 110 0t110 0t110 0t110 0v45H38Z',c)+wave(A(6,i=>L(64+66*i,y+17+6*(i%2),92+i*66,y+17+6*(i%2),'#c1fffa',2)))
+const water=(y=196,c='url(#current11)')=>P('M38 '+y+' q55 -14 110 0t110 0t110 0t110 0v45H38Z',c)+wave(A(6,i=>L(64+66*i,y+17+6*(i%2),92+i*66,y+17+6*(i%2),'#c1fffa',2)))
 const leaf=(x,y,s=77)=>R(16,x,y,s),flower=(x,y,s=83)=>R(19,x,y,s)
 const tree=(x,y,s=1)=>J(24,x,y-94*s,204*s)
-const cloud=(x,y)=>G(x,y,wave(arc(-34,0,35,20,'#b6d4fa')+arc(30,0,40,20,'#d4e6ff')+arc(0,-13,33,29,'#e6f5ff')))
+const cloud=(x,y)=>wave(study11(4,x,y,137))
 const rain=(x,y,num=12)=>G(x,y,A(num,i=>fx('drip',L(i*23%112-56,i*17%47,i*23%112-59,i*17%47+11,'#87f7ff',4))))
 const peak=(x,y,h=126)=>J(60,x,y-h*.62,h*1.69)
 const bird=(x,y,c=gold)=>wave(J(c===sea?57:56,x,y,99))
@@ -208,7 +210,7 @@ const note=(x,y,t)=>G(x,y,rect(-Math.max(35,t.length*6.5+9),-21,Math.max(70,t.le
 const seeds=(x,y,n,cols,c=gold,d=24)=>G(x,y,A(n,i=>O(d*(i%cols),Math.floor(i/cols)*d,d*.36,c)))
 const bars=(arr,k)=>A(arr.length,i=>rect(68+i*132,218-(i<k?arr[i]:9),84,i<k?arr[i]:9,i<k?[gold,jade,sea][i]:ink))
 const wheel=(x,y,r,count,k)=>G(x,y,arc(0,0,r,r,'#071b39cc')+A(count,i=>'<g transform="rotate('+i*360/count+')">'+L(0,0,0,-r,'#dfb06b',2)+O(0,-r,10,i<k?gold:ink)+'</g>')+O(0,0,14))
-const scale=(k,l,r)=>G(268,166,P('M-40 80L0 -33L40 80Z')+'<g transform="rotate('+(k===1?-10:0)+')">'+L(-155,-35,155,-35)+A(2,i=>G(i?135:-135,-35,L(0,0,-54,76)+L(0,0,54,76)+P('M-58 76Q0 116 58 76Z')+T(0,66,i?(k>1?r:'?'):(k?l:'?'))))+'</g>'+O(0,-35,13))
+const scale=(k,l,r)=>G(263,153,'<g transform="rotate('+(k===1?-9:0)+')">'+study11(27,0,0,278)+'</g>'+note(-101,k===1?88:71,k?l:'?')+note(101,k===1?54:71,k>1?r:'?'))
 const stars=(x,y,n)=>G(x,y,A(n,i=>pulse(O((i*83)%310,13+(i*41)%96,6))))
 const track=(x,y,n)=>G(x,y,A(n,i=>G(48*i,i%2*25,arc(0,0,10,8,gold)+A(3,j=>O(j*9-9,-11,4)))))
 const brick=(x,y,c=gold)=>rect(x,y,67,31,c,3)
@@ -218,7 +220,8 @@ function custom(n,k,v,m){return [19,41,44,47,51,55,73,74,82,84,11,12,13,14,15,16
 const turtle=(x,y)=>J(7,x,y,102)
 const grass=(x,y,count)=>G(x,y,A(Math.ceil(count/2),i=>J(27,i*48,-28,79)))
 const boat=(x,y)=>wave(J(44,x,y-28,137))
-const book=(x,y,left,right)=>J(36,x,y,310)+T(x-79,y,left)+T(x+79,y,right)
+const hill=(x,y,h=126)=>F(24,x,y-h*.62,h*1.5)
+const book=(x,y,left,right)=>J(36,x,y,310)+T(x-79,y-32,left)+T(x+79,y-32,right)
 const hut=(x,y)=>J(45,x,y-41,136)
 const beast=(x,y,c)=>J(c==='#dc7c13'?52:54,x,y,123)
 const fort=(x,y,count)=>G(x,y,A(count,i=>G(71*i,0,rect(0,-77,71,77,'#a34429')+A(3,j=>rect(j*24,-90,17,19,gold,2))+P('M20 0V-29Q36 -64 51 -29V0Z',ink))))
@@ -249,7 +252,7 @@ case 30:return rect(65,65,261,119,k?sea:ink)+rect(326,65,98,119,k?jade:ink)+rect
 case 31:return paper(147,143,'312')+paper(360,143,k?'322':'230 + 92',173)+on(2,L(89,199,202,91,rose,8))
 case 32:return scale(k,'7','3 + 4')+note(265,50,'Sum 10 · Gap 4')
 case 33:return A(6,i=>rect(175,224-i*33,186,31,i<k?sea:ink,2))+L(162,156,397,156)+T(432,162,'½')
-case 34:return arc(200,142,132,98,'#0d7571ad')+arc(335,142,132,98,'#423697ad')+T(132,146,'12')+T(403,146,'18')+A(k,i=>note(268,91+i*54,['2','3','6'][i]))
+case 34:return '<g opacity=".87">'+study11(17,169,141,279)+study11(18,356,141,279)+'</g>'+T(132,146,'12')+T(403,146,'18')+A(k,i=>note(268,91+i*54,['2','3','6'][i]))
 case 35:return A(15,i=>rect(105+i%5*65,64+Math.floor(i/5)*62,57,55,i<6?k?rose:ink:done?sea:ink))
 case 36:return rect(118,53,150,132,sea)+T(191,123,'x²')+A(3,i=>rect(118,185+i*22,150,20,k?jade:ink))+A(4,i=>rect(268+i*28,53,26,132,done?jade:ink))+on(2,seeds(282,196,12,4,gold,23))
 case 37:return rect(116,42,158,158,sea)+T(194,127,'x²')+A(3,i=>rect(116,200+i*22,158,20,k?jade:ink)+rect(274+i*22,42,20,158,k?jade:ink))+on(2,seeds(285,212,9,3,gold,22))
@@ -347,7 +350,7 @@ case 175:return mapArt(k,[[146,94],[385,130]])+on(1,paper(264,173,'Poem'))
 case 176:return L(93,147,451,147)+on(1,coin(149,147,'I'))+on(2,coin(387,147,'II'))
 case 177:return hut(132,160)+on(1,arc(287,199,132,49))+on(2,L(141,235,393,120,rose,11))
 case 178:return paperPair(k,'Assembly','President')+R(6,267,97,85)
-case 179:return peak(147,214)+peak(326,196)+on(1,hut(225,230))+on(2,R(6,362,112,109))
+case 179:return hill(147,214)+hill(326,196)+on(1,hut(225,230))+on(2,R(6,362,112,109))
 case 180:return book(262,153,'Before','After')+A(k,i=>leaf(166+i*194,169,72))
 case 181:return water(223)+on(1,A(4,i=>brick(80+59*i,85+35*i)))+on(2,hut(396,197))
 case 182:return water(208)+boat(144,208)+on(1,paper(341,99,'Treaty'))+on(2,fort(261,223,3))
@@ -367,17 +370,17 @@ case 70:return water(k?207:122)+bird(244,98,rose)+L(217,110,217,220,rose)+L(273,
 case 71:return tree(129,246)+bird(155+113*k,119)+(!k?O(176,126,13,rose):'')+on(1,O(done?417:317,done?232:111,9))+on(2,leaf(413,209,58))
 case 72:return peak(161,242)+bird(101+k*96,step(161,56,67,165))+on(2,arc(432,210,28,24))+on(3,track(391,215,2))
 case 73:return water(225)+rays(111,83)+on(1,pulse(A(6,i=>O(181+i*37,k>1?125:187,7,sea))))+on(2,L(284,199,284,115,'#98ffff'))+on(3,cloud(284,82))
-case 74:return peak(348,246,174)+water(218)+cloud(139+k*23,k?76:157)+on(2,cloud(247,90))+on(3,rain(214,111))
+case 74:return hill(348,246,174)+water(218)+cloud(139+k*23,k?76:157)+on(2,cloud(247,90))+on(3,rain(214,111))
 case 75:return water(202)+R(30,123,174,114)+R(32,423,159,99)+A(k*3,i=>pulse(arc(173+i*39,165,14,30+i*7,'none',i<3?'#fff6a3':'#5effed')))
 case 76:return water(235)+on(1,arc(178,165,93,59,'#ce8849')+seeds(151,153,6,3,cream,25))+turtle(333,218)+on(2,arc(178,165,136,88))
-case 77:return rect(48,45,423,193,sea)+arc(150,140,k?46:89,61,jade)+arc(376,138,done?89:46,64,gold)+on(1,seeds(step(0,208,267,299),123,8,3,gold,15))
+case 77:return rect(48,45,423,193,'url(#current11)')+arc(150,140,k?46:89,61,jade)+arc(376,138,done?89:46,64,gold)+on(1,seeds(step(0,208,267,299),123,8,3,gold,15))
 case 78:return arc(267,169,189,79,k===0?ink:k===1?sea:jade)+on(1,L(61,74,217,151,'#66d0ff',18))+on(2,L(468,76,301,151,'#99ffdc',18))
 case 79:return tree(178,214)+tree(354,204,.8)+A(6,i=>L(122+i*50,151,116+i*56,240,'#cc9145',8))+water(step(211,146,227))
 case 80:return tree(156,178,.8)+water(186)+A(k?8:1,i=>L(153,149,71+i*29,230,'#dd9956',7))+on(2,arc(358,193,57,19))+on(3,seeds(120,214,21,7,gold,14))
 case 81:return arc(270,150,199,114,done?sea:ink)+arc(270,150,140,86,k>1?rose:ink)+arc(270,150,111,62,k?sea:ink)+boat(273,151)
 case 82:return cloud(182,84)+on(1,P('M170 90L132 165H163L144 218L220 130H188L208 90Z',gold))+on(2,A(4,i=>arc(271+i*44,144,17,35+i*17)))
 case 83:return water(196)+peak(399,229,94)+on(1,rays(409,78))+on(2,wave(P('M300 178V116H286L310 87L334 116H320V178Z',sea)))+on(3,cloud(222,126))
-case 84:return peak(320,245,160)+on(1,peak(414,244))+cloud(108+63*k,191-62*k)+on(2,rain(213,107))
+case 84:return hill(320,245,160)+on(1,hill(414,244))+cloud(108+63*k,191-62*k)+on(2,rain(213,107))
 case 85:return rect(41,183,411,59,'#884b29')+on(1,cloud(161,65)+rain(165,94,7)+grass(76,203,6))+on(2,rays(384,70)+grass(277,208,7))
 case 86:return cloud(129,82)+rain(118,105)+peak(371,229)+on(1,G(142,160,P('M-69 0Q0 -98 69 0Z',rose)+L(0,0,0,63)))+on(2,P('M310 149L335 118L363 145L393 119L423 152L401 218H330Z',jade))
 case 87:return book(266,151,k?'Today':'?',done?'30 years':'?')+on(1,rays(166,79))+on(2,cloud(356,78))
@@ -517,7 +520,7 @@ const hit8={
 const clues9={}
 function cluesFrom(n,t){for(const s of t.split('|'))clues9[n++]=s}
 cluesFrom(1,'Pair the outermost stones first.|Look at the last digit before the last two digits.|Count the gaps from the mirror line.|Build ten groups, then take one away.|The first and last samples must match.|Compare the two angles from the upright line.|Which side of the Moon faces the Sun?|The higher the Sun, the shorter the shadow.|Living things downstream still need water.|A lower lamp casts less light across the beach.|Follow the nectar.|Start with the food that grows in sunlight.|A picture can be matched even if its writing is a mystery.|A whisper fades, a carving lasts.|Separate what you see from what you imagine.|Material is evidence. Height alone cannot date a building.|Count four complete groups before coming home.|Eight equal turns fill 360 degrees.|Start where the cycle begins and return there.|Climb the notes one step at a time.|Tell the owner what happened before offering a solution.|Listen to both neighbours before deciding.|The tiny seeds are hidden inside the pod.|Two observations are needed for a comparison.')
-cluesFrom(25,'99 is one less than 100.|50 is half of 100. Account for the missing group next.|Expand the square from the base before adding the small square.|Multiply the tens digit by its successor before attaching the ending.|Split the dividend before looking for a remainder.|Use all the equal parts, not just one.|Check the units digit before judging the claim.|The same pair must satisfy both clues.|How many identical slices fill the whole?|A shared factor divides both piles without leftovers.|Keep the same recipe in every batch.|Each side must stay equal.|The middle term tells you how the two pieces fit.|A wide gap lets small leaves through.|A cut cannot create air pockets.|Evaporation slows when the surrounding air is damp.|Which changes can you undo without making a new material?|Use pure water as the middle reference.|A seed needs anchoring before its leaves can open.|The branch needs a connection to the ground.|The husk must come off the harvested grain.|Look where the tide covers the roots.|Compare a little light with much more light.|Change only the surface, keeping the ball and drop height fixed.|Look at the distance from the pivot.|A soft rug slows a spinning top.|Compare the lengths of vibrating string.|What did your eyes actually see?|If two things change, either could explain the result.|An unexpected observation is still worth keeping.|A constellation joins stars in our imagination.|Notice which half of Earth tilts towards sunlight.|Start with the earliest launch, before the Moon missions.|Look outward from Earth one distance at a time.|Think about what pushes against the ground or air.|Trace the vibration from its source to the ear.|Siblings inherit different mixes and live through different experiences.|Both cells have a boundary. The plant has extra support.')
+cluesFrom(25,'99 is one less than 100.|49 is one less than 50. Start with 50 groups, then take one away.|Expand the square from the base before adding the small square.|Multiply the tens digit by its successor before attaching the ending.|Split the dividend before looking for a remainder.|Use all the equal parts, not just one.|Add the two partial products first, then compare the total with the bill.|The same pair must satisfy both clues.|How many sixths reach the half line?|A shared factor divides both piles without leftovers.|Keep the same recipe in every batch.|Each side must stay equal.|The middle term tells you how the two pieces fit.|A wide gap lets small leaves through.|A cut cannot create air pockets.|Evaporation slows when the surrounding air is damp.|Which changes can you undo without making a new material?|Use pure water as the middle reference.|A seed needs anchoring before its leaves can open.|The branch needs a connection to the ground.|The husk must come off the harvested grain.|Look where the tide covers the roots.|Compare a little light with much more light.|Change only the surface, keeping the ball and drop height fixed.|Look at the distance from the pivot.|A soft rug slows a spinning top.|Compare the lengths of vibrating string.|What did your eyes actually see?|If two things change, either could explain the result.|An unexpected observation is still worth keeping.|A constellation joins stars in our imagination.|Notice which half of Earth tilts towards sunlight.|Start with the earliest launch, before the Moon missions.|Look outward from Earth one distance at a time.|Think about what pushes against the ground or air.|Trace the vibration from its source to the ear.|Siblings inherit different mixes and live through different experiences.|Both cells have a boundary. The plant has extra support.')
 function response(n,k,v,o,seq){
  if(n===1)return (47+k+[51,53,52,50][v])+' is the sum with '+(47+k)+'. Look for 100.'
  if(n===6)return 'That ray reaches a different lamp. Measure from the upright line.'
@@ -546,7 +549,7 @@ const person9=(x,y,c=jade)=>G(x,y,arc(0,0,33,33,gold)+'<g clip-path="url(#cameo9
 cluesFrom(17,'The return comes after all sixteen beats.|Divide a full turn by eight equal petals.|A cycle ends back where it began.|Look for the lowest note before climbing.')
 cluesFrom(185,'Cover the reflecting surface before counting again.|Compare the calendar with what actually lifts a kite.|You cannot identify an ingredient from colour alone.|Pongal belongs in the south. Follow the next invitation north, then east.|The length of the festival stays fixed even when the dates shift.|Try a stable stance before the gentle push.|Count cycles in the same interval before comparing pitch.|You can see stillness. Can you see a dream?|Keep the room the same to isolate the activity.|Look for the light source before its obstruction.|Choose what moves before choosing a reference point.|Apparent motion goes against the direction of rotation.|Look for a path around the Moon before touching down.|All equal sections together must make one circle.|The date is shared but the year number can differ.|Air needs a way in as well as a way out.|Compare a hard reflecting surface with soft cloth.|Set both ends before measuring.|Bhairav is associated with morning, Yaman with evening.|Your own feeling cannot establish how everyone felt.|Doubling the frequency moves up one octave.|Find the groups and members before the total.|Winter foods vary with place and time of year.|Count twelve hours to midday and twelve more to the next midnight.|Finding a spice in a dish cannot prove a medical effect.|Compare what grows near the coast with an inland alternative.|Separate the name of the tradition from how it explains an idea.')
 cluesFrom(21,'An honest explanation helps the owner decide what repair is fair.|Listen to each neighbour before collecting both names.|The pod protects what is hidden inside.|Compare only after looking at both times.')
-cluesFrom(94,'Look at the previous crossing and switch sides.|A bigger span covers more distance in a single step.|Off-centre clay wobbles when the wheel turns.|A cross breeze needs an opening on both sides.|Use a visible clue before the smell.|The round fruit and the delicate green leaves belong to the same plant.|Look for what holds the smaller leaflets together.|Look below the flower spike for leaves growing opposite each other.|The loose powder comes before any clumps.|Gas expands in the batter before cooking leaves holes.|Water enters the raisin, making it swell.|Water trapped inside the jar keeps it damp.|Compare each with pure water on the pH scale.|Look at the shadow below before checking who lives above.|A step stops a wheel, even when the bench is shaded.|Find the animal before telling what its gift means.|One bird cannot lift the whole net.|Find the underground stem before looking at its colour inside.|A ginger piece grows underground, away from the flower.|The fruit changes colour and wrinkles as it dries.|Look for an unopened bud before drying.|The curled layer comes from under the outer bark.|Keep both tree and method the same for a fair comparison.|Without a date it is hard to compare counts.|Clouds are evidence, not a promise of rain.|The rain depth stays fixed. Count the squares underneath.|Following one crop with the same crop does not rotate it.|Check whether feet reach the floor and knees can bend comfortably.|Shadows change through the day. Compare both places together.|A family story tells what someone remembers, not what cures an illness.|The quiet space belongs between the two words.')
+cluesFrom(94,'Look at the previous crossing and switch sides.|A bigger span covers more distance in a single step.|Off-centre clay wobbles when the wheel turns.|A cross breeze needs an opening on both sides.|Use a visible clue before the smell.|The round fruit and the delicate green leaves belong to the same plant.|Look for what holds the smaller leaflets together.|Look below the flower spike for leaves growing opposite each other.|The loose powder comes before any clumps.|Gas expands in the batter before cooking leaves holes.|Dry air draws water out, so the fruit shrinks.|Water trapped inside the jar keeps it damp.|Compare each with pure water on the pH scale.|Look at the shadow below before checking who lives above.|A step stops a wheel, even when the bench is shaded.|Find the animal before telling what its gift means.|One bird cannot lift the whole net.|Find the underground stem before looking at its colour inside.|A ginger piece grows underground, away from the flower.|The fruit changes colour and wrinkles as it dries.|Look for an unopened bud before drying.|The curled layer comes from under the outer bark.|Keep both tree and method the same for a fair comparison.|Without a date it is hard to compare counts.|Clouds are evidence, not a promise of rain.|The rain depth stays fixed. Count the squares underneath.|Following one crop with the same crop does not rotate it.|Check whether feet reach the floor and knees can bend comfortably.|Shadows change through the day. Compare both places together.|A family story tells what someone remembers, not what cures an illness.|The quiet space belongs between the two words.')
 function experiment9(n,k,v,o){
  const choose=o[v],pottery=()=>A(3,i=>G(104+153*i,146,J(80+i,0,0,134)+T(0,92,['Bare','Glazed','Metal'][i])+rect(-38,-92,77,13,i===0&&v===2?sea:rose)))
  if(n===40&&v>0)return pottery()
@@ -570,6 +573,10 @@ function icon9(n,i,t){
  const badge=(a)=>'<svg class="sigil" viewBox="0 0 72 54" aria-hidden="true" focusable="false">'+a+'</svg>'
  const line=(x,y,u,v)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" fill="none" stroke="#ffe8a1" stroke-width="4" stroke-linecap="round"/>'
  const sun=O(36,26,12,'#ffc358')+A(8,j=>G(36,26,'<g transform="rotate('+45*j+')">'+line(0,18,0,22)+'</g>'))
+ if(/^oil$/i.test(t))return badge(study11(50,36,27,49))
+ if(n===45)return badge(study11([47,44,45][i],36,27,50))
+ if(n===105&&i===0)return badge(study11(43,36,27,50))
+ if(n===121&&i<2)return badge(J(89,36,i?27:34,i?50:34))
  if(n===13&&t.includes('🐘'))return badge(A(2,j=>R(j&&i?30:0,19+34*j,27,34)))
  if(n===7)return badge(O(36,27,21,i===2?cream:'#131939')+(i===1?P('M36 6A21 21 0 0 0 36 48Z',cream):'')+arc(36,27,21,21))
  if([6,18].includes(n))return badge(line(12,43,62,43)+G(12,43,'<g transform="rotate(-'+parseInt(t)+')">'+line(0,0,46,0)+'</g>'))
@@ -580,9 +587,9 @@ function icon9(n,i,t){
  if(n===20)return badge(R([9,11,8][i],36,26,50))
  if(n===8||/light|morning|warm|bright|noon/i.test(t))return badge(sun)
  if(/bird|kingfisher|flight|kite/i.test(t))return badge(scale9(36,27,.65,bird(0,0,cream)))
- if(/tree|plant|branches|canopy/i.test(t))return badge(scale9(36,51,.29,tree(0,0)))
+ if(/\b(tree|plant|plantation|branches|canopy)\b/i.test(t))return badge(scale9(36,51,.29,tree(0,0)))
  if(/leaf|leaves|shoot|sprig|stalk/i.test(t))return badge(scale9(21,47,.74,frond(0,0,36,'#43ad77')))
- if(/water|river|stream|rain|oil|sea/i.test(t))return badge(scale9(36,29,.58,drop(0,0)))
+ if(/\b(water|river|stream|rain|sea)\b/i.test(t))return badge(scale9(36,29,.58,drop(0,0)))
  if(/flower|petal/i.test(t))return badge(R(19,36,27,51))
  if(/sand|mountain|high ground/i.test(t))return badge(scale9(36,46,.31,peak(0,0)))
  if(/glass|window|room|home/i.test(t))return badge(rect(13,6,46,42,'#185586')+line(36,7,36,46)+line(14,26,57,26))
@@ -598,7 +605,7 @@ function icon9(n,i,t){
 function paint9(n,k,v,m){let done=k===m;const on=(j,b)=>k>=j?b:"";switch(n){
 case 1:return A(7,i=>G(56+74*i,(Math.min(i,6-i)<k?99:149),O(0,0,32,Math.min(i,6-i)<k?gold:ink)+T(0,8,i+47)))+A(k,i=>P('M'+(56+74*i)+' 65 Q278 '+(-26+27*i)+' '+(500-74*i)+' 65','none'))+note(275,226,done?'100 + 100 + 100 + 50':k+' × 100')
 case 2:{let d=[5,4,2][v]||2;return note(274,46,'3,748 ✦')+A(d,i=>G(274+(i-(d-1)/2)*95,157,P('M-44 0L-36 35H36L44 0Z')+T(0,-13,v<0?'?':Math.floor(3748/d))+T(0,26,'✦')))+A(3748%d,i=>pulse(T(219+49*i,230,'✦')))+T(274,269,v<0?'Choose trays':'Remainder '+3748%d)}
-case 34:return arc(200,142,132,98,'#0d7571ad')+arc(335,142,132,98,'#423697ad')+T(132,146,'12')+T(403,146,'18')+A(k,i=>note(268,91+i*54,['2','3','6'][i]))+on(3,T(269,272,'0 = 6 × 0'))
+case 34:return '<g opacity=".87">'+study11(17,169,141,279)+study11(18,356,141,279)+'</g>'+T(132,146,'12')+T(403,146,'18')+A(k,i=>note(268,91+i*54,['2','3','6'][i]))+on(3,T(269,272,'0 = 6 × 0'))
 
 case 94:return L(81,154,451,154,cream,14)+A(4,i=>G(133+i*86,154,L(0,-88,0,88,'#ffba6b',16)+on(i+1,L(-41,0,41,0,jade,18)+(i%2?L(0,-20,0,20,'#ffba6b',16):''))))
 case 95:return A(2,i=>G(91,91+113*i,L(0,0,345,0)+A((i?2:3)+1,j=>L(j*(i?172:115),-24,j*(i?172:115),24,cream,6))+on(i+1,T(171,53,i?'2 × 15 cm':'3 × 10 cm'))))
@@ -635,10 +642,10 @@ case 174:return book(248,151,'Album',done?'Private':'?')+on(1,note(165,185,'Ask'
 case 175:return person9(123,156)+person9(411,156)+on(1,L(259,45,259,242,rose,9))+on(2,paper(256,146,'Poem'))
 case 156:return water(191)+boat(245,185)+on(1,person9(110,135)+L(72,155,162,113))+on(2,A(3,i=>person9(197+i*50,124,i%2?rose:jade)))
 
-case 10:return rect(48,162,420,80,'#a57546')+water(220)+A(3,i=>G(113+i*140,0,L(0,165,0,k?96:58)+O(0,k?96:58,14,done?ink:gold)+on(2,arc(0,84,24,12,ink))+turtle(-10,171+12*k)))
+case 10:return rect(48,162,420,80,'url(#earth11)')+water(220)+A(3,i=>G(113+i*140,0,L(0,165,0,k?96:58)+O(0,k?96:58,14,done?ink:gold)+on(2,arc(0,84,24,12,ink))+turtle(-10,171+12*k)))
 case 63:return tree(105,241)+tree(419,241)+on(1,tree(262,240,.84))+on(2,A(17,i=>rect(104+19*i,119+18*Math.sin(Math.PI*i/16),18,23,'#aa6435',4))+L(112,115,421,115,gold,3))+monkey9(124+k*130,78)
 case 65:return peak(399,213,155)+water(206)+on(1,L(142,186,403,111,jade,18))+G(done?373:161,done?89:157,arc(-6,-1,63,39,'#9293ab')+A(4,i=>rect(i*24-49,13,16,32,'#616686',5))+P('M-21 -35Q-4 -12 -19 32L17 30Q46 -8 24 -43Z','#757c9d')+P('M27 -39L21 -56L40 -42Q51 -23 80 -19L92 4Q75 22 34 9Z','#8c91aa')+P('M65 -18Q84 -25 88 -46L85 -12Z',cream)+O(51,-19,4,ink))
-case 66:return grass(55,252,17)+wader(168+73*k,done?116:177,4)+(done?pulse(arc(296,119,172,93)):L(75,56,456,144,rose,6))
+case 66:return grass(55,252,17)+wader(168+73*k,done?116:177,5)+(done?pulse(arc(296,119,172,93)):L(75,56,456,144,rose,6))
 case 67:return rays(done?442:256,done?147:49)+rect(63,157,382,92,'#bf7f3d')+arc(199,203,120,35,ink)+G(k===1?199:314,k===1?200:131,arc(-2,0,53,18,jade)+P('M-44 7L-112 -10L-80 -15L-82 -23L-42 -8Z',jade)+A(2,i=>L(-23+i*50,-4,-37+i*62,21,jade,9))+O(44,-4,15,jade)+O(47,-7,3,ink))+rect(80,48,20,94,ink)+rect(80,done?113:58,20,done?29:84,done?sea:rose)
 case 69:return A(3,i=>G(113+142*i,201-38*i,wader(0,0,i)+on(i+1,arc(0,-12,68,91))))
 case 70:return water(k?208:163)+G(245,141,wader(0,0,3))+on(2,wave(A(6,i=>O(289+i*17,198,5))))
@@ -647,7 +654,7 @@ case 72:return grass(50,256,18)+A(3,i=>flight9(113+150*i,89+i*47,i)+on(i+1,arc(1
 case 75:return rect(44,60,438,195,'#405c60',25)+G(169,157,wave(P('M-99 1L-129 -23L-120 9L-135 25L-93 13Q-36 -35 -12 -30L-2 -48L10 -31Q53 -36 69 -9L123 -1L67 1Q40 15 15 14L-12 38L-9 11Q-39 2 -99 1Z','#7ba4ba')+O(52,-12,3,ink)))+R(32,435,146,87)+A(k*3,i=>pulse(arc(306+i*17,154,8,24+i*7,'none',i<3?cream:'#65ffdf')))
 case 76:return water(229)+arc(146,154,100,65,'#d39841')+on(1,seeds(111,141,6,3,cream,25))+croc9(337,205,true)+on(2,arc(149,154,122,84))
 case 82:return cloud(144,73)+P('M150 87L127 126H142L121 161L170 110H152L168 87Z',gold)+hut(358,229)+(k?'':P('M205 69L239 94L202 138L175 95Z',rose))+A(3,i=>G((done?332:k?204:81)+i*(done?25:44),211,O(0,-31,9)+L(0,-20,0,5)+L(-9,16,0,5)+L(9,16,0,5)))
-case 83:return water(196)+peak(396,236,102)+rays(237,68)+on(1,A(3,i=>wave(L(343+30*i,168,343+i*30,97,rose,6))))+on(2,cloud(367,75))+on(3,P('M75 142H253V121L298 149L253 177V158H75Z',sea)+rain(366,125,7))
+case 83:return water(196)+hill(396,236,102)+rays(237,68)+on(1,A(3,i=>wave(L(343+30*i,168,343+i*30,97,rose,6))))+on(2,cloud(367,75))+on(3,P('M75 142H253V121L298 149L253 177V158H75Z',sea)+rain(366,125,7))
 case 91:return peak(272,254,142)+G([132,176,350,401][k],[159,78,74,157][k],A(5,i=>G(-Math.abs(i-2)*48,(i-2)*27,bird(0,0,cream)+L(13,-17,19,-9,ink,3)+L(19,-19,24,-12,ink,3))))
 case 92:return book(259,154,'Then','Today')+scale9(159,184,.66,wader(0,0,0))+on(1,arc(159,170,66,59))+on(2,T(355,260,'No sighting'))
 case 93:return G(133,98,bird(0,0,'#64412f')+arc(20,-6,15,16,cream)+O(30,-24,13,'#cf8765')+P('M39 -28L53 -22L48 -13Z',ink))+on(1,beast(258,171,'#b58145'))+on(2,rect(391,103,50,85,cream)+rect(388,90,56,16,rose)+rect(391,124,50,30,jade))
@@ -674,6 +681,7 @@ case 50:return A(2,i=>G(148+227*i,147,rect(-98,72,196,22,i?sea:'#a9534d')+T(0,12
 const materials9=inside=>Array.from(new Set(Array.from(inside.matchAll(/url\(#inlay(\d)([a-fA-F0-9]{6})\)/g),m=>m[1]+m[2]))).map(key=>{let i=+key[0];if(i<4)return '<pattern id="inlay'+key+'" width="1" height="1" viewBox="'+(35+[3,1,0,2][i]*313.5)+' 36 243 243" preserveAspectRatio="xMidYMid slice"><image href="folio4.webp" width="1254" height="1254"/><rect width="1254" height="1254" fill="#'+key.slice(1)+'" opacity=".48"/></pattern>';return '<pattern id="inlay'+key+'" width="1" height="1" viewBox="'+(71+i%4*313.5)+' '+(i<4?389:700)+' 169 164" preserveAspectRatio="xMidYMid slice"><image href="paint4.webp" width="1254" height="1254"/><rect width="1254" height="1254" fill="#'+key.slice(1)+'" opacity=".56"/></pattern>'}).join('')
 function enamel9(c){
  if(/^#[a-f0-9]{8}$/i.test(c))return c
+ if(c==='url(#current11)'||c==='url(#earth11)')return c
  if(c==='none'||c==='transparent'||!c)return c
  let i=c===gold?0:c===jade?1:c===sea||c===ink?2:c===rose?3:c===cream?5:4
  if(/^#[a-f0-9]{6}$/i.test(c)&&c!==cream&&c!==rose){
@@ -694,7 +702,7 @@ const done=k===m,on=(i,b)=>k>=i?b:''
 switch(n){
 case 12:return grass(66,231,k?16:2)+on(2,R(28,174,143,159))+on(3,J(52,369,158,177))
 case 43:return rect(62,190,395,66,'#684028')+J(28,245,166-k*9,98+k*49)+on(1,J(78,391,87,70))
-case 57:case 59:return A(3,i=>G(108+i*152,145,on(i+1,pulse(arc(0,0,73,85)))+J((n===57?[93,93,92]:[54,59,55])[i],0,0,137)+T(0,111,(n===57?[1975,2008,2023]:['Cow','Peacock','Cobra'])[i])))
+case 57:case 59:return A(3,i=>G(108+i*152,145,on(i+1,pulse(arc(0,0,73,85)))+(n===57?study11(32+i,0,0,139):J([54,59,55][i],0,0,137))+T(0,111,(n===57?[1975,2008,2023]:['Cow','Peacock','Cobra'])[i])))
 case 64:return tree(97,248)+rect(240,40,68,215,'#414557')+on(1,rect(179,141,207,74,jade))+J(62,414,180,152)+J(53,120+125*k,146,158)
 case 65:return peak(399,213,155)+water(206)+on(1,L(142,186,403,111,jade,18))+J(5,done?373:161,done?105:157,166)
 case 67:return rays(done?442:256,done?147:49)+rect(63,157,382,92,'#bf7f3d')+arc(199,203,120,35,ink)+J(6,k===1?199:314,k===1?200:131,146)
@@ -716,21 +724,40 @@ function F(n,x,y,size){
  return '<svg x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+boxes10[n].join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="folio'+Math.floor(n/16)+'.webp" width="1254" height="1254"/></svg>'
 }
 // The paired scene keeps the interactive geometry and its drag coordinates in register.
-const subjects10={8:85,9:86,14:58,15:59,16:60,21:-47,22:-63,24:-37,32:74,33:76,35:77,41:103,44:107,46:-63,49:100,52:9,54:8,55:87,58:97,61:106,68:-57,76:106,77:108,78:108,80:107,81:109,85:-26,86:18,87:38,89:111,90:111,94:-48,95:75,102:-84,104:-88,110:-57,116:63,117:106,119:110,120:-26,122:93,124:91,187:81,189:82,191:84,193:83,194:85,195:86,196:86,197:42,198:87,199:93,201:89,202:78,204:90,205:91,206:90,207:92,208:93,209:94,210:95,211:95}
+const subjects10={8:85,9:86,14:58,15:59,16:60,21:-47,22:-63,24:-37,33:76,35:77,41:103,44:107,46:-63,49:100,52:9,54:8,55:87,58:97,61:106,68:-57,76:-2,77:108,85:-26,86:18,87:38,89:111,94:-48,95:75,102:-84,110:-57,116:63,117:106,119:110,120:-26,122:93,124:91,187:81,189:82,191:84,193:83,194:85,195:86,196:86,197:42,198:87,199:93,201:89,202:78,204:90,205:91,206:90,207:92,208:93,209:94,210:95,211:95}
 function subject10(n){return n>=128&&n<=184?n-128:subjects10[n]}
+const small12=()=>typeof matchMedia==='function'&&matchMedia('(max-width:519px)').matches
 function model(n,k,v,m){
  const id=subject10(n)
  const body=diagram10(n,k,v,m)
- if(id==null)return body
+ if(id==null||small12())return body
  const hero=id<0?J:F
+
  const piece=hero(id<0?-id-1:id,470,114,192)
  return '<g class="plate10">'+scale9(4,42,.714,body)+'</g><g class="study10">'+piece+'</g>'
 }
 function point8(n,k){
  const p=rawPoint10(n,k)
- return p&&subject10(n)!=null?[4+p[0]*.714,42+p[1]*.714]:p
+ return p&&!small12()&&subject10(n)!=null?[4+p[0]*.714,42+p[1]*.714]:p
 }
 function diagram10(n,k,v,m){
+ const on=(j,b)=>k>=j?b:''
+ switch(n){
+ case 43:return study11(36+k,253,141,266)
+ case 45:return study11(44,121,148,192)+(k?study11(k===3?47:46,373,166,202):'')+on(2,wave(study11(45,257,64,81)))
+ case 104:return rays(96,69)+study11(40+k,258,150,207-k*29)+(k===1?wave(drop(391,66)):'')
+ case 105:return study11(k===2?43:49,251,145,252)+(!k?drop(382,121):'')
+ case 64:return tree(115,225,.86)+J(62,412,162,155)+on(1,study11(8,270,175,202))+J(53,121+123*k,119,133)
+ case 65:return study11(9,376,137,223)+water(214)+on(1,study11(8,202,164,190))+J(5,k===m?356:119,k===m?95:150,138)
+ case 67:return rays(k===m?424:134,k===m?141:66)+(k===1?study11(7,265,146,275)+arc(263,167,105,47):study11(2,265,166,275)+J(6,k?351:239,151,141))
+ case 78:return study11(11,255,141,277)+on(1,wave(J(78,92,99,95)))+on(2,wave(J(78,424,117,99)))
+ case 79:return study11(6,244,143,263)+water([211,146,227][k]||193)
+ case 80:return study11(6,221,137,249)+on(1,water(207))+on(2,arc(219,190,102,39))+on(3,J(28,414,152,133))
+ case 81:return F(109,253,145,304)+boat(146+61*k,163)+on(1,arc(251,149,137,89))
+ case 90:return k===0?J(60,246,142,268):F(111,246,131,252)+on(2,note(247,262,'Carved rock'))
+ case 108:return tree(399,174,.79)+study11(29,398,178,144)+on(1,L(61,242,262,242,cream,11))+on(2,L(262,242,460,242,cream,11))+study11(28,91+88*k,177,124)
+ }
+
  switch(n){
  case 190:return L(92,267,429,267,gold,9)+(k===2?wave(F(114,259,148,247)):F(k?113:112,259,148,247))+(k===2?L(66,140,128,140,sea,8):'')
  case 192:return rect(67,179,400,44,'#654797')+F(115,263,126,319)+(k?note(247,44,'Still'):'')+(k>1?T(411,65,'Asleep?'):'')
@@ -740,7 +767,13 @@ function diagram10(n,k,v,m){
  case 125:return J(14,108,117,140)+J(14,405,117,140)+(k?F(62,251,143,207):L(145,98,353,98)+J(7,253,218,112))+(k>1?pulse(arc(254,144,107,108)):'')
  case 126:return F(63,415,115,175)+water(221)+croc9(151+78*k,206)+monkey9(151+78*k,149,'#9b4e1d')+(k?O(390,94,18,rose):'')
  case 127:return F(61,170,150,221)+(k?R(28,371,156,147):'')+(k>1?arc(253,150,219,124):'')
- case 185:return J(76,154,150,158)+(k?F(83,369,135,201):J(74,369,135,202))+(k===2?note(143,257,'1'):'')
+ case 185:return J(76,154,150,158)+(k?F(83,369,135,201):J(74,369,135,202)+'<g opacity=".75">'+J(76,369,132,58)+'</g>')+(k===2?note(143,257,'1'):'')
  }
  return original10(n,k,v,m)
+}
+
+function study11(n,x,y,size){
+ const space=n>=32&&n<36,i=space?n-32:n%16,cols=space?2:4,unit=1254/cols
+ const box=n>=36?[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,311],[314,628,312,311],[628,628,311,311],[941,628,312,311],[1,941,311,312],[314,941,312,312],[628,941,311,312],[941,941,312,312]][n-36]:space?[i%cols*unit+2,Math.floor(i/cols)*unit+2,unit-4,unit-4]:[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,295],[314,314,311,295],[627,314,312,295],[941,314,312,295],[1,611,311,300],[314,611,312,300],[628,611,311,300],[941,611,312,300],[1,913,311,340],[314,913,312,340],[628,913,311,340],[941,913,312,340],[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,284],[314,628,312,284],[628,628,311,284],[941,628,312,284],[1,914,311,339],[314,914,312,339],[628,914,311,339],[941,914,312,339]][n],u=size/Math.max(box[2],box[3]),w=u*box[2],h=u*box[3]
+ return '<svg class="jewel" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="'+(n>=36?'study2':space?'space11':'study'+Math.floor(n/16))+'.webp" width="1254" height="1254"/></svg>'
 }

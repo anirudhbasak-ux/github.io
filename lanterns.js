@@ -54,7 +54,7 @@ const array=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const fan=(x,y,end,r)=>colors.map((c,i)=>'<path d="M'+x+' '+y+'L'+end+' '+(y-r+i*2*r/7)+'v'+(2*r/7+1)+'Z" fill="'+c+'" opacity=".83"/>').join('')
 const ray=points=>'<polyline class="sunRay" points="'+points.join(' ')+'"/><polyline class="thread" points="'+points.join(' ')+'"/>'
 const peacock='<g stroke="#ffdf8a" stroke-width="1.3">'+array(13,i=>'<g transform="rotate('+(i*14-84)+')"><path d="M0 0Q-21-49 0-68Q21-49 0 0" fill="url(#plume)"/><ellipse cy="-50" rx="6" ry="10" fill="#0a315a"/><circle cy="-52" r="3" fill="#39ece0"/></g>')+'<path fill="#101031" d="M-29-22Q-48-17-36 6Q-20 27 20 3Q-12 5-18-12L-20-27Q-22-41-36-34L-45-28L-30-28Z"/><path stroke-width="2" d="M-14 11V22M-5 10V22M-26-37L-31-45M-26-37L-23-46"/><circle cx="-29" cy="-32" r="2" fill="white"/></g>'
-const defs='<defs><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="aura"><stop stop-color="#ffea83"/><stop offset="1" stop-color="#ffa000" stop-opacity="0"/></radialGradient><linearGradient id="ice" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#40eeff"/><stop offset=".6" stop-color="#7569ed"/><stop offset="1" stop-color="#fe95ef"/></linearGradient><linearGradient id="plume" y2="1" x2="0"><stop stop-color="#22dcc0"/><stop offset="1" stop-color="#14145a"/></linearGradient></defs>'
+const defs='<defs><pattern id="current11" width="1" height="1" viewBox="877 840 612 125" preserveAspectRatio="xMidYMid slice"><image href="river.webp" width="1536" height="1024"/></pattern><pattern id="earth11" width="1" height="1" viewBox="656 174 255 113" preserveAspectRatio="xMidYMid slice"><image href="river.webp" width="1536" height="1024"/></pattern><pattern id="stone11" width="1" height="1" viewBox="63 696 178 160" preserveAspectRatio="xMidYMid slice"><image href="paint4.webp" width="1254" height="1254"/></pattern><linearGradient id="lip11" x2="0" y2="1"><stop stop-color="#ffedaa"/><stop offset=".5" stop-color="#ac581f"/><stop offset="1" stop-color="#ffd68a"/></linearGradient><radialGradient id="blue11" cx=".36" cy=".27" r=".8"><stop stop-color="#498fb8"/><stop offset=".64" stop-color="#153460"/><stop offset="1" stop-color="#070f30"/></radialGradient><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="aura"><stop stop-color="#ffea83"/><stop offset="1" stop-color="#ffa000" stop-opacity="0"/></radialGradient><linearGradient id="ice" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#40eeff"/><stop offset=".6" stop-color="#7569ed"/><stop offset="1" stop-color="#fe95ef"/></linearGradient><linearGradient id="plume" y2="1" x2="0"><stop stop-color="#22dcc0"/><stop offset="1" stop-color="#14145a"/></linearGradient></defs>'
 const math=world==='ganita', beat=world==='parampara'
 const normal=fresh,blank=(r=0)=>math?{round:r,stage:0,n:0,mask:0,tries:0,hints:0,solved:false,help:false,miss:false}:normal(r)
 const read=load
@@ -81,7 +81,8 @@ function backdrop(j){
  if(math){j=[0,2,1,3][j];art.style.setProperty('--scene','url(sky.webp)');art.style.setProperty('--x',j%2?'100%':'0%');art.style.setProperty('--y',j>1?'100%':'0%')}
  art.className='hall';art.setAttribute('role','group')
 }
-const ring=(r,c='#101639')=>'<circle r="'+r+'" fill="'+c+'" stroke="#ffe395" stroke-width="3"/>'
+const ringBase=(r,c='#101639')=>'<circle r="'+r+'" fill="'+c+'" stroke="#ffe395" stroke-width="3"/>'
+const ring=(r,c='#101639')=>r>=22&&r<=62&&['#101639','#14395e','#087c80','#117d83','#be772a'].includes(c)?study11(c==='#101639'||c==='#14395e'?16:c==='#be772a'?19:17,0,0,2.26*r):r<22||c==='none'||c.length>7?ringBase(r,c):'<circle r="'+r+'" fill="'+(c==='#101639'||c==='#14395e'?'url(#blue11)':c)+'" stroke="url(#lip11)" stroke-width="5"/><circle r="'+(r-4)+'" fill="url(#stone11)" opacity=".18" stroke="#fff4ba"/>'
 const ink=(v,y=11)=>'<text class="glyph" y="'+y+'">'+v+'</text>'
 const shine=s=>'<g class="bloom">'+s+'</g>'
 const flower=c=>array(8,i=>'<ellipse transform="rotate('+45*i+')" cy="-20" rx="10" ry="21" fill="'+c+'" stroke="#ffdeb0" stroke-width="2"/>')+ring(10,'#ffb834')
@@ -162,8 +163,8 @@ function puzzle(op=''){
  q='Turn the moon through a butterfly’s life. Turn back to look again.';hint='Follow egg, caterpillar, chrysalis, butterfly.'
  const goal=[3,1,2][r];let a=m[0]??[0,3,0][r];if(hit&&i<2){a=Math.max(0,Math.min(3,a+(i?1:-1)));s.moves=[a]}
  if(r)q=r===1?'Turn back to the leaf-eating stage.':'Find the stage when the caterpillar changes inside a case.'
- const shapes=[ring(16,'#fffacd'),gem(14,122),gem(15,113),gem(13,131)]
- object(300,185,ring(105,'#17144cbf')+at(0,0,shine(shapes[a]),1.4)+at(106*Math.sin(a*1.57),-106*Math.cos(a*1.57),ring(17,'#ffec99')),1,'Advance moon')
+ const shapes=[study11(20,0,0,112),study11(21,0,0,122),study11(22,0,0,113),study11(23,0,0,131)]
+ object(300,185,ring(105,'#17144cbf')+at(0,0,shine(shapes[a]),1.4)+at(106*Math.sin(a*1.57),-106*Math.cos(a*1.57),study11(35,0,0,42)),1,'Advance moon')
  status=['Egg','Caterpillar','Chrysalis','Butterfly'][a];tool(0,'← Back');tool(1,'Turn moon');if(a===goal)tool(2,r?'Mark discovery':'Release butterfly');done=i===2&&a===goal
  why='One animal, four stages. Its wings lead you to the orchard.'
  }else if(j===2){
@@ -190,7 +191,7 @@ function puzzle(op=''){
  q='Brush away each layer. Which find was buried first in this undisturbed ground?';hint='The lowest layer was laid down first here.'
  if(hit){if(x<3)m.push(x);else if(i===2)done=true;else wrong('Look below that layer. The sand has never been disturbed.')}
  for(let k=0;k<3;k++){
- let y=72+k*109;body+=at(58,y,'<rect width="320" y="-48" height="95" rx="15" fill="'+['#efbc68','#c08049','#884729'][k]+'" opacity=".92"/>')
+ let y=72+k*109;body+=at(58,y,'<rect width="320" y="-48" height="95" rx="15" fill="url(#earth11)"/><rect width="320" y="-48" height="95" rx="15" stroke="#f9ca80" fill="'+['#efbc68','#c08049','#884729'][k]+'" opacity=".53"/>')
  if(k<m.length){object(418,y,shine(shell([[prism,gem(3,111),jar],[gem(44,89),gem(45,89),jar],[gem(46,89),gem(47,89),jar]][r][k])),m.length>=3?k:null,finds[k]);body+=at(212,y,ink(finds[k]))}
  else if(k===m.length)object(221,y,gem(33,105),3,'Brush sand')}
  if(m.length<3)tool(3,'Brush sand');else finds.forEach((v,k)=>tool(k,v))
@@ -209,9 +210,9 @@ function puzzle(op=''){
  let phase=Math.min(m[1]||0,seasons.length-1),wet=seasons[phase],h=(m[0]??1-seasons[0])%2
  if(hit){if(i<2)h=i;else if(h===wet&&i===2+wet){if(phase===seasons.length-1)done=true;else{wet=seasons[++phase];note=wet?'The rains arrive.':'The dry season returns.'}}else wrong(h!==wet?'That water level belongs to a different season.':'Your feet would get wet or stop too soon.');s.moves=[h,phase]}
  q=(wet?'Wet month. Raise':'Dry month. Lower')+' the water, then touch the lowest dry landing.';hint=wet?'Only the top remains dry.':'Reach the bottom step.'
- body+='<defs><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ffd58d"/><stop offset=".24" stop-color="#bc7946"/><stop offset="1" stop-color="#693019"/></linearGradient></defs>'+array(11,k=>at(38+k*35,83+k*18.8,'<path d="M0 0h'+(k===10?164:85)+'l26-13H26Z" fill="#f5bc72" stroke="#ffdf97"/><rect width="'+(k===10?164:85)+'" height="22" fill="url(#sand)"/>'))
+ body+='<defs><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ffd58d"/><stop offset=".24" stop-color="#bc7946"/><stop offset="1" stop-color="#693019"/></linearGradient></defs>'+array(11,k=>at(38+k*35,83+k*18.8,'<path d="M0 0h'+(k===10?164:85)+'l26-13H26Z" fill="#f5bc72" stroke="#ffdf97"/><rect width="'+(k===10?164:85)+'" height="22" fill="url(#stone11)"/><rect width="'+(k===10?164:85)+'" height="22" opacity=".62" fill="url(#sand)"/>'))
  body+=array(5,k=>at(69+113*k,(h?130:309)+k%2*9,wave,.78));object(98,73,star,3,'Top step');object(436,271,star,2,'Bottom step')
- body+='<rect y="'+(h?108:302)+'" width="600" height="300" fill="#1383c17a"/>'
+ body+='<rect y="'+(h?108:302)+'" width="600" height="300" fill="url(#current11)" opacity=".54"/>'
  tool(0,'Lower water');tool(1,'Raise water');why=h?'The rain covered the lower steps. Only the upper landing stays dry.':'The water fell. People can now reach the lower landing.'
  }else{
  const parts=['Gate','Well','Wall'],years=['1420','1530','1640'],fake=r
@@ -219,7 +220,7 @@ function puzzle(op=''){
  hint='Plans · Gate 1420, Well 1530, Wall 1640.';status=''
  if(hit){if(x<3){if(i===x)m.push(i);else wrong('Check the earliest unused plan.')}else if(i===fake)done=true;else wrong('That date agrees. Check the century.')}
  if(m.length===3&&!done&&!s.solved)tools+='<details class="evidence"><summary>Inspect Anant’s plans</summary>'+hint+'</details>'
- ;[1,2,0].forEach((k,l)=>{let v=parts[k]+' '+(m.length>=3&&k===fake?+years[k]+100:years[k]);tool(k,parts[k]);object(128+l*168,161,(m.includes(k)?shine(gem(20+k,149)):ring(61))+ink(v,103),k,v)})
+ ;[1,2,0].forEach((k,l)=>{let v=parts[k]+' '+(m.length>=3&&k===fake?+years[k]+100:years[k]);tool(k,parts[k]);object(108+l*192,148,(m.includes(k)?shine(gem(20+k,149)):'<g opacity=".66">'+gem(20+k,140)+'</g>')+ink(parts[k],89)+ink(v.split(' ')[1],140),k,v)})
  why='The '+parts[fake].toLowerCase()+' sign was a century late. The fort remembers its true order.'
  }
  }
@@ -261,7 +262,7 @@ function puzzle(op=''){
  const order=[1,2,0]
  if(hit){if(order[i]===x){m.push(i);note=['“We followed a path…”','“…past an old tree…”','“…to our first picnic.”'][x]}else wrong('That edge belongs farther down the page.')}
  done=m.length===3;const piece=k=>'<svg x="-90" y="-31" width="180" height="62" viewBox="-90 '+(k*60-90)+' 180 62" overflow="hidden">'+gem(item,180)+'</svg>'
- body+=at(181,183,'<rect x="-106" y="-112" width="212" height="224" rx="12" fill="#6b4427" stroke="#ffde95" stroke-width="5"/><g opacity=".22">'+gem(item,180)+'</g>'+array(m.length,k=>at(0,k*60-60,shine(piece(k)))))
+ body+=at(181,183,'<rect x="-106" y="-112" width="212" height="224" rx="12" fill="url(#stone11)" stroke="#ffde95" stroke-width="5"/><g opacity=".22">'+gem(item,180)+'</g>'+array(m.length,k=>at(0,k*60-60,shine(piece(k)))))
  order.forEach((k,l)=>{if(k>=m.length)object(393,69+l*109,'<rect x="-95" y="-36" width="190" height="72" rx="12" fill="#101431eb" stroke="#edc27b" stroke-width="2"/>'+piece(k),l,['Middle','Bottom','Top'][l]+' piece')})
  }else if(j===2){
  const steps=[['Open pods','Crush seeds','Stir milk'],['Wash mango','Peel mango','Mash fruit'],['Wash leaves','Crush mint','Mix water']][r]
@@ -288,6 +289,12 @@ function puzzle(op=''){
  if(world==='ghar'&&j===3&&(done||s.solved)&&s.moves[0]>=2)why=(s.moves[0]===2?['“On the roof under a red kite. We took turns carrying the warm cups upstairs.”','“On a veranda in the rain. Mango juice ran down our wrists!”','“In the courtyard by the tulsi pot. The whole house smelled of mint.”'][r]:['“I forgot to open the pods. The milk tasted plain, so we crushed a fresh handful.”','“A mango slipped into the water jug. We made a drink instead!”','“I picked coriander by mistake. Now I always smell a leaf first.”'][r])+' Ask someone you trust, or make up your own memory.'
  return {body,spots,tools,q,hint,why,status,done}
 }
+function study11(n,x,y,size){
+ const space=n>=32,i=space?n-32:n%16,cols=space?2:4,unit=1254/cols
+ const box=space?[i%cols*unit+2,Math.floor(i/cols)*unit+2,unit-4,unit-4]:[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,295],[314,314,311,295],[627,314,312,295],[941,314,312,295],[1,611,311,300],[314,611,312,300],[628,611,311,300],[941,611,312,300],[1,913,311,340],[314,913,312,340],[628,913,311,340],[941,913,312,340],[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,284],[314,628,312,284],[628,628,311,284],[941,628,312,284],[1,914,311,339],[314,914,312,339],[628,914,311,339],[941,914,312,339]][n],u=size/Math.max(box[2],box[3]),w=u*box[2],h=u*box[3]
+ return '<svg class="jewel" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="'+(space?'space11':'study'+Math.floor(n/16))+'.webp" width="1254" height="1254"/></svg>'
+}
+
 function gem(n,size=100){
  const u=n%16,a=Math.floor(n/16)
  return '<svg class="jewel" x="'+(-size/2)+'" y="'+(-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(u%4*313.5+3)+' '+(Math.floor(u/4)*313.5+3)+' 307.5 307.5" overflow="hidden"><image filter="url(#cutout)" href="gems'+a+'.webp" width="1254" height="1254"/></svg>'
