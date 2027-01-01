@@ -1,0 +1,25 @@
+#worlds .doors{margin:54px 0 36px;gap:clamp(22px,2.45vw,42px)}
+#worlds .door{--jewel:#133a61;--aura:#37a3e8;position:relative}
+#worlds .door:nth-child(2){--jewel:#452474;--aura:#ac78ff}
+#worlds .door:nth-child(3){--jewel:#07534d;--aura:#51e6bc}
+#worlds .door:nth-child(4){--jewel:#782f25;--aura:#ff996a}
+#worlds .door:nth-child(5){--jewel:#533168;--aura:#ff91cf}
+#worlds .door:nth-child(6){--jewel:#773c10;--aura:#ffc44b}
+#worlds .door i{position:relative;isolation:isolate;outline:none;border-radius:50% 50% 6px 6px / 41% 41% 6px 6px;margin:0 3px 28px;box-shadow:inset 0 0 15px #140b29ad,inset 0 -6px 16px #140b29a3,0 0 0 1px #ffe8ac,0 0 0 3px #52301e,0 10px 25px #010414;transition:transform .36s,box-shadow .36s}
+#worlds .door i:before{content:"";position:absolute;inset:-7px;border-radius:inherit;pointer-events:none;padding:5px;background:linear-gradient(125deg,#85430c 2%,#ffdf8c 13%,#fff3c1 19%,#9b5621 31%,#eab559 42%,#66350d 59%,#ffd679 77%,#ffefac 84%,#925021 95%);mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);mask-composite:exclude;box-shadow:0 0 0 1px #965820}
+#worlds .door i:after{content:"";position:absolute;width:clamp(23px,2.1vw,33px);aspect-ratio:1;top:-5px;left:50%;transform:translate(-50%,-50%) rotate(45deg);border-radius:23% 55%;background:url("bindu-gem.svg") center/92% no-repeat,radial-gradient(closest-side,var(--jewel),#0b132a);border:2px solid #ffe2a2;box-shadow:0 0 0 2px #75441e,0 0 12px #ffd98260,inset 0 0 5px var(--aura);pointer-events:none}
+#worlds .door:is(:hover,:focus-visible,[data-lit]) i{box-shadow:inset 0 0 13px #0005,0 0 0 2px #ffe894,0 0 24px color-mix(in srgb,var(--aura) 48%,transparent)}
+#worlds .door[data-lit] i:after{background:radial-gradient(#fff,#fff3a3 12%,#ffb13d 42%,#71320e);box-shadow:0 0 16px #ffc952}
+#worlds .door:first-child i{background-position:22% top}
+#worlds .door:nth-child(4) i{background-position:20% bottom}
+#worlds .switch{flex-wrap:wrap}
+#worlds .switch button{max-width:100%;overflow-wrap:anywhere}
+#syncStatus,.parentpath{font:15px DM,system-ui;color:#ffdc9c}
+#syncStatus:empty{display:none}
+.parentpath{padding:12px 14px;display:inline-block;text-decoration:none}
+#river-entry .parentpath{min-height:44px}
+@media(max-width:940px){#worlds .doors{gap:44px 30px}}
+@media(max-width:600px){body:has(#worlds) header{flex-wrap:wrap;justify-content:center}body:has(#worlds) nav{gap:17px}body:has(#worlds) nav a{padding:8px 0}#worlds .doors{gap:38px 24px}}
+@media(prefers-reduced-motion:reduce){#worlds .door:hover i{transform:none}}
+#parents .syncIntro{margin-bottom:0}#parents .notes{margin-top:18px}
+@media print{.noprint,header,footer,.back,#signout{display:none!important}body,main,.card,.narrow,.panel{background:white!important;color:black!important;box-shadow:none!important}body *{color:black!important}main,.card{padding:0!important}body{font-size:11pt}}

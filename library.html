@@ -279,7 +279,7 @@ div[style*="background-image"][style*="5f56385599"]:not([aria-label="Open Ganita
 #starmap img{height:19px;width:19px}
 </style><style>div[style*="background-image"][style*="ed51481c5d"]{background:url(aryabhata.png) 51% 12%/440% auto no-repeat!important;border:1px solid #ecc478;border-radius:50%;box-sizing:border-box}
 @media(max-width:540px){#river-entry #starmap{min-height:44px;font-size:15px}}
-</style></head>
+</style><link rel="stylesheet" href="./star-path.css"></head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
@@ -296,7 +296,7 @@ div[style*="background-image"][style*="5f56385599"]:not([aria-label="Open Ganita
     <span class="dailyCopy"><span id="keeper" class="todayOnly">Play solo or together</span><span id="river-label">Start the River Fort mystery</span><span class="todayOnly" id="mission">Ganita · Clue 1 of 3</span></span>
     <span class="river-sub regularOnly">The Thirteenth Chime</span><span class="goMark" aria-hidden="true">→</span>
   </a>
-<a href="./index.html#worlds" id="starmap"><img src="star.svg" alt="">Six lights · Star map</a><a id="river-parent" hidden href="./account.html">Private parent account</a><a id="saves-link" hidden href="./family-saves.html">Browser saves · Private trial</a></aside>
+<a href="./index.html#worlds" id="starmap"><img src="star.svg" alt="">Six lights · Star map</a><a class="parentpath" href="./account.html">Parent account</a><a id="river-parent" hidden href="./account.html">Private parent account</a><a id="saves-link" hidden href="./family-saves.html">Browser saves · Private trial</a></aside>
 <script>
 (() => {
  // The shelf and homepage read only enough to choose a label. No writes here.
@@ -361,5 +361,5 @@ function canResumeChime() {
 ParentSync.play(window,"https://sutra-accounts.anirudh-abf.workers.dev","lessons",()=>{
 ParentSync.daily(window,"https://sutra-accounts.anirudh-abf.workers.dev",ParentSync.identify);
 const tag=document.createElement("script");tag.src="./library-30753dad4878.js";document.body.append(tag);
-});})();</script></body>
+});})();</script><script type="module" src="./star-play.js"></script></body>
 </html>
