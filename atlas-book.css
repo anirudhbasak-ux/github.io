@@ -23,3 +23,9 @@
 .spin9{animation:top9 .44s linear 6}.tumble9{transform-origin:0 65px;animation:fall9 1.2s ease-out both}@keyframes top9{50%{transform:scaleX(.78) skewX(2deg)}}@keyframes fall9{40%{transform:rotate(-13deg)}100%{transform:rotate(61deg)}}@media(prefers-reduced-motion:reduce){.spin9,.tumble9{animation:none}.tumble9{transform:rotate(61deg)}}
 #game .guide9{outline:3px solid #9defff;background:#105b66}#game .rune{overflow-wrap:anywhere}#game .controls button{min-height:46px}#game .controls{gap:9px}
 .sigil{width:47px;height:35px;display:block;margin:auto;pointer-events:none}.sr9{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+
+.sky .plate10 text{font-size:25px;stroke-width:5px}
+.sky:has(.study10):before{filter:brightness(.45)!important}
+.sky .study10{filter:drop-shadow(0 6px 6px #05071d)}
+.sky .plate10{filter:drop-shadow(0 4px 5px #03051d)}
+@media(prefers-reduced-motion:reduce){.sky .study10,.sky .plate10{animation:none!important}}

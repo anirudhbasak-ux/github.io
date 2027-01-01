@@ -1,6 +1,6 @@
 import {items,hooks} from './atlas-data.js?v=9'
 import {reader,complete,record} from './atlas-store.js?v=9'
-import {play} from './atlas-studio.js?v=9'
+import {play} from './atlas-studio.js?v=10'
 const $=id=>document.getElementById(id),root=$('atlas'),q=new URLSearchParams(location.search),t=['0','1'].includes(q.get('trail'))?+q.get('trail'):-1
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),link=(to,text,c='')=>'<a class="'+c+'" href="'+to+'">'+text+'</a>'
 const base='atlas.html?trail='+t,world=q.get('world'),url=w=>base+'&world='+w,back=w=>link(w+'.html?trail='+t,'‹ Back to Bindu')
