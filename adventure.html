@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-3WCKX1QnSS2TXBXQ2kySyG4rg2At+/Uzog4dIIsWZwI='; connect-src https://sutra-accounts.anirudh-abf.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-zxHT3hONbRIHxqFo4qidyA7kczcAgv0bSIWGVeivPkg='; connect-src https://sutra-accounts.anirudh-abf.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#060f21">
 <link rel="icon" href="star.svg">
 <title>Kautara · The Thirteenth Chime</title>
@@ -1863,7 +1863,7 @@ const TASKS = {
   ],
 };
 
-const faces={"ganita":"./sutra-river-ganita-437e152604ca.webp","vigyan":"./sutra-river-vigyan-d6bbd8ec316d.webp","itihas":"./sutra-river-itihas-6045cb52b9aa.webp","prakriti":"./sutra-river-prakriti-2b46557ec835.webp","parampara":"./sutra-river-parampara-f4aca9e403c4.webp","ghar":"./sutra-river-ghar-794708eef4ce.webp"};const sets={"clock":"./sutra-river-clock-e032f2344c9d.webp","doors":"./sutra-river-doors-1436a9ee8b47.webp","river":"./sutra-river-river-e1bda1fabc20.webp","tracks":"./sutra-river-tracks-329ba689f742.webp","drums":"./sutra-river-drums-5fb593710eef.webp","tin":"./sutra-river-tin-98232890c2a8.webp","keeper":"./sutra-river-keeper-db6c4255cbb4.webp","lotus":"./sutra-river-lotus-076e8dd64fa4.webp","calf":"./sutra-river-calf-39c5190420a1.webp","ink":"./sutra-river-ink-89b83c7c25ed.webp"};const PLAIN=false;
+const faces={"ganita":"./sutra-river-ganita-437e152604ca.webp","vigyan":"./sutra-river-vigyan-d6bbd8ec316d.webp","itihas":"./sutra-river-itihas-6045cb52b9aa.webp","prakriti":"./sutra-river-prakriti-2b46557ec835.webp","parampara":"./sutra-river-parampara-f4aca9e403c4.webp","ghar":"./sutra-river-ghar-794708eef4ce.webp"};const sets={"clock":"./sutra-river-clock-e032f2344c9d.webp","doors":"./sutra-river-doors-1436a9ee8b47.webp","river":"./sutra-river-river-e1bda1fabc20.webp","tracks":"./sutra-river-tracks-329ba689f742.webp","drums":"./sutra-river-drums-5fb593710eef.webp","tin":"./sutra-river-tin-98232890c2a8.webp","keeper":"./sutra-river-keeper-db6c4255cbb4.webp","lotus":"./sutra-river-lotus-076e8dd64fa4.webp","calf":"./bindu-river.webp","ink":"./sutra-river-ink-89b83c7c25ed.webp"};const PLAIN=false;
 const guides = {
   ganita: [
     'Aryabhata',
@@ -1889,7 +1889,7 @@ const guides = {
   prakriti: [
     'Arjun',
     '“A calf crossed the mud by those steps. Kaveri, did you hear a bell before the rain or after?”',
-    'The plume shakes off a drop of rain. You follow the newer prints. A calf lifts her foot. Bindu lifts hers too.',
+    'The plume shakes off a drop of rain. You follow the newer prints. Bindu lifts her foot. A blue calf by the water does exactly the same.',
     'Kaveri finds a little bell under the leaf.',
     '“Look,” says Arjun. “The calf casts no shadow.”',
   ],
@@ -1943,13 +1943,13 @@ const plot = [
     right: 0,
     hint: 'Count the pair in line as one. Pits have to be there before a foot can flatten them.',
     proof:
-      'Behind the fourth tower, the calf stands safe beside her mother. The calf moves her trunk. Bindu moves hers. Only the calf has no shadow.',
+      'Behind the fourth tower, a blue calf copies every twitch of Bindu’s trunk. “My reflection!” cries Bindu. “But how did she climb out of the water?”',
   },
   {
     art: 'lotus',
     pair: ['parampara', 'ghar'],
     scene: 'A path for a shadow',
-    line: '“I’m her shadow,” whispers Bindu. “I slipped away to find help. Can I go home and still be your friend?”',
+    line: '“It’s my missing shadow, dressed as my reflection!” whispers Bindu. “Can we light her way home?”',
     ask: 'Ring the bells and press the seal. Where does the path begin?',
     notes: [
       'Kaveri tapped twice after beat 15 in a circle of 16.',
@@ -2000,7 +2000,7 @@ function endScene(p) {
   if (!o)
     return (
       cover('keeper', 'The seventh shadow', 'The Thirteenth Chime · Finale') +
-      '<div class="done"><h2 id="notice" tabindex="-1">Your turn, Keeper.</h2><p>Bindu slips under the calf’s feet. Two trunks curl into one. You wave goodbye. Your own shadow waves twice.</p>' +
+      '<div class="done"><h2 id="notice" tabindex="-1">Your turn, Keeper.</h2><p>The blue calf dives into the river. A shadow curls back under Bindu’s feet. You wave goodbye. Your own shadow waves twice.</p>' +
       crew('ghar', '“I was the sixth Keeper. I rubbed out my name to make room for you.”') +
       '<p>“But how will I see Bindu?”</p><p class="good">You put your pencil down. It draws a tiny elephant wearing your treasures.<br>“Any time you draw me,” says Bindu.</p><div class="row"><button class="primary" id="again">Play the ending again</button><button class="quiet" id="finish">Finish for today</button></div></div>'
     );

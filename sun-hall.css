@@ -1,0 +1,50 @@
+body[data-world] #art.hall{aspect-ratio:3/2;min-height:0;background:#06112c;isolation:isolate}
+body[data-world] #art.hall:before{background:linear-gradient(180deg,#210d4570,#061535ab 65%,#060a29a1),url(rainbow.webp) left top/202% auto;filter:saturate(1.2)}
+body[data-world] #art.phase0:before{background-image:linear-gradient(0deg,#050921ad,#08164785),url(worlds.webp)}
+body[data-world] #art.phase3:before{background-position:center,right top}
+#art.hall:after{opacity:.32}
+.lightstage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.sunRay,.thread{stroke:#ffb746;stroke-width:7;fill:none;stroke-linejoin:round;filter:drop-shadow(0 0 7px #ff9721)}
+.thread{stroke:#fffac8;stroke-width:3;stroke-dasharray:15 6;animation:flow 1.3s linear infinite;filter:none}
+@keyframes flow{to{stroke-dashoffset:-84}}
+#art button.touch{position:absolute;min-width:46px;min-height:46px;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:transparent;box-shadow:none;border:1px solid #ffe59655;padding:0}
+#art .touch.drag{touch-action:none;cursor:grab}
+#art .touch.held,#art .touch:focus-visible,#art .touch:hover{outline:3px solid #ffdc81;background:#ffe5aa31;box-shadow:0 0 24px #ffcf6388}
+.calf{position:absolute;width:18%;pointer-events:none;filter:drop-shadow(0 4px 7px #040410)}
+.glowing .calf{animation:leap .85s ease-out both}
+@keyframes leap{45%{transform:translateY(-20%) rotate(-11deg)}100%{filter:drop-shadow(0 0 9px gold)}}
+.awaken{filter:drop-shadow(0 0 10px gold);transform-origin:87% 55%;animation:bloom .8s ease-out}
+@keyframes bloom{from{transform:scale(.55)}}
+#response{color:#ffdfa1;line-height:1.35}
+#play button[aria-pressed=true]{background:#ffe8ac;color:#142341}
+#play .sizes{gap:5px}
+#play .sizes button{padding:6px}
+@media(prefers-reduced-motion:reduce){.thread,.glowing .calf,.awaken{animation:none}}
+body[data-world] #art.phase0:before,body[data-world] #art.phase3:before{background:linear-gradient(180deg,#080d3990,#09163699),url(river.webp) left top/202% auto}
+body[data-world] #art.phase3.completed:before{background:linear-gradient(90deg,#03092e55,#07122d33),url(gate-open.webp) center/cover}
+.hall.completed .lightstage{filter:drop-shadow(0 0 5px #efb34d88)}
+.shadow.awaken{transform-origin:75% 51%}
+.ink summary{color:#ffdc93;cursor:pointer;padding:1em 0}
+.ink p{color:#98eeff}
+.puppet{pointer-events:none}
+#art .calf{width:23%;aspect-ratio:620/579;background-image:url(bindu-sun.webp);background-repeat:no-repeat;background-size:202.26% 216.58%;background-position:0% 0%}
+#art .pose1{background-position:100% 0%}
+#art .pose2{background-position:0% 92%}
+#art .pose3{background-position:100% 87%}
+#art.phase0 .pose0{scale:-1 1}
+#art.phase3 .pose3{width:26%}
+#art .calf{transform-origin:50% 76%}
+#art .calf:after{content:"";position:absolute;inset:-4%;pointer-events:none;opacity:0;background:radial-gradient(circle at 12% 58%,#fff7a6 1.6%,transparent 2.5%),radial-gradient(circle at 70% 79%,#fed977 1.7%,transparent 2.4%),radial-gradient(circle at 93% 32%,#fff 1.1%,transparent 2.2%),radial-gradient(circle at 35% 21%,#fff 1%,transparent 2%)}
+@media(prefers-reduced-motion:no-preference){
+#art .pose0{animation:wonder 1.65s ease-in-out}
+#art .pose1{animation:chase .78s cubic-bezier(.2,.65,.32,1)}
+#art .pose2{animation:inspect 1.25s ease-in-out}
+#art .pose3{animation:dance .92s ease-in-out}
+#art.glowing .calf:after{animation:fireflies 1.2s ease-out}
+@keyframes wonder{30%,64%{transform:rotate(7deg) translateY(-3%)}}
+@keyframes chase{0%{transform:translate(10%,6%) rotate(-6deg)}49%{transform:translate(-4%,-9%) rotate(4deg)}76%{transform:translate(-8%,1%)}}
+@keyframes inspect{32%,56%{transform:translateY(5%) rotate(-5deg)}78%{transform:rotate(4deg)}}
+@keyframes dance{15%{transform:translateY(3%) rotate(-3deg)}43%{transform:translateY(-15%) rotate(6deg)}70%{transform:translateY(1%) rotate(-3deg)}85%{transform:translateY(-3%)}}
+@keyframes fireflies{0%{transform:scale(.5)}25%{opacity:1}100%{transform:scale(1.4) translateY(-12%);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){#art.hall *{animation:none!important;transition:none!important}}
