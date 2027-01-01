@@ -7,7 +7,7 @@
 <a class="door" href="prakriti.html"><i></i><b aria-hidden="true" class="companion prakriti"></b>Prakriti<span>Nature</span><em class="withGuide">with Arjun</em></a>
 <a class="door" href="itihas.html"><i></i><b aria-hidden="true" class="companion itihas"></b>Itihas<span>History</span><em class="withGuide">with Anant</em></a>
 <a class="door" href="parampara.html"><i></i><b aria-hidden="true" class="companion parampara"></b>Parampara<span>Heritage</span><em class="withGuide">with Kaveri</em></a>
-<a class="door" href="ghar.html"><i></i><b aria-hidden="true" class="companion ghar"></b>Ghar<span>Family</span><em class="withGuide">with Nani</em></a></div><a id="continue" class="gold" href="ganita.html">Start with Ganita →</a><details id="secrets" hidden style="max-width:34rem;margin:1.2rem auto;color:#fff2c9"><summary style="padding:.8rem;cursor:pointer">Mira’s hidden message</summary><p></p></details></section>
+<a class="door" href="ghar.html"><i></i><b aria-hidden="true" class="companion ghar"></b>Ghar<span>Family</span><em class="withGuide">with Nani</em></a></div><a id="continue" class="gold" href="ganita.html">Start with Ganita →</a><div style="margin:1rem"><a id="book" style="color:#ffe1a4" href="atlas.html">✦ Explorer’s Atlas →</a></div><details id="secrets" hidden style="max-width:34rem;margin:1.2rem auto;color:#fff2c9"><summary style="padding:.8rem;cursor:pointer">Mira’s hidden message</summary><p></p></details></section>
 <section id="parents" aria-labelledby="why">
 <small>For parents</small>
 <h2 id="why">It starts with a question.</h2>
@@ -26,6 +26,7 @@
 <script src="lights.js?v=ca736a65f6"></script><script>
 const doors=[...document.querySelectorAll('.door')],buttons=[...document.querySelectorAll('button')],subjects=['Maths','Science','Nature','History','Heritage','Family'];
 function show(t){
+ document.getElementById('book').href='atlas.html?trail='+t;
  const j=Lights.journey(t),a=document.getElementById('continue');
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===t));
  doors.forEach((d,i)=>{const w=Lights.ids[i];d.toggleAttribute('data-lit',!!j.earned[i]);d.href=w+'.html?trail='+t;d.querySelector('span').textContent=j.earned[i]?'✦ '+Lights.labels[i]:Lights.read(w,t)?'Resume':subjects[i]});

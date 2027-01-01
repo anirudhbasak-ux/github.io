@@ -136,7 +136,7 @@ function draw(scroll=false){
  else if(j===4){
   const path=Lights.journey(t,world)
   panel+='<h1>'+(path.n===6?'Bindu is home!':'Keeper of the Prism')+'</h1><p>'+path.n+' of 6 lights. You bent light and changed a shadow’s size.</p><a class="go" href="'+path.link+'">'+path.text+' →</a><div class="row">'+button('make','Make a family maze')+button('again','Play again')+'<a href="library.html#vigyan">Science library</a></div>'
-  play.innerHTML=panel;Mira.end(path,art,play)
+  play.innerHTML=panel+bookLink(4);Mira.end(path,art,play)
   if(path.n<6&&!path.earned[2]){
    const note=document.createElement('details')
    note.className='ink';note.innerHTML='<summary>Shine your Prism on Mira’s map</summary><p><span aria-hidden="true" style="display:block;margin:6px auto;width:92px;height:92px;background:url(gems1.webp) left top/400% auto;mix-blend-mode:screen"></span>A golden leaf catches the light. Invisible ink glows blue. Tiny hoofprints lead to a thirsty fawn in <a href="prakriti.html?trail='+t+'">Prakriti →</a></p>'
@@ -153,7 +153,7 @@ function draw(scroll=false){
   if(family&&family.edit){
    panel+='<p>Place the last pair of mirrors and choose a door. Then hand the puzzle to someone else.</p><div class="row">'+['Near','Middle','Far'].map((n,i)=>button('x'+i,n,'aria-pressed="'+(family.x===[276,350,421][i])+'"')).join('')+'</div><div class="row">'+['East','South','North'].map((n,i)=>button('y'+i,n,'aria-pressed="'+(family.layout===i)+'"')).join('')+'</div>'+button('pass','Pass the maze →','class="go"')
   }else if(done){
-   panel+='<p role="status">'+(family?'Four mirrors brought your spark home.':proof[j])+'</p>'+(family?button('make','Build another maze')+button('leave','Back to my light','class="go"'):button('next',j===3?'Place my Prism light ✦':'Follow Bindu →','class="go"'))
+   panel+='<p role="status">'+(family?'Four mirrors brought your spark home.':proof[j])+'</p>'+(family?button('make','Build another maze')+button('leave','Back to my light','class="go"'):button('next',j===3?'Place my Prism light ✦':'Follow Bindu →','class="go"'))+(family?'':bookLink(j))
   }else{
    panel+='<p>'+a.instruction+'</p>';if(!family&&Lights.read('ganita',t)===2)panel+=button('feather','Feather · uncover a clue','class="quiet"')
    if(j===3)panel+='<div class="row sizes">'+[0,1,2,3].map(i=>button('s'+i,(i+1)+'×','aria-label="Set shadow to '+(i+1)+' times" aria-pressed="'+((state.moves.length===3?state.moves[2]:0)===i)+'"')).join('')+'</div>'
@@ -244,3 +244,5 @@ enter()
 const selected=new URLSearchParams(location.search).get('trail')
 if(selected==='0'||selected==='1')start(+selected)
 window.addEventListener('kautara-restored',e=>{if(e.detail===t&&!family){let next=load(t);if(next){state=next;locked=false;clue='';draw()}}})
+
+function bookLink(j){return '<a style="display:block;color:#ffe2a0;padding:12px 4px;font-size:16px" href="atlas.html?trail='+t+'&amp;world='+world+(j<4?'&amp;scene='+j:'')+'">✦ '+(j<4?'Optional discovery':'Explore the Atlas')+' →</a>'}

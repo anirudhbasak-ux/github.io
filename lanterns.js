@@ -330,7 +330,7 @@ function draw(a){
  const route=Lights.journey(t,world)
  art.className=''
  play.innerHTML=panel+'<h1>'+(route.n===6?'Bindu is home!':'Keeper of the '+Lights.labels[Lights.ids.indexOf(world)])+'</h1><p>'+route.n+' of 6 lights</p><a class="go" href="'+route.link+'">'+route.text+' →</a><div class="tools">'+button('again','Play again')+library()+'</div>'
- Mira.end(route,art,play);return
+ play.insertAdjacentHTML("beforeend",bookLink(4));Mira.end(route,art,play);return
  }else{
  a=a||puzzle()
  art.setAttribute('aria-label',titles[world][j])
@@ -339,7 +339,7 @@ function draw(a){
  if(a.status)panel+='<div class="insight">'+a.status+'</div>'
  if(s.solved){
  if(j===3&&world==='prakriti')panel+='<span aria-label="Golden peepal leaf" role="img" style="display:block;width:82px;height:82px;background:url(gems1.webp) left top/400% auto;mix-blend-mode:screen"></span>';if(beat&&j===3)panel+='<div class="tools">'+a.tools+'</div>'
- panel+=button('next',j===3?'Collect the light':'Follow the spark →','class="go"')
+ panel+=button('next',j===3?'Collect the light':'Follow the spark →','class="go"')+bookLink(j)
  }else panel+='<div class="tools">'+a.tools+'</div><div class="tools">'+button('hint',s.help?'Stronger clue':'Show clue','class="quiet"')+button('clear','Reset puzzle','class="quiet"')+'</div>'
  if(!s.solved)panel+=power();if(beat)panel=button('sound',chimeEnabled?'Mute':'Enable sounds','class="quiet"')+panel
  panel+='<div role="status" class="insight">'+note+(!s.solved&&s.help&&!s.miss?(' '+(note==='Try this next. '?a.hint:nudges[world][j])):'')+'</div>'
@@ -455,3 +455,5 @@ art.addEventListener('pointerup',e=>{
  art.addEventListener('click',suppress,true);setTimeout(()=>art.removeEventListener('click',suppress,true),280)
  for(const k of actions){if(state.solved)break;const b=document.querySelector('[data-op="p'+k+'"]');b?.click()}
 })
+
+function bookLink(j){return '<a style="display:block;color:#ffe2a0;padding:12px 4px;font-size:16px" href="atlas.html?trail='+t+'&amp;world='+world+(j<4?'&amp;scene='+j:'')+'">✦ '+(j<4?'Optional discovery':'Explore the Atlas')+' →</a>'}

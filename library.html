@@ -361,5 +361,13 @@ function canResumeChime() {
 ParentSync.play(window,"https://sutra-accounts.anirudh-abf.workers.dev","lessons",()=>{
 ParentSync.daily(window,"https://sutra-accounts.anirudh-abf.workers.dev",ParentSync.identify);
 const tag=document.createElement("script");tag.src="./library-7d5679f25cf6.js";document.body.append(tag);
-});})();</script><script type="module" src="./star-play.js?v=315f09cec2"></script></body>
+});})();</script><script type="module" src="./star-play.js?v=315f09cec2"></script><script>
+(()=>{const q=new URLSearchParams(location.search),t=q.get('atlasTrail'),w=q.get('atlasWorld')
+if(!['0','1'].includes(t)||!['ganita','vigyan','itihas','prakriti','parampara','ghar'].includes(w))return
+const a=document.createElement('a')
+a.textContent='‹ Back to Atlas'
+a.href='atlas.html?trail='+t+'&world='+w
+a.style.cssText='position:fixed;bottom:max(10px,env(safe-area-inset-bottom));right:12px;z-index:9999;padding:12px 16px;border-radius:23px;color:#ffeac3;background:#071634;border:1px solid #edbc69;font:16px system-ui'
+document.body.append(a)})()
+</script></body>
 </html>
