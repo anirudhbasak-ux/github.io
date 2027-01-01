@@ -113,3 +113,28 @@ article{background:radial-gradient(ellipse at 20% 48%,#233365 0%,transparent 53%
 
 .mentor .face.cheer{box-shadow:0 0 0 3px #9d671e,0 0 23px #ffcf7955}
 @media(max-width:550px){.mentor .face{width:58px}.mentor strong{font-size:20px}}
+
+#art:after{pointer-events:none}
+#art{background:radial-gradient(ellipse at 50% 45%,#233c68,#07152e)}
+#art .relics{position:absolute;display:flex;align-items:end;justify-content:space-evenly;inset:auto 0 0;gap:1%;padding:6% 2% 3%;background:linear-gradient(transparent,#030920b0 40%,#020717fa);z-index:3}
+#art .relics button{position:relative;display:grid;justify-items:center;flex:1;max-width:28%;min-width:0;min-height:48px;background:transparent;color:#fff2c9;font:600 clamp(12px,1.2vw,15px)/1.15 DM,system-ui;padding:3px;border:1px solid transparent;border-radius:16px;text-shadow:0 2px 4px #06091b;overflow-wrap:anywhere}
+#art .relics button svg{width:clamp(36px,6vw,74px);filter:drop-shadow(0 2px 4px #030518);transition:transform .24s}
+#art .relics button:is(:focus-visible,:hover) svg{transform:translateY(-3px)}
+#art .relics button:disabled,#art .relics button[aria-pressed=true]{opacity:1;border-color:#ffda86;background:#0f3652cc}
+#art .relics b{position:absolute;top:-7px;right:0;background:#ffe7aa;color:#102040;border-radius:50%;width:23px;line-height:23px}
+#art .perches button{border:2px solid #efbc62;border-radius:50%;background:radial-gradient(#245a73,#071329);font:700 21px Georgia;flex:none;min-width:48px;width:15%;aspect-ratio:1}
+#art .perches button:disabled{background:#ffdc84;color:#061935;box-shadow:0 0 25px #ffd58299}
+#art .constellation{position:absolute;inset:0;background:radial-gradient(ellipse,#091023aa,transparent 72%);width:100%;height:100%;pointer-events:none}
+#art .constellation .on{filter:drop-shadow(0 0 8px #ffca54);fill:#fff4a3}
+#art .constellation .off{fill:#06132a;stroke:#ead6a4}
+#art.partial:before,body[data-world] #art.partial:before{background:url(bindu.webp) center/cover;filter:brightness(.47) saturate(.64)}
+#play .letters{font:italic 1.08em/1.4 Georgia,serif;color:#ffdfa0;margin:8px 0 14px;padding-left:14px;border-left:2px solid #d3a351}
+#play .groups{display:grid;grid-template-columns:repeat(4,1fr);min-height:3.1em;font:clamp(13px,1.5vw,18px)/1.5 Georgia;letter-spacing:0}
+#play .groups span{text-align:center}
+#play .row{flex-wrap:wrap}#play #message{min-height:1.6em}
+#art .relics :focus-visible{outline:3px solid white}
+@media(prefers-reduced-motion:reduce){#art .relics button svg{transition:none}}
+#art .lit-step,#play .lit-step{outline:3px solid #ffdb75;box-shadow:0 0 16px #ffbc46}
+#art.partial:before,body[data-world] #art.partial:before{background:radial-gradient(ellipse at 60% 28%,#37336c99,transparent 65%),radial-gradient(#96aee9 0.7px,transparent 1px) 15px 20px/67px 73px,linear-gradient(148deg,#091932,#15102d);filter:none}
+#art.partial .treasure{inset:auto 4% 4% auto;width:20%;height:24%}
+#art.partial .treasure svg{width:100%;height:100%}

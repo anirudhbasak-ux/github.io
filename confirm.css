@@ -1,0 +1,6 @@
+#parent-confirm.card,#parent-confirm form{background:#0b1933;color:#fff6dc}
+#parent-confirm form :is(h2,p,label){color:#fff6dc;opacity:1}
+#parent-confirm input{background:white;color:#10192b}
+#parent-confirm button{margin:10px 10px 0 0}
+#parent-confirm #cancel-parent{background:#203758;color:white}
+.family-links{text-align:center;padding:1rem 1rem 3rem;line-height:2}

@@ -6,6 +6,12 @@ function refresh(){
  frame=0
  const key=location.hash.split("/").pop()
  const title=(Object.hasOwn(activities,key)&&activities[key])||root.querySelector("#lesson-name")?.textContent?.trim()||root.querySelector('h1,h2,[role="heading"]')?.textContent?.trim()
+ for(const el of root.querySelectorAll('button[aria-label],[role="button"][aria-label]')){
+ const visible=el.textContent.trim().replace(/\s+/g,' '),label=el.getAttribute('aria-label')
+ if(visible&&/[a-z]/i.test(visible)&&!label.toLowerCase().includes(visible.toLowerCase())){
+ el.setAttribute('aria-label',visible+' · '+label.split(' · ').pop())
+ }
+ }
  const name=title||'Kautara Library'
  if(heading.textContent!==name)heading.textContent=name
  const tab=title?title+' · Kautara':'Kautara Library'
