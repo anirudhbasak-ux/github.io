@@ -1,0 +1,33 @@
+
+#parents{padding-block:clamp(64px,9vw,126px);background:radial-gradient(ellipse at 50% 36%,#102349,transparent 66%)}
+#parents .origin{font:normal clamp(20px,2vw,27px)/1.5 Georgia,serif;max-width:46ch;color:#f8efd9;margin:26px auto 18px}
+#parents .roots{font-size:17px;max-width:57ch;line-height:1.7}
+.ritual{margin:60px auto 40px;padding:40px 0 8px;max-width:1020px;border-top:1px solid var(--edge)}
+.ritual h3{font:normal clamp(29px,3.4vw,46px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:16px auto 30px;text-wrap:balance}
+.ritual ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:5%;text-align:left;color:#cbd6ee;padding:0;margin:30px auto 38px;font-size:17px}
+.ritual strong{display:block;font:normal 23px Georgia;color:var(--gold);margin-bottom:10px}
+#parents .gold{display:inline-flex;color:#101631;padding:14px 26px}
+.notes{max-width:740px;margin:auto;text-align:left}
+.notes details{border-top:1px solid #ffffff32}
+.notes details:last-child{border-bottom:1px solid #ffffff32}
+.notes summary{cursor:pointer;list-style:none;padding:20px 32px 20px 0;position:relative;font-size:18px}
+.notes summary::-webkit-details-marker{display:none}
+.notes summary:after{content:"+";position:absolute;right:4px;color:var(--gold)}
+.notes details[open] summary:after{content:"−"}
+.notes p{margin:0 0 15px;max-width:64ch;font-size:16px}
+#parents .notes a{padding:8px 22px 14px 0;font-size:16px}
+@media(max-width:740px){.ritual ol{grid-template-columns:1fr;gap:26px;max-width:42ch}.ritual strong{margin-bottom:5px}#parents h2{text-wrap:balance}.ritual{margin-top:36px}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes glint{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes kindle{0%,100%{filter:none}45%{filter:drop-shadow(0 0 5px #ffbd5180)}}
+.hero.mysterious .night:before{animation:glint 3.8s ease-in-out 1}
+.feather{animation:kindle 3s ease-in-out 1}
+.copy>*{animation:rise .62s cubic-bezier(.18,.67,.2,1) backwards}
+.copy h1{animation-delay:65ms}.copy p{animation-delay:125ms}.copy a{animation-delay:180ms}
+.inview{animation:rise .65s cubic-bezier(.18,.67,.2,1) backwards;animation-delay:var(--cue,0ms)}
+.notes details[open] p{animation:rise .27s ease-out}
+.gold{transition:box-shadow .25s,transform .25s}
+.gold:hover,.gold:focus-visible{box-shadow:0 6px 28px #f8bd452e;transform:translateY(-2px)}
+.tracing button:disabled{transition:background .25s,color .25s}
+}
