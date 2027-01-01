@@ -1,11 +1,11 @@
-import {tasks} from './atlas-tasks.js?v=9'
+import {tasks} from './atlas-tasks.js?v=discovery21'
 const solid={'url(#sun)':'#ffdf74','url(#jade)':'#57b68b','url(#sea)':'#32bcd6'}
 const line=(x,y,a,b,c='#ffd883',d=5)=>d>=8?G(x,y,'<g transform="rotate('+Math.atan2(b-y,a-x)*180/Math.PI+')">'+rect(-d/2,-d/2,Math.hypot(b-y,a-x)+d,d,c,d/2)+'</g>'):'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+(solid[c]||c)+'" stroke-width="'+d+'" stroke-linecap="round"/>'
 const orb=(x,y,r,c='url(#sun)')=>r>=5&&r<=36&&[gold,sea,rose,ink,'#123363','#455376'].includes(c)?F(c===gold?68:c===sea?69:c===rose?70:71,x,y,r*2.19):'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+enamel9(c)+'"/>'
 const label=(x,y,v)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+v+'</text>'
 const path=(d,c='url(#bronze)')=>'<path d="'+d+'" fill="'+enamel9(c)+'" stroke="#ffdc90" stroke-width="2"/>'
 const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
-const shell=inside=>'<div class="sky"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><pattern id="current11" width="1" height="1" viewBox="877 840 612 125" preserveAspectRatio="xMidYMid slice"><image href="river.webp" width="1536" height="1024"/></pattern><pattern id="earth11" width="1" height="1" viewBox="656 174 255 113" preserveAspectRatio="xMidYMid slice"><image href="river.webp" width="1536" height="1024"/></pattern><clipPath id="cameo9"><circle cx="0" cy="0" r="29"/></clipPath>'+materials9(inside)+'<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#52edf2"/><stop offset="1" stop-color="#0e4192"/></linearGradient><radialGradient id="jade"><stop stop-color="#9bedba"/><stop offset="1" stop-color="#096459"/></radialGradient><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="sun" cx=".4" cy=".3" r=".72"><stop stop-color="white"/><stop offset=".4" stop-color="#ffdf74"/><stop offset="1" stop-color="#c25b0e"/></radialGradient><linearGradient id="bronze"><stop stop-color="#6e2916"/><stop offset=".27" stop-color="#ffbd65"/><stop offset=".65" stop-color="#9e3e18"/><stop offset="1" stop-color="#441331"/></linearGradient></defs>'+inside+'</svg><div class="calf"></div></div>'
+const shell=inside=>'<div class="sky"><svg viewBox="0 0 600 300" aria-hidden="true"><defs>'+(inside.includes('#current11')?'<pattern id="current11" width="1" height="1" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice"><image href="art/water.webp" width="640" height="200"/></pattern>':'')+''+(inside.includes('#earth11')?'<pattern id="earth11" width="1" height="1" viewBox="0 0 570 216" preserveAspectRatio="xMidYMid slice"><image href="art/sand.webp" width="570" height="216"/></pattern>':'')+'<clipPath id="cameo9"><circle cx="0" cy="0" r="29"/></clipPath>'+materials9(inside)+'<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#52edf2"/><stop offset="1" stop-color="#0e4192"/></linearGradient><radialGradient id="jade"><stop stop-color="#9bedba"/><stop offset="1" stop-color="#096459"/></radialGradient><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="sun" cx=".4" cy=".3" r=".72"><stop stop-color="white"/><stop offset=".4" stop-color="#ffdf74"/><stop offset="1" stop-color="#c25b0e"/></radialGradient><linearGradient id="bronze"><stop stop-color="#6e2916"/><stop offset=".27" stop-color="#ffbd65"/><stop offset=".65" stop-color="#9e3e18"/><stop offset="1" stop-color="#441331"/></linearGradient></defs>'+inside+'</svg><div class="calf"></div></div>'
 const pot=(x,y)=>J(80,x,y,124)
 const lab={
 5:['Raman’s notebook is blank. Test both samples, then repeat the first reading.',['Water','Oil'],[0,1,0],'A tiny part of the light scattered by molecules changes colour. The repeated line is our clue.'],
@@ -19,11 +19,11 @@ const lab={
 42:['Place tamarind water, pure water, then baking soda solution on the model scale.',['Below 7','At 7','Above 7'],[0,1,2],'Acidic, neutral, basic. These are virtual samples. Never taste or mix unknown substances.']}
 function J(n,x,y,size){
  const i=n%16
- return '<svg x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(i%4*313.5+3)+' '+(Math.floor(i/4)*313.5+3)+' 307.5 307.5" overflow="hidden"><image filter="url(#cutout)" href="paint'+Math.floor(n/16)+'.webp" width="1254" height="1254"/></svg>'
+ return '<svg x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(i%4*313.5+3)+' '+(Math.floor(i/4)*313.5+3)+' 307.5 307.5" overflow="hidden"><image filter="url(#cutout)" href="art/paint'+Math.floor(n/16)+'-'+i+'.webp" x="'+Math.floor(i%4*313.5)+'" y="'+Math.floor(Math.floor(i/4)*313.5)+'" width="314" height="314"/></svg>'
 }
 function relic(n,x,y,size){
  const i=n%16
- return '<svg x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(i%4*313.5+3)+' '+(Math.floor(i/4)*313.5+3)+' 307.5 307.5" overflow="hidden"><image filter="url(#cutout)" href="gems'+Math.floor(n/16)+'.webp" width="1254" height="1254"/></svg>'
+ return '<svg x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(i%4*313.5+3)+' '+(Math.floor(i/4)*313.5+3)+' 307.5 307.5" overflow="hidden"><image filter="url(#cutout)" href="art/gems'+Math.floor(n/16)+'-'+i+'.webp" x="'+Math.floor(i%4*313.5)+'" y="'+Math.floor(Math.floor(i/4)*313.5)+'" width="314" height="314"/></svg>'
 }
 const group=(x,y,b)=>'<g transform="translate('+x+' '+y+')">'+b+'</g>'
 function picture(n,k,v,m){
@@ -66,17 +66,17 @@ function original10(n,k,v,m){
 }
 export function play(root,x,finish,replay,age,owner){
  const n=x.n
- const easy={13:['Find the twin elephant seals. Tap the matching pair, then the question mark.',['🐘 🐘','🐘 🐟','?'],[0,2],'We can match the animals. The writing on these seals is still a mystery.'],51:['Point to the long string, then the short string.',['Short','Long'],[1,0],'A shorter vibrating length can make a higher sound.'],55:['Find two stars, then join them.',['Join','Star'],[1,1,0],'We imagine lines between stars.'],121:['Help the doll sit. Choose flat ground, then a wide seat.',['Wide seat','Flat ground'],[1,0],'A wide seat helps the doll stay steady.']}
+ const easy={186:['Turn the calendar page. What helps the kite fly?',['Wind','Calendar','Still air'],[1,0],'Wind helps lift the kite. The date cannot lift it.'],187:['Look at the colours. What tells a grown-up what is inside?',['Read labels','Colour','Taste'],[1,0],'Read the labels together. Never taste Holi powder.'],14:['Which message stays on the rock? Then share it with friends.',['Read aloud','Carve stone','Whisper'],[1,0],'Carved words stay on stone. Read them to share them.'],15:['Find the steps. Then choose what people might have done here.',['A ceremony','Brick steps','We know for sure'],[1,0],'We can see the steps. A ceremony is one possible use.'],13:['Find the twin elephant seals. Tap the matching pair, then the question mark.',['🐘 🐘','🐘 🐟','?'],[0,2],'We can match the animals. The writing on these seals is still a mystery.'],51:['Point to the long string, then the short string.',['Short','Long'],[1,0],'A shorter vibrating length can make a higher sound.'],55:['Find two stars, then join them.',['Join','Star'],[1,1,0],'We imagine lines between stars.'],121:['Help the doll sit. Choose flat ground, then a wide seat.',['Wide seat','Flat ground'],[1,0],'A wide seat helps the doll stay steady.']}
  const [question,options,seq,why]=(age<7&&n!==121&&easy[n])||lab[n]||stories[n]||tasks[n]
  let misses=0,helped=false,start=Date.now()
  const sheet={ganita:'sky',vigyan:n>=38&&n<=42?'memory':'rainbow',itihas:'forest',ghar:'memory',parampara:'river',prakriti:'worlds'}[x.world]
  const slot=x.world==='prakriti'?1:x.world==='itihas'?2+n%2:x.world==='parampara'?1+n%3:n>=38&&n<=42?2:n%4
- root.style.setProperty('--scene','url('+sheet+'.webp)')
+ root.style.setProperty('--scene','url(art/'+sheet+'-'+slot+'.webp)')
  root.style.setProperty('--pos',(slot%2?'100%':'0%')+' '+(slot>1?'100%':'0%'))
  let k=0,v=n===8?1:-1,busy=false
  const order=options.map((_,i)=>i)
  if(replay&&n!==42)for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- root.innerHTML='<div id="picture" role="img" aria-label="'+x.title+'"></div><div id="path"></div><p>'+question+'</p>'+(n===8?'<input aria-label="Sun position" type="range" min="0" max="4" value="1">':'')+'<small>Tap a piece or drag it into the picture</small><div class="controls">'+order.map(i=>'<button data-m="'+i+'">'+(age<=7?icon9(n,i,options[i]):'')+(n===13&&age<7&&i<2?'<span class="sr9">'+(i?'Elephant and fish':'Two elephants')+'</span>':options[i])+'</button>').join('')+'</div><p id="hint" role="status"></p><div id="reward"><button id="clue">Show clue</button> <button id="read">Read to me</button></div>'
+ root.innerHTML='<div id="picture" role="img" aria-label="'+x.title+'"></div><div id="path"></div><p>'+question+'</p>'+(n===8?'<input aria-label="Sun position" type="range" min="0" max="4" value="1">':'')+'<small>Tap a piece or drag it into the picture</small><div class="controls">'+order.map(i=>'<button data-m="'+i+'">'+(age<=7?sign14(n,i,options[i])||badge14(n,i,options[i])||icon9(n,i,options[i]):'')+(n===13&&age<7&&i<2?'<span class="sr9">'+(i?'Elephant and fish':'Two elephants')+'</span>':options[i])+'</button>').join('')+'</div><p id="hint" role="status"></p><div id="reward"><button id="clue">Show clue</button> <button id="read">Read to me</button></div>'
  const targets=n===51&&!(age<7)?null:hit8[n]
  const message=root.querySelector('.controls').previousElementSibling
  message.textContent=n===8?'Slide the Sun, then mark the shadow.':n===51&&!targets?'Tap a choice or drag it to the strings.':targets?'Tap the picture or use the buttons below.':'Drag a piece to the glowing star, or tap a button.'
@@ -90,10 +90,10 @@ export function play(root,x,finish,replay,age,owner){
  }catch{}
  function remember(){try{sessionStorage.setItem(key,JSON.stringify({k,v,w:wrong,h:helped,m:misses}))}catch{}}
  root.dataset.world=x.world;const guide=mentor12(root,x)
- const explain=()=>guide.name+' · '+response(n,k,v,options,seq)
+ const explain=()=>guide.name+' · '+(ganita14(n,k,v,options)||response(n,k,v,options,seq))
 
  const draw=()=>{
- root.querySelector('#picture').innerHTML=shell((wrong&&experiment9(n,k,v,options)||model(n,k,wrong&&![1,2,6,7,8,50].includes(n)?-1:v,seq.length))+(wrong?focus12(x.world,n,k,v,seq):marker8(n,k,seq)))
+ root.querySelector('#picture').innerHTML=shell((wrong&&(experiment9(n,k,v,options)||consequence14(n,k,v,options,seq))||model(n,k,wrong&&![1,2,6,7,8,50].includes(n)?-1:v,seq.length))+(wrong?focus12(x.world,n,k,v,seq):marker8(n,k,seq)))
  const scene=root.querySelector('#picture')
  scene.setAttribute('aria-label',x.title+' · '+k+' of '+seq.length)
  scene.classList.toggle('misstep',wrong)
@@ -116,8 +116,8 @@ export function play(root,x,finish,replay,age,owner){
  
  root.querySelector('#path').innerHTML=seq.slice(0,k).map(i=>'<span class="rune">'+(n===8?({0:'Morning',2:'Noon',4:'Afternoon'})[i]:options[i])+'</span>').join(' › ')
  }
- const say=root.querySelector('#read')
- if(window.speechSynthesis)say.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(hint.textContent||question+' '+order.map(i=>options[i]).join('. '));u.lang='en-IN';u.rate=.9;speechSynthesis.speak(u)}
+ const soundMove=tone14(root,n,age<7);const say=root.querySelector('#read')
+ if(window.speechSynthesis)say.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(hint.textContent&&!/^✦/.test(hint.textContent)?hint.textContent:question+' '+order.map(i=>options[i]).join('. '));u.lang='en-IN';u.rate=.9;speechSynthesis.speak(u)}
  else say.remove()
  const hint=root.querySelector('#hint'),slider=root.querySelector('input')
  if(slider)slider.value=v;if(wrong)hint.textContent=explain();if(slider)slider.oninput=()=>{wrong=false;v=+slider.value;slider.setAttribute('aria-valuetext',['Morning · long','Late morning','Noon · shortest','Early afternoon','Afternoon · long'][v]);draw()}
@@ -182,7 +182,7 @@ hint.textContent=n===8?'Slide to '+['the left edge','','the middle','','the righ
  async function move(){
  if(busy)return
  v=slider?+slider.value:+b.dataset.m
- const hit=v===seq[k];root.querySelectorAll('.guide9').forEach(el=>el.classList.remove('guide9'))
+ soundMove(v);const hit=v===seq[k];root.querySelectorAll('.guide9').forEach(el=>el.classList.remove('guide9'))
  wrong=!hit;if(hit){k++;guide.update('Show clue');root.querySelector('.guide9')?.classList.remove('guide9')}else misses++;if(k<seq.length)remember()
  draw()
  hint.textContent=hit?'✦ '+k+' of '+seq.length:(n===6?'Another diya lit up. Compare the two angles.':n===8?'Notice the shadow length. Move the Sun again.':'Try a different move. Your earlier discoveries are safe.')
@@ -201,6 +201,7 @@ hint.textContent=n===8?'Slide to '+['the left edge','','the middle','','the righ
  root.querySelector('#reward h2').after(message12)
  const painting=subject10(n)
  if(small12()&&painting!=null)root.querySelector('#reward h2').insertAdjacentHTML('afterend','<svg aria-hidden="true" width="148" height="148" viewBox="0 0 200 200">'+(painting<0?J:F)(painting<0?-painting-1:painting,100,100,198)+'</svg>')
+ if(window.speechSynthesis){say.textContent='Read the discovery';say.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(why+(x.gift?' '+x.gift:''));u.lang='en-IN';speechSynthesis.speak(u)};root.querySelector('#reward').append(say)}
  const won=root.querySelector('#reward h2');won.tabIndex=-1;won.focus({preventScroll:true})
  root.querySelector('#reward').scrollIntoView({block:'nearest'})
  }
@@ -402,7 +403,7 @@ case 85:return rect(41,183,411,59,'#884b29')+on(1,cloud(161,65)+rain(165,94,7)+g
 case 86:return cloud(129,82)+rain(118,105)+peak(371,229)+on(1,G(142,160,P('M-69 0Q0 -98 69 0Z',rose)+L(0,0,0,63)))+on(2,P('M310 149L335 118L363 145L393 119L423 152L401 218H330Z',jade))
 case 87:return book(266,151,k?'Today':'?',done?'30 years':'?')+on(1,rays(166,79))+on(2,cloud(356,78))
 case 88:return rect(50+k*37,194,142,55,sea)+rect(335-k*37,194,142,55,jade)+on(2,peak(263,199,152))
-case 89:return L(62,238,460,238)+A(Math.ceil(k/2),i=>rect(84,175-i*63,350,57,k>2*i+1?'#635481':rose))+on(1,peak(263,174-63*(k>2),73))
+case 89:return L(62,238,460,238)+A(Math.ceil(k/2),i=>rect(84,175-i*63,350,57,k>2*i+1?'#635481':rose))
 case 90:return peak(256,228,182)+on(1,rect(108,80,299,154,'#614363'))+on(2,rect(174,122,153,115)+A(3,i=>L(149+105*i,117,149+105*i,233,'#dfaa6b',10)))
 case 91:return peak(275,241,151)+bird(step(89,146,377,452),step(162,61,60,184),cream)
 case 92:return book(259,153,k?'Old record':'?',done?'No sighting':'?')+bird(161,79,cream)
@@ -619,7 +620,7 @@ case 2:{let d=[5,4,2][v]||2;return note(274,46,'3,748 ✦')+A(d,i=>G(274+(i-(d-1
 case 34:return '<g opacity=".87">'+study11(17,169,141,279)+study11(18,356,141,279)+'</g>'+T(132,146,'12')+T(403,146,'18')+A(k,i=>note(268,91+i*54,['2','3','6'][i]))+on(3,T(269,272,'0 = 6 × 0'))
 
 case 94:return L(81,154,451,154,cream,14)+A(4,i=>G(133+i*86,154,L(0,-88,0,88,'#ffba6b',16)+on(i+1,L(-41,0,41,0,jade,18)+(i%2?L(0,-20,0,20,'#ffba6b',16):''))))
-case 95:return A(2,i=>G(91,91+113*i,study11(59,172,0,363)+L(0,0,345,0)+A((i?2:3)+1,j=>L(j*(i?172:115),-24,j*(i?172:115),24,cream,6))+on(i+1,T(171,53,i?'2 × 15 cm':'3 × 10 cm'))))
+case 95:return A(2,i=>G(91,78+122*i,study11(59,172,0,363)+L(0,0,345,0)+A((i?2:3)+1,j=>L(j*(i?172:115),-24,j*(i?172:115),24,cream,6))+on(i+1,T(171,68,i?'2 × 15 cm':'3 × 10 cm'))))
 case 99:return G(172,231,L(0,0,0,-138,jade,6)+A(7,i=>G(0,-17*i,'<g transform="rotate('+(i%2?-53:53)+')">'+L(0,0,0,-60,jade)+A(5,j=>arc((j%2?1:-1)*7,-12*j,9,14,jade))+'</g>')))+on(1,O(361,141,58))+on(2,L(361,81,361,202,ink,9)+A(4,i=>arc(361,141,14+i*10,55,'none','#956323'))+T(361,241,'Dry fruit'))
 case 100:return L(132,245,375,55,jade,9)+on(1,arc(251,152,146,112))+on(2,A(6,i=>frond(155+38*i,226-i*30,-32)+frond(155+38*i,226-i*30,116)))
 case 101:return pot(259,214)+tulsi9(259,183,k)+on(2,arc(259,45,29,43))
@@ -689,7 +690,7 @@ case 50:return A(2,i=>G(148+227*i,147,rect(-98,72,196,22,i?sea:'#a9534d')+T(0,12
 
 }}
 
-const materials9=inside=>Array.from(new Set(Array.from(inside.matchAll(/url\(#inlay(\d)([a-fA-F0-9]{6})\)/g),m=>m[1]+m[2]))).map(key=>{let i=+key[0];if(i<4)return '<pattern id="inlay'+key+'" width="1" height="1" viewBox="'+(35+[3,1,0,2][i]*313.5)+' 36 243 243" preserveAspectRatio="xMidYMid slice"><image href="folio4.webp" width="1254" height="1254"/><rect width="1254" height="1254" fill="#'+key.slice(1)+'" opacity=".48"/></pattern>';return '<pattern id="inlay'+key+'" width="1" height="1" viewBox="'+(71+i%4*313.5)+' '+(i<4?389:700)+' 169 164" preserveAspectRatio="xMidYMid slice"><image href="paint4.webp" width="1254" height="1254"/><rect width="1254" height="1254" fill="#'+key.slice(1)+'" opacity=".56"/></pattern>'}).join('')
+const materials9=inside=>Array.from(new Set(Array.from(inside.matchAll(/url\(#inlay(\d)([a-fA-F0-9]{6})\)/g),m=>m[1]+m[2]))).map(key=>{let i=+key[0];if(i<4)return '<pattern id="inlay'+key+'" width="1" height="1" viewBox="'+(35+[3,1,0,2][i]*313.5)+' 36 243 243" preserveAspectRatio="xMidYMid slice"><image href="art/inlay-'+i+'.webp" x="'+Math.floor(35+[3,1,0,2][i]*313.5)+'" y="36" width="244" height="243"/><rect width="1254" height="1254" fill="#'+key.slice(1)+'" opacity=".48"/></pattern>';return '<pattern id="inlay'+key+'" width="1" height="1" viewBox="'+(71+i%4*313.5)+' '+(i<4?389:700)+' 169 164" preserveAspectRatio="xMidYMid slice"><image href="art/inlay-'+i+'.webp" x="'+Math.floor(71+i%4*313.5)+'" y="700" width="170" height="164"/><rect width="1254" height="1254" fill="#'+key.slice(1)+'" opacity=".56"/></pattern>'}).join('')
 function enamel9(c){
  if(/^#[a-f0-9]{8}$/i.test(c))return c
  if(c==='url(#current11)'||c==='url(#earth11)')return c
@@ -732,14 +733,14 @@ case 135:return J(26,182,144,238)+on(1,L(74,85,74,251))+on(2,J(95,379,145,166))
 const boxes10=[[1, 1, 311, 311], [314, 1, 312, 311], [628, 1, 311, 311], [941, 1, 312, 311], [1, 314, 311, 312], [314, 314, 312, 312], [628, 314, 311, 312], [941, 314, 312, 312], [1, 628, 311, 311], [314, 628, 312, 311], [628, 628, 311, 311], [941, 628, 312, 311], [1, 941, 311, 312], [314, 941, 312, 312], [628, 941, 311, 312], [941, 941, 312, 312], [1, 1, 310, 311], [313, 1, 313, 311], [628, 1, 311, 311], [941, 1, 312, 311], [1, 314, 311, 307], [314, 314, 312, 307], [628, 314, 311, 307], [941, 314, 312, 307], [1, 623, 311, 316], [314, 623, 312, 316], [628, 623, 311, 316], [941, 623, 312, 316], [1, 941, 311, 312], [314, 941, 312, 312], [628, 941, 311, 312], [941, 941, 312, 312], [1, 1, 311, 311], [314, 1, 312, 311], [628, 1, 311, 311], [941, 1, 312, 311], [1, 314, 311, 312], [314, 314, 312, 312], [628, 314, 311, 312], [941, 314, 312, 312], [1, 628, 311, 311], [314, 628, 312, 311], [628, 628, 311, 311], [941, 628, 312, 311], [1, 941, 311, 312], [314, 941, 312, 312], [628, 941, 311, 312], [941, 941, 312, 312], [1, 1, 311, 311], [314, 1, 312, 311], [628, 1, 311, 311], [941, 1, 312, 311], [1, 314, 311, 312], [314, 314, 312, 312], [628, 314, 311, 312], [941, 314, 312, 312], [1, 628, 311, 303], [314, 628, 312, 303], [628, 628, 311, 303], [941, 628, 312, 303], [1, 933, 311, 320], [314, 933, 312, 320], [628, 933, 311, 320], [941, 933, 312, 320], [1, 1, 311, 311], [314, 1, 312, 311], [628, 1, 311, 311], [941, 1, 312, 311], [1, 314, 311, 287], [314, 314, 312, 287], [628, 314, 311, 287], [941, 314, 312, 287], [1, 603, 311, 303], [314, 603, 312, 303], [628, 603, 311, 303], [941, 603, 312, 303], [1, 908, 311, 345], [314, 908, 312, 345], [628, 908, 311, 345], [941, 908, 312, 345], [1, 1, 282, 292], [532, 1, 207, 292], [740, 1, 223, 292], [966, 1, 286, 292], [1, 299, 311, 303], [314, 299, 312, 303], [628, 299, 311, 303], [941, 299, 312, 303], [1, 604, 320, 297], [323, 604, 304, 297], [629, 604, 311, 297], [942, 604, 311, 297], [1, 903, 311, 350], [314, 903, 272, 350], [588, 903, 327, 350], [917, 903, 336, 350], [1, 1, 311, 311], [314, 1, 312, 311], [628, 1, 311, 311], [941, 1, 312, 311], [1, 314, 311, 312], [314, 314, 312, 312], [628, 314, 311, 312], [941, 314, 312, 312], [1, 628, 311, 311], [314, 628, 312, 311], [628, 628, 311, 311], [941, 628, 312, 311], [1, 941, 311, 312], [314, 941, 312, 312], [628, 941, 311, 312], [941, 941, 312, 312], [1, 1, 625, 625], [628, 1, 625, 625], [1, 628, 625, 625], [628, 628, 625, 625]]
 function F(n,x,y,size){
  const box=boxes10[n],unit=size/Math.max(box[2],box[3]),w=unit*box[2],h=unit*box[3]
- return '<svg x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+boxes10[n].join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="folio'+Math.floor(n/16)+'.webp" width="1254" height="1254"/></svg>'
+ return '<svg x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+boxes10[n].join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="art/folio'+Math.floor(n/16)+'-'+n%16+'.webp" x="'+Math.floor(box[0])+'" y="'+Math.floor(box[1])+'" width="'+(Math.ceil(box[0]+box[2])-Math.floor(box[0]))+'" height="'+(Math.ceil(box[1]+box[3])-Math.floor(box[1]))+'"/></svg>'
 }
 // The paired scene keeps the interactive geometry and its drag coordinates in register.
 const subjects10={8:85,9:86,14:58,15:59,16:60,21:-47,22:-63,24:-37,33:76,35:77,41:103,44:107,46:-63,49:100,52:9,54:8,55:87,58:97,61:106,68:-57,76:-2,77:108,85:-26,86:18,87:38,89:111,94:-48,95:75,102:-84,110:-57,116:63,117:106,119:110,120:-26,122:93,124:91,187:81,189:82,191:84,193:83,194:85,195:86,196:86,197:42,198:87,199:93,201:89,202:78,204:90,205:91,206:90,207:92,208:93,209:94,210:95,211:95}
-function subject10(n){return n>=128&&n<=184?n-128:subjects10[n]}
+function subject10(n){if([46,87,110].includes(n))return null;return n>=128&&n<=184?n-128:subjects10[n]}
 const small12=()=>typeof matchMedia==='function'&&matchMedia('(max-width:519px)').matches
 function model(n,k,v,m){
- const id=subject10(n)
+ const fresh=revise14(n,k,m);if(fresh)return fresh;const id=subject10(n)
  const body=diagram10(n,k,v,m)
  if(id==null||small12())return body
  const hero=id<0?J:F
@@ -765,7 +766,7 @@ function diagram10(n,k,v,m){
  case 79:return study11(6,244,143,263)+water([211,146,227][k]||193)
  case 80:return study11(6,221,137,249)+on(1,water(207))+on(2,arc(219,190,102,39))+on(3,J(28,414,152,133))
  case 81:return F(109,253,145,304)+boat(146+61*k,163)+on(1,arc(251,149,137,89))
- case 90:return k===0?J(60,246,142,268):F(111,246,131,252)+on(2,note(247,262,'Carved rock'))
+ case 90:return k===0?'<defs><pattern id="rock12" width="1" height="1" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><image href="art/rock.webp" width="400" height="240"/></pattern></defs>'+A(7,i=>'<path fill="url(#rock12)" d="M'+(96+i*46)+' '+(70+i*37%23)+'l23-12 23 12V240H'+(96+i*46)+'Z"/><path fill-opacity=".5" d="M'+(96+i*46)+' '+(70+i*37%23)+'l23-12 23 12V240H'+(96+i*46)+'Z" fill="'+['#565166','#48445a','#615b70'][i%3]+'" stroke="#8c8599" stroke-width="2"/>'):F(111,246,131,252)+on(2,note(247,262,'Carved rock'))
  case 108:return tree(399,174,.79)+study11(29,398,178,144)+on(1,L(61,242,262,242,cream,11))+on(2,L(262,242,460,242,cream,11))+study11(28,91+88*k,177,124)
  }
 
@@ -786,7 +787,7 @@ function diagram10(n,k,v,m){
 function study11(n,x,y,size){
  const space=n>=32&&n<36,i=space?n-32:n%16,cols=space?2:4,unit=1254/cols
  const box=n>=52?[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,310],[314,628,312,310],[628,628,311,310],[941,628,312,310],[1,940,311,313],[314,940,312,313],[628,940,311,313],[941,940,312,313]][n-52]:n>=36?[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,311],[314,628,312,311],[628,628,311,311],[941,628,312,311],[1,941,311,312],[314,941,312,312],[628,941,311,312],[941,941,312,312]][n-36]:space?[i%cols*unit+2,Math.floor(i/cols)*unit+2,unit-4,unit-4]:[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,295],[314,314,311,295],[627,314,312,295],[941,314,312,295],[1,611,311,300],[314,611,312,300],[628,611,311,300],[941,611,312,300],[1,913,311,340],[314,913,312,340],[628,913,311,340],[941,913,312,340],[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,284],[314,628,312,284],[628,628,311,284],[941,628,312,284],[1,914,311,339],[314,914,312,339],[628,914,311,339],[941,914,312,339]][n],u=size/Math.max(box[2],box[3]),w=u*box[2],h=u*box[3]
- return '<svg class="jewel" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="'+(n>=52?'study3':n>=36?'study2':space?'space11':'study'+Math.floor(n/16))+'.webp" width="1254" height="1254"/></svg>'
+ return '<svg class="jewel" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="art/study-'+n+'.webp" x="'+Math.floor(box[0])+'" y="'+Math.floor(box[1])+'" width="'+(Math.ceil(box[0]+box[2])-Math.floor(box[0]))+'" height="'+(Math.ceil(box[1]+box[3])-Math.floor(box[1]))+'"/></svg>'
 }
 
 const guides12={
@@ -811,8 +812,118 @@ function focus12(world,n,k,v,seq){
 function mentor12(root,x){
  const [name,id]=guides12[x.world]
  const clue=root.querySelector('#clue')
- const face='<span aria-hidden="true" class="face12" style="background-image:url('+(id?'sutra-'+id+'.png':'aryabhata.webp')+')"></span>'
+ const face='<span aria-hidden="true" class="face12" style="background-image:url('+(id?'art/face-'+id:'art/face-aryabhata')+'.webp'+')"></span>'
  function update(text){clue.innerHTML=face+'<span>'+name+' · '+text+'</span>'}
  update('Show clue')
  return {name,face,update}
+}
+function plate14(id,x,y,w){
+ return '<image href="art/ka14-ico'+id+'.webp" filter="url(#cutout)" x="'+(x-w/2)+'" y="'+(y-w/2)+'" width="'+w+'" height="'+w+'"/>'
+}
+function revise14(n,k,m){
+ const done=k===m,p=plate14
+ switch(n){
+ case 23:return p(k?11:7,266,133,222)+(done?T(268,279,'Seeds inside the pod'):'')
+ case 46:return p(1,258,140,252)+(k?water(210):'')+(done?A(6,i=>L(154+i*43,212,154+i*43,173-i%2*13,jade,7)):'')
+ case 64:return tree(79,222,.75)+water(226)+(k?study11(8,284,158,175):'')+p(3,143+117*k,153,145)
+ case 87:return book(266,149,k?'Today':'?',done?'30 years':'?')+(k?rays(69,83):'')+(done?cloud(493,72):'')
+ case 92:return book(264,126,'Then','Today')+J(14,184,170,68)+(k?arc(184,170,44,43):'')+(done?T(350,256,'No sighting'):'')
+ case 100:return k?p(done?10:9,256,145,235):p(9,183,148,181)+p(25,368,148,115)
+ case 103:return done?p(34,246,144,220):A(2,j=>G(144+j*222,173,study11(43,0,14,130)+A(j?10:3,i=>p(36,-42+i%4*29,-48-Math.floor(i/4)*26,30))+(k&&!j?arc(0,0,90,96):'')))
+ case 110:return A(3,i=>p(4,107+i*(k?135:160),done?105:211,96))+G(60,done?54:160,A(10,i=>L(i*43,0,i*43,84,cream,2))+A(5,i=>L(0,i*21,387,i*21,cream,2)))
+ case 115:return p(done?12:8,256,141,k?232:166)+(k===1?T(256,274,'Inner bark'):'')
+ case 126:return water(220)+croc9(138+70*k,206)+(done?p(5,400,110,207):tree(422,198,.83)+monkey9(138+70*k,150,'#9b4e1d'))
+ case 137:return p(2,166,done?98:171,190)+(k?paper(362,153,'Data'):'')
+ case 185:return k?p(18,220,142,189)+F(83,401,139,149)+(done?T(220,267,'1'):''):p(6,254,148,270)
+ }
+}
+const tiles14={9:[16,50,17],10:[69,18,18],11:[19,15,20],12:[21,23,22],14:[76,24,26],15:[14,25,76],17:[27,18,18],21:[28,76,29],23:[11,7,31],38:[32,33],39:[36,35],41:[37,38,38],43:[40,41,39],44:[43,39,40],46:[1,55,48,50],47:[6,43,42],63:[47,10,43],64:[49,3,50],65:[47,55,44],66:[43,45,19],67:[46,18,64],68:[66,47,6],70:[32,50,51],71:[40,54,44],76:[74,48,74],78:[50,50,51],96:[60,29,13],97:[6,6,42],98:[41,41,12],99:[59,41,8],100:[72,41,9],101:[71,41,7],102:[55,62],103:[34,36],104:[63,50,54],105:[60,61,61],107:[56,43,57],108:[47,25,55],110:[4,4,26],125:[76,9,26],126:[5,9,50],128:[66,66,13],129:[65,64,78],130:[28,75,72],131:[76,79,53],132:[66,76,77],185:[6,42,18],186:[68,66,68],189:[66,18,64],190:[74,60,61],192:[67,26],193:[78,78,77]}
+function badge14(n,i,text){
+ const id=tiles14[n]?.[i]
+ if(id==null)return ''
+ const count=n===17&&!i?4:1
+ return '<svg class="sigil" viewBox="0 0 72 54" aria-hidden="true">'+A(count,j=>plate14(id,count===1?36:11+j*16,27,count===1?51:17))+'</svg>'
+}
+function tone14(root,n,young){
+ const sets={20:[294,330,262],51:young?[392,262]:[196,330,392],191:[392,330,196],203:[370,277],205:[880,440,330]}
+ let ctx
+ if(!sets[n]||!window.AudioContext)return ()=>{}
+ const btn=document.createElement('button')
+ btn.type='button';btn.textContent='Notes off';btn.setAttribute('aria-pressed','false')
+ root.querySelector('#read').before(btn)
+ btn.onclick=()=>{if(ctx){ctx.close();ctx=null}else{ctx=new AudioContext();ctx.resume()}btn.textContent=ctx?'Notes on':'Notes off';btn.setAttribute('aria-pressed',String(!!ctx))}
+ addEventListener('pagehide',()=>{ctx?.close();ctx=null},{once:true})
+ return i=>{if(!ctx||document.hidden)return
+ const o=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime
+ o.frequency.value=sets[n][i];g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.055,now+.024);g.gain.exponentialRampToValueAtTime(.0001,now+.52)
+ o.connect(g).connect(ctx.destination);o.start(now);o.stop(now+.55)}
+}
+function consequence14(n,k,v,o,seq){
+ const p=plate14,stage=(body)=>'<g class="attempt14">'+body+'</g>',star=(x,y)=>p(13,x,y,60)
+ const pick=(id,x=260,y=142)=>p(id,x,y,148)
+ switch(n){
+ case 1:return stage(T(255,70,(47+k)+' + '+o[v]+' = '+(47+k+Number(o[v])))+L(84,154,423,154+10*(47+k+Number(o[v])-100))+star(120,118)+star(388,118+10*(47+k+Number(o[v])-100)))
+ case 2:return stage(T(260,90,'3748 ÷ '+o[v])+T(260,208,3748%+o[v]+' left over')+A(3748%+o[v],i=>star(182+78*i,142)))
+ case 4:return stage(A(k?10:0,i=>p(13,87+85*(i%5),73+70*Math.floor(i/5),65))+T(257,235,(k?80:0)+' '+o[v]))
+ case 5:return stage(A(k+1,i=>p((i===k?v:seq[i])?60:50,103+146*i,140,119))+T(257,251,'Check the sample order'))
+ case 9:return stage(p(16,137,140,154)+(v===2?p(17,353,126,151):'')+p(53,370,227,64))
+ case 10:return stage(p(48,278,177,234)+p(18,115,k?157:70,v===1?62:99)+L(130,k?169:96,350,225,cream,5))
+ case 11:case 12:return stage(A(k+1,i=>p(tiles14[n][i===k?v:seq[i]],104+150*i,144,133))+T(249,254,n===12?'Who eats what?':'Which visitor feeds here?'))
+ case 13:return stage(p(3,134,130,137)+p(v===1?53:3,338,130,137)+T(248,243,'What can we prove?'))
+ case 14:return stage(p(55,201,143,172)+p(v===0?76:26,395,136,100)+T(228,262,k?'Who can hear it?':'No marks remain'))
+ case 15:return stage(p(25,246,150,201)+T(405,98,'?'))
+ case 16:return stage(A(3,i=>p(78,103+145*i,158,75+(v===2?i:2-i)*37))+T(231,260,'Compare the stone'))
+ case 17:return stage(A(16,i=>p(18,102+i%8*48,88+Math.floor(i/8)*78,i<4*k?46:24))+T(267,245,k*4+' beats'))
+ case 19:return stage(A(12,i=>p(13,270+104*Math.sin(i*Math.PI/6),143-104*Math.cos(i*Math.PI/6),i===+o[v]-1?65:26))+T(270,158,o[v]))
+ case 20:return stage(A(k+1,i=>{let j=i===k?v:seq[i];return R([9,11,8][j],105+i*151,190-[1,2,0][j]*53,109)}))
+ case 21:return stage(p(28,163,141,155)+(v===0?p(42,183,146,168):p(29,380,142,136)))
+ case 22:return stage(p(51,261,143,201)+T(124,68,k?'1':'?')+T(405,68,'?'))
+ case 23:return stage(p(7,171,145,174)+p(v===2?31:7,373,143,110))
+ case 24:return stage(p(76,253,140,197)+(k?rays(144,91):'')+T(379,161,'?'))
+ case 64:return stage(p(3,122,159,152)+p(49,275,145,140)+p(50,426,164,134))
+ case 103:return stage(p(34,251,129,217)+A(v===2?15:3,i=>O(174+i%5*37,103+Math.floor(i/5)*28,8,ink)))
+ }
+ const later=seq.slice(k+1).includes(v)
+ const current=model(n,k,v,seq.length)
+ if(n>=25&&n<=37)return current+G(436,65,'<g class="rebound14">'+study11(52,0,0,96)+T(0,5,o[v])+'</g>')
+ const token=tiles14[n]?.[v]
+ const where=point8(n,k)||[251,140],x=where[0]<260?407:112
+ return current+G(x,155,'<g class="rebound14">'+(token!=null?p(token,0,0,97):study11(52,0,0,85))+T(0,63,later?'Later':seq.slice(0,k).includes(v)?'Already used':'Try again')+'</g>')
+}
+function sign14(n,i,t){
+ const art=(id,w=47)=>plate14(id,36,26,w)
+ const glyph=(s)=>'<text x="36" y="35" fill="#ffedba" font-size="23" text-anchor="middle">'+s+'</text>'
+ const mark=(s)=>'<svg class="sigil" viewBox="0 0 72 54" aria-hidden="true">'+s+'</svg>'
+ if(n===13&&t.includes('🐘'))return mark(plate14(3,18,27,34)+plate14(i===0?3:53,54,27,34))
+ if(n===13&&t==='?')return mark(glyph('?'))
+ if(n===19)return mark(A(+t,j=>plate14(83,36+21*Math.sin(j*Math.PI/6),27-21*Math.cos(j*Math.PI/6),10)))
+ if(n===22)return mark((i!==2?plate14(76,i?36:19,26,34):'')+(i!==1?plate14(76,i?36:53,26,34):'')+glyph(['','1','2'][i]))
+ if(n===42||n===106)return mark(glyph((n===42?['‹ 7','= 7','› 7']:['= 7','‹ 7','› 7'])[i]))
+ if(n===77)return mark(plate14(48,34,34,36)+glyph(['→','↓','↗'][i]))
+ if(n===95)return mark(A([2,3,4][i],j=>plate14(13,12+16*j,26,16)))
+ if(n===191)return mark(glyph(['↗','∿∿∿','↘'][i]))
+ if(n===10)return mark(art([69,18,18][i],i===1?28:48)+(i===2?glyph('↓'):''))
+ if(n===97)return mark(art(i===2?42:6)+(i===2?'':glyph(i?'←':'→')))
+ if(n===17&&i)return mark(plate14(18,i===1?14:56,26,29)+glyph(i===1?'1':'16'))
+ const mapping={13:[84,79,76],16:[85,86,87],24:[79,89,64],40:[60,88,89],73:[37,89,91],74:[88,91,37],109:[58,92,93],127:[99,76,26],187:[94,95,92],188:[96,97,98],23:[11,7,31],100:[72,41,9]}
+ if(mapping[n])return mark(art(mapping[n][i]))
+ return ''
+}
+function ganita14(n,k,v,options){
+ const x=options[v],num=Number(x.replace('−','-').replace(',',''))
+ switch(n){
+ case 25:return k?'A group contains 97 stars. Removing '+Math.abs(num)+' changes 9,700 to '+(9700+num)+'. Subtract one whole group.':'First find 100 groups of 97. Move every digit two places left.'
+ case 26:return k?'49 groups is one group fewer than 50. A whole group has 12.':'Five groups of 12 make 60. Ten times that is 50 groups.'
+ case 27:return k===0?'Start with the whole 100 by 100 square.':k===1?'Two strips are each 2 × 100. Remove both before fixing the corner.':'The overlapping 2 × 2 corner came off twice. Put it back once.'
+ case 28:return k?'A square five units wide has five rows of five, not just one row.':'The large rectangle has 20 rows of 30.'
+ case 29:return k?'45 counts beads. Each remaining group needs nine of them.':'Take 90 beads first. How many groups of nine fit in 90?'
+ case 30:return k?'Four rows need twice as many as two rows. Double 46.':'The 1 in 14 stands for one ten. Multiply 23 by ten.'
+ case 31:return k?'The bill shows 312. Compare its tens digit with the sum.':'Add 30 and 90 first. Carry the extra hundred into the total.'
+ case 32:return k?'Try subtracting '+x+' from 7. The gap must be four.':'Take away the extra four, share the remaining six equally, then give the extra four back.'
+ case 33:return 'The same jug split into five has bigger pieces than a jug split into six. Count the six marks.'
+ case 34:return 12%num||18%num?'Grouping by '+num+' leaves '+12%num+' from 12 and '+18%num+' from 18. Both groups must divide evenly.':'That divides both. Look for the next unused factor in rising order.'
+ case 35:return k?'The six red tiles stay put. How many of the 15 are left?':'Five counts the parts. Each part needs three tiles. Red gets two parts.'
+ case 36:return 'Pair '+x+' with '+12/num+'. Their sum is '+(num+12/num)+'. Check for seven and place the smaller first.'
+ case 37:return k?'Three is a length. The corner has three rows of three.':'Six strips must go on two sides equally. How many on each?'
+ }
 }

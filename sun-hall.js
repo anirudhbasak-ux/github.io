@@ -16,8 +16,8 @@ function save(){
  el('save').textContent='Session only. Keep this page open. Previous saves have been left alone.'
 }
 const button=(act,text,attr='')=>'<button data-op="'+act+'" '+attr+'>'+text+'</button>';
-const elephant='bindu-sun.webp'
-const priya='<span class="face"><img class="guide" src="sutra-1a7f6b5564.png" alt="Priya"></span>'
+const elephant='art/calf-0.webp'
+const priya='<span class="face"><img class="guide" src="art/guide-1a7f6b5564.webp" alt="Priya"></span>'
 const colors=['#ff626a','#ff9e41','#ffdf65','#65ffc2','#52dfff','#818cff','#ce8aff']
 const titles=['A stolen sunrise','Follow the spark','The moon door','The rainbow peacock']
 const proof=['The prism spread white sunlight into colours. A spark escaped into the hall!','You turned the mirror and the light changed direction. Bindu caught the spark!','The reflections brought the spark to the lock. Something stirs behind the door…','The closer the puppet moves to the point lamp, the taller its shadow grows. The prism colours the light around it. You woke the peacock!']
@@ -107,7 +107,7 @@ function scene(){
 }
 function clearBoard(){
  drag=null;art.className='';art.innerHTML='';art.setAttribute('role','img')
- art.style.setProperty('--scene','url(worlds.webp)');art.style.setProperty('--scale','201.5%');art.style.setProperty('--x','0%');art.style.setProperty('--y','0%')
+ art.style.setProperty('--scene','url(art/worlds-0.webp)');art.style.setProperty('--scale','100.75%');art.style.setProperty('--x','0%');art.style.setProperty('--y','0%')
  art.setAttribute('aria-label','The palace of sunlight')
 }
 function enter(){
@@ -139,7 +139,7 @@ function draw(scroll=false){
   play.innerHTML=panel+bookLink(4);Mira.end(path,art,play)
   if(path.n<6&&!path.earned[2]){
    const note=document.createElement('details')
-   note.className='ink';note.innerHTML='<summary>Shine your Prism on Mira’s map</summary><p><span aria-hidden="true" style="display:block;margin:6px auto;width:92px;height:92px;background:url(gems1.webp) left top/400% auto;mix-blend-mode:screen"></span>A golden leaf catches the light. Invisible ink glows blue. Tiny hoofprints lead to a thirsty fawn in <a href="prakriti.html?trail='+t+'">Prakriti →</a></p>'
+   note.className='ink';note.innerHTML='<summary>Shine your Prism on Mira’s map</summary><p><span aria-hidden="true" style="display:block;margin:6px auto;width:92px;height:92px;background:url(art/gems1-0.webp) center/100% auto;mix-blend-mode:screen"></span>A golden leaf catches the light. Invisible ink glows blue. Tiny hoofprints lead to a thirsty fawn in <a href="prakriti.html?trail='+t+'">Prakriti →</a></p>'
    play.appendChild(note)
   }
   return
@@ -169,7 +169,7 @@ function change(op){
  if(op==='feather'){
  const svg=art.querySelector('svg');if(!svg)return
  svg.querySelector('.wing')?.remove()
- svg.insertAdjacentHTML('beforeend','<g class="wing"><svg x="223" y="128" width="126" height="126" viewBox="627 314 313 313" overflow="hidden"><image href="gems0.webp" width="1254" height="1254"/></svg>'+fan(317,174,598,98)+'</g>')
+ svg.insertAdjacentHTML('beforeend','<g class="wing"><svg x="223" y="128" width="126" height="126" viewBox="627 314 313 313" overflow="hidden"><image href="art/gems0-6.webp" x="627" y="313" width="314" height="314"/></svg>'+fan(317,174,598,98)+'</g>')
  el('response').textContent=scene().hint;return
  }
  const n=Number(op.slice(-1))

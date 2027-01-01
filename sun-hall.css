@@ -27,10 +27,10 @@ body[data-world] #art.phase3.completed:before{background:linear-gradient(90deg,#
 .ink summary{color:#ffdc93;cursor:pointer;padding:1em 0}
 .ink p{color:#98eeff}
 .puppet{pointer-events:none}
-#art .calf{width:23%;aspect-ratio:620/579;background-image:url(bindu-sun.webp);background-repeat:no-repeat;background-size:202.26% 216.58%;background-position:0% 0%}
-#art .pose1{background-position:100% 0%}
-#art .pose2{background-position:0% 92%}
-#art .pose3{background-position:100% 87%}
+#art .calf{width:23%;aspect-ratio:620/579;background-image:url(art/calf-0.webp);background-repeat:no-repeat;background-size:101.13% 108.29%;background-position:0% 0%}
+#art .pose1{background-image:url(art/calf-1.webp);background-size:100% 100%}
+#art .pose2{background-image:url(art/calf-2.webp);background-size:100% 100%}
+#art .pose3{background-image:url(art/calf-won.webp);background-size:100% 100%}
 #art.phase0 .pose0{scale:-1 1}
 #art.phase3 .pose3{width:26%}
 #art .calf{transform-origin:50% 76%}

@@ -22,13 +22,13 @@ button[aria-pressed=true]{background:var(--cream);color:var(--night)}
 .doors{display:grid;grid-template-columns:repeat(6,1fr);gap:2vw;margin:40px 0}
 .door{font:clamp(21px,2vw,32px) Georgia}
 .door span{display:block;font:15px DM;margin-top:7px;color:#bfcdea}
-.door i{display:block;aspect-ratio:.81;border-radius:50% 50% 8px 8px;outline:1px solid var(--edge);outline-offset:5px;background:url(worlds.webp) 21% 0/390% 202%;margin-bottom:24px;transition:transform .25s}
+.door i{display:block;aspect-ratio:.81;border-radius:50% 50% 8px 8px;outline:1px solid var(--edge);outline-offset:5px;background:url(art/gate-vigyan.webp) center/cover;margin-bottom:24px;transition:transform .25s}
 .door:hover i{transform:translateY(-5px)}
-.door:first-child i{background:url(sky.webp) 17% 0/374% 202%}
-.door:nth-child(3) i{background-position:75% 0}
-.door:nth-child(4) i{background-position:14% 100%}
-.door:nth-child(5) i{background-position:78% 100%}
-.door:last-child i{background:url(tales.webp) 7% 0/760% 406%}
+.door:first-child i{background:url(art/gate-ganita.webp) center/cover}
+.door:nth-child(3) i{background:url(art/gate-prakriti.webp) center/cover}
+.door:nth-child(4) i{background:url(art/gate-itihas.webp) center/cover}
+.door:nth-child(5) i{background:url(art/gate-parampara.webp) center/cover}
+
 #parents{border-top:1px solid #ffffff20;background:radial-gradient(ellipse at bottom,#14214b,transparent 70%)}
 #parents a{display:inline-block;padding:12px;color:var(--gold)}
 @media(max-width:940px){.doors{grid-template-columns:repeat(3,1fr);gap:34px}.hero{display:block}.night{position:relative;aspect-ratio:1.5;inset:auto;mask-image:linear-gradient(transparent,#000 12%,#000 68%,transparent)}.copy{margin:-13% auto 0;padding:0 6%;width:auto;text-align:center}.copy p{margin:18px auto 26px}}
@@ -42,13 +42,14 @@ button[aria-pressed=true]{background:var(--cream);color:var(--night)}
 .tracing span{position:absolute;bottom:9%;left:38%;color:var(--gold)}
 .replay{border:0;margin-left:6px;padding:8px;font-size:15px}
 @media(max-width:940px){.tracing{top:0;width:100%;transform:none}.tracing span{bottom:17%}.hero.discover .copy{margin-top:0}}
-.door:last-child i{background:url(chest.webp) center/cover}
 
-.door i,.door:nth-child(n) i{background-size:374% auto}
-.door:last-child i{background:url(memory.webp) 16% 0/374% auto}
+
+
+.door:last-child i{background:url(art/gate-home.webp) center/cover}
 .hero.mysterious .night,.hero.discover .night{filter:none;background:radial-gradient(ellipse at 52% 24%,#12224de6 0%,#051336ba 37%,transparent 64%),url(bindu.webp) center/cover}
 .hero.discover .night{filter:brightness(.65)}
 
 .hero.mysterious .night:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 58%,ivory 0 2px,#ffbd4488 3px,transparent 12px),radial-gradient(circle at 40% 35%,ivory 0 3px,#ffbd4488 4px,transparent 16px),radial-gradient(circle at 55% 31%,ivory 0 2px,#ffbd4488 3px,transparent 12px),radial-gradient(circle at 61% 53%,ivory 0 2px,#ffbd4488 3px,transparent 12px),radial-gradient(circle at 75% 36%,ivory 0 2px,#ffbd4488 3px,transparent 12px),radial-gradient(circle at 77% 12%,ivory 0 4px,#ffbd4488 5px,transparent 24px)}
 
 @media(max-width:800px){header a,nav a,a[href*="#worlds"],#returnMap{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}header nav{flex-wrap:wrap}}
+@media(max-width:760px){.night{background-image:url(art/bindu-1080.webp)}.hero.mysterious .night,.hero.discover .night{background-image:radial-gradient(ellipse at 52% 24%,#12224de6 0%,#051336ba 37%,transparent 64%),url(art/bindu-1080.webp)}}

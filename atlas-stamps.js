@@ -24,7 +24,7 @@ function refresh(){
  row.setAttribute('aria-label',earned.length+' discoveries')
  for(let i of earned){
  const img=document.createElement('span')
- img.style.cssText='display:block;width:52px;height:52px;mix-blend-mode:screen;background:url(gems'+Math.floor(i/16)+'.webp) '+(i%4*100/3)+'% '+(Math.floor(i%16/4)*100/3)+'%/400% auto'
+ img.style.cssText='display:block;width:52px;height:52px;mix-blend-mode:screen;background:url(art/gems'+Math.floor(i/16)+'-'+i%16+'.webp) center/100% auto'
  row.append(img)
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:650})
  }

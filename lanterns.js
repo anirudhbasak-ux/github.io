@@ -39,8 +39,8 @@ function paint(id,open=false){
  art.classList.toggle('chest',open);
  const sheet=id<0?'worlds':['memory','rainbow','forest','river'][Math.floor(id/4)];
  const pos=id<0?-1-id:id%4;
- art.style.setProperty('--scene','url('+(open?'chest':sheet)+'.webp)');
- art.style.setProperty('--scale',open?'100%':'201.5%');
+ art.style.setProperty('--scene','url('+(open?'chest':'art/'+sheet+'-'+pos)+'.webp)');
+ art.style.setProperty('--scale',open?'100%':'100.75%');
  art.style.setProperty('--x',pos%2?'100%':'0%');art.style.setProperty('--y',pos>1?'100%':'0%');
  art.setAttribute('aria-label',open?'The chest is open and filled with golden light':id<0?places[pos]:scenes[id]);
  art.innerHTML='';
@@ -54,7 +54,7 @@ const array=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const fan=(x,y,end,r)=>colors.map((c,i)=>'<path d="M'+x+' '+y+'L'+end+' '+(y-r+i*2*r/7)+'v'+(2*r/7+1)+'Z" fill="'+c+'" opacity=".83"/>').join('')
 const ray=points=>'<polyline class="sunRay" points="'+points.join(' ')+'"/><polyline class="thread" points="'+points.join(' ')+'"/>'
 const peacock='<g stroke="#ffdf8a" stroke-width="1.3">'+array(13,i=>'<g transform="rotate('+(i*14-84)+')"><path d="M0 0Q-21-49 0-68Q21-49 0 0" fill="url(#plume)"/><ellipse cy="-50" rx="6" ry="10" fill="#0a315a"/><circle cy="-52" r="3" fill="#39ece0"/></g>')+'<path fill="#101031" d="M-29-22Q-48-17-36 6Q-20 27 20 3Q-12 5-18-12L-20-27Q-22-41-36-34L-45-28L-30-28Z"/><path stroke-width="2" d="M-14 11V22M-5 10V22M-26-37L-31-45M-26-37L-23-46"/><circle cx="-29" cy="-32" r="2" fill="white"/></g>'
-const defs='<defs><pattern id="current11" width="1" height="1" viewBox="877 840 612 125" preserveAspectRatio="xMidYMid slice"><image href="river.webp" width="1536" height="1024"/></pattern><pattern id="earth11" width="1" height="1" viewBox="656 174 255 113" preserveAspectRatio="xMidYMid slice"><image href="river.webp" width="1536" height="1024"/></pattern><pattern id="stone11" width="1" height="1" viewBox="63 696 178 160" preserveAspectRatio="xMidYMid slice"><image href="paint4.webp" width="1254" height="1254"/></pattern><linearGradient id="lip11" x2="0" y2="1"><stop stop-color="#ffedaa"/><stop offset=".5" stop-color="#ac581f"/><stop offset="1" stop-color="#ffd68a"/></linearGradient><radialGradient id="blue11" cx=".36" cy=".27" r=".8"><stop stop-color="#498fb8"/><stop offset=".64" stop-color="#153460"/><stop offset="1" stop-color="#070f30"/></radialGradient><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="aura"><stop stop-color="#ffea83"/><stop offset="1" stop-color="#ffa000" stop-opacity="0"/></radialGradient><linearGradient id="ice" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#40eeff"/><stop offset=".6" stop-color="#7569ed"/><stop offset="1" stop-color="#fe95ef"/></linearGradient><linearGradient id="plume" y2="1" x2="0"><stop stop-color="#22dcc0"/><stop offset="1" stop-color="#14145a"/></linearGradient></defs>'
+const defs='<defs><pattern id="current11" width="1" height="1" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice"><image href="art/water.webp" width="640" height="200"/></pattern><pattern id="earth11" width="1" height="1" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><image href="art/earth.webp" width="400" height="240"/></pattern><pattern id="stone11" width="1" height="1" viewBox="0 0 178 160" preserveAspectRatio="xMidYMid slice"><image href="art/stone.webp" width="178" height="160"/></pattern><linearGradient id="lip11" x2="0" y2="1"><stop stop-color="#ffedaa"/><stop offset=".5" stop-color="#ac581f"/><stop offset="1" stop-color="#ffd68a"/></linearGradient><radialGradient id="blue11" cx=".36" cy=".27" r=".8"><stop stop-color="#498fb8"/><stop offset=".64" stop-color="#153460"/><stop offset="1" stop-color="#070f30"/></radialGradient><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="aura"><stop stop-color="#ffea83"/><stop offset="1" stop-color="#ffa000" stop-opacity="0"/></radialGradient><linearGradient id="ice" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#40eeff"/><stop offset=".6" stop-color="#7569ed"/><stop offset="1" stop-color="#fe95ef"/></linearGradient><linearGradient id="plume" y2="1" x2="0"><stop stop-color="#22dcc0"/><stop offset="1" stop-color="#14145a"/></linearGradient></defs>'
 const math=world==='ganita', beat=world==='parampara'
 const normal=fresh,blank=(r=0)=>math?{round:r,stage:0,n:0,mask:0,tries:0,hints:0,solved:false,help:false,miss:false}:normal(r)
 const read=load
@@ -73,12 +73,12 @@ function restore(i){
  return ['round','stage','tries','hints','n','mask'].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)&&s.n<=[3,0,7,25,0][s.stage]&&s.mask<=511&&(s.stage!==0||s.solved===(s.n===3))&&['miss','help','solved'].every(k=>typeof s[k]==='boolean')?s:null}catch{return null}
 }
 const intro=math?['The Peacock Observatory','A star cracked into pieces over the lotus pond. Help the golden peacock carry them home to Bindu.']:chapter(world,0)
-const portrait=math?'<span class="face arya"></span>':'<span class="face"><img class="guide" src="sutra-'+badge+'.png" alt=""></span>'
+const portrait=math?'<span class="face arya"></span>':'<span class="face"><img class="guide" src="art/guide-'+badge+'.webp" alt=""></span>'
 const guide=world==='itihas'?'Anant, the Archivist':hostName
 function backdrop(j){
  art.className=''
  paint(math?0:{prakriti:[-2,7,8,9],itihas:[11,10,12,-3],parampara:[-4,13,14,15],ghar:[0,1,2,3]}[world][j],world==='ghar'&&!j&&state?.solved)
- if(math){j=[0,2,1,3][j];art.style.setProperty('--scene','url(sky.webp)');art.style.setProperty('--x',j%2?'100%':'0%');art.style.setProperty('--y',j>1?'100%':'0%')}
+ if(math){j=[0,2,1,3][j];art.style.setProperty('--scene','url(art/sky-'+j+'.webp)');art.style.setProperty('--x',j%2?'100%':'0%');art.style.setProperty('--y',j>1?'100%':'0%')}
  art.className='hall';art.setAttribute('role','group')
 }
 const ringBase=(r,c='#101639')=>'<circle r="'+r+'" fill="'+c+'" stroke="#ffe395" stroke-width="3"/>'
@@ -292,12 +292,12 @@ function puzzle(op=''){
 function study11(n,x,y,size){
  const space=n>=32,i=space?n-32:n%16,cols=space?2:4,unit=1254/cols
  const box=space?[i%cols*unit+2,Math.floor(i/cols)*unit+2,unit-4,unit-4]:[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,295],[314,314,311,295],[627,314,312,295],[941,314,312,295],[1,611,311,300],[314,611,312,300],[628,611,311,300],[941,611,312,300],[1,913,311,340],[314,913,312,340],[628,913,311,340],[941,913,312,340],[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,284],[314,628,312,284],[628,628,311,284],[941,628,312,284],[1,914,311,339],[314,914,312,339],[628,914,311,339],[941,914,312,339]][n],u=size/Math.max(box[2],box[3]),w=u*box[2],h=u*box[3]
- return '<svg class="jewel" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="'+(space?'space11':'study'+Math.floor(n/16))+'.webp" width="1254" height="1254"/></svg>'
+ return '<svg class="jewel" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="art/study-'+n+'.webp" x="'+Math.floor(box[0])+'" y="'+Math.floor(box[1])+'" width="'+(Math.ceil(box[0]+box[2])-Math.floor(box[0]))+'" height="'+(Math.ceil(box[1]+box[3])-Math.floor(box[1]))+'"/></svg>'
 }
 
 function gem(n,size=100){
  const u=n%16,a=Math.floor(n/16)
- return '<svg class="jewel" x="'+(-size/2)+'" y="'+(-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(u%4*313.5+3)+' '+(Math.floor(u/4)*313.5+3)+' 307.5 307.5" overflow="hidden"><image filter="url(#cutout)" href="gems'+a+'.webp" width="1254" height="1254"/></svg>'
+ return '<svg class="jewel" x="'+(-size/2)+'" y="'+(-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(u%4*313.5+3)+' '+(Math.floor(u/4)*313.5+3)+' 307.5 307.5" overflow="hidden"><image filter="url(#cutout)" href="art/gems'+a+'-'+u+'.webp" x="'+Math.floor(u%4*313.5)+'" y="'+Math.floor(Math.floor(u/4)*313.5)+'" width="314" height="314"/></svg>'
 }
 function enter(){
  state=null;t=null;paused=false;el('returnMap').href='index.html#worlds';pause.hidden=true;backdrop(0)
@@ -345,7 +345,7 @@ function draw(a){
  panel+='<h1>'+titles[world][j]+'</h1><p>'+(s.solved?a.why:a.q)+'</p>'
  if(a.status)panel+='<div class="insight">'+a.status+'</div>'
  if(s.solved){
- if(j===3&&world==='prakriti')panel+='<span aria-label="Golden peepal leaf" role="img" style="display:block;width:82px;height:82px;background:url(gems1.webp) left top/400% auto;mix-blend-mode:screen"></span>';if(beat&&j===3)panel+='<div class="tools">'+a.tools+'</div>'
+ if(j===3&&world==='prakriti')panel+='<span aria-label="Golden peepal leaf" role="img" style="display:block;width:82px;height:82px;background:url(art/gems1-0.webp) center/100% auto;mix-blend-mode:screen"></span>';if(beat&&j===3)panel+='<div class="tools">'+a.tools+'</div>'
  panel+=button('next',j===3?'Collect the light':'Follow the spark →','class="go"')+bookLink(j)
  }else panel+='<div class="tools">'+a.tools+'</div><div class="tools">'+button('hint',s.help?'Stronger clue':'Show clue','class="quiet"')+button('clear','Reset puzzle','class="quiet"')+'</div>'
  if(!s.solved)panel+=power();if(beat)panel=button('sound',chimeEnabled?'Mute':'Enable sounds','class="quiet"')+panel

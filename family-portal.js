@@ -1,5 +1,5 @@
 import {syncAtlas,legacy,union} from './atlas-store.js?v=atlas17'
-import {items as atlasItems} from './atlas-data.js?v=9'
+import {items as atlasItems} from './atlas-data.js?v=discovery21'
 import * as Stars from './star-calendar.js?v=85de247118';
 import {
   subjects,
@@ -467,7 +467,9 @@ export function mount(win, doc, client, storage) {
     if(family!==parent||learner!==child)throw Error('changed')
     await client.check(parent)
     const discoveries=union(legacy(atlasItems,data[0]?.sessions),data[8]?.wins||[])
-    const found=discoveries.filter(([,d])=>within(d))
+    const tomorrow=new Date(when.getFullYear(),when.getMonth(),when.getDate()+1,12)
+    const found=discoveries.filter(([,d])=>within(d)||(!offset&&d===day(tomorrow)&&d<=day(last)))
+    const reportEnd=offset?last:found.some(([,d])=>d===day(tomorrow))?tomorrow:when
     const atlasDays=new Set(found.map(([,d])=>d))
     const days=new Set(),lines=[]
     let retry='',example='',math='',success='',practice='',question=''
@@ -505,12 +507,20 @@ export function mount(win, doc, client, storage) {
       if(a?.active)for(const d of Stars.dates(storage,a))if(within(d))starDates.add(d)
     }catch{}
     for(const d of [...riverDates,...starDates,...atlasDays])days.add(d)
+    let fair=''
+    try{
+      const trail=Stars.slotFor(storage,parent,child),g=trail===undefined?null:Stars.grant(storage,trail)
+      if(g?.active&&g.family===parent.id&&g.learner===child.id){
+        const rows=Object.values(JSON.parse(storage.getItem('kautara.fair.1.linked-'+g.id)||'{}')).filter(r=>r?.won)
+        if(rows.length)fair='<p>Ganita · Lantern Fair on this browser · '+rows.length+' missions completed, '+rows.filter(r=>r.independent).length+' without a correction.</p>'
+      }
+    }catch{}
     const which=monthly?'month':'week'
     const prompt=retry?'Try “'+retry+'” again together. Ask what they would do differently.':example?'Ask your child to teach you one idea from “'+example+'”.':'Let your child pick a world. Ask what they expect to happen before trying the first clue.'
     render('report',narrow(learnerName(child)+' · '+(monthly?'Monthly':'Weekly')+' report',
       '<div class="buttons noprint">'+action('report-week','Weekly',monthly?'link':'outline',child.id)+action('report-month','Monthly',monthly?'outline':'link',child.id)+'</div>'+
-      '<p>'+pretty(first)+(day(first)===day(offset?last:when)?'':' – '+pretty(offset?last:when))+'</p><h2>'+(days.size?days.size+' recorded '+(days.size===1?'day':'days'):'No dated activity yet')+'</h2><p>'+libraryCount+' active library '+(libraryCount===1?'day':'days')+' · Atlas days '+atlasDays.size+' · River Fort days '+riverDates.size+' · Star map days '+starDates.size+'</p><small>'+(data[7]===undefined?'Star map offline. Only local dates are available. ':starDates.size>syncedStars?'Some star dates are waiting to sync. ':'')+'A date counts once across all activities. Star dates begin with linked play. Older undated puzzles appear in story totals only.</small>'+lines.join('')+
-      '<p class="hint">Journal activities use their latest saved date. Missing data can make totals incomplete.</p><h2>Story so far · all time</h2><p>Star map · '+progress+'<br>River Fort · '+river+'</p><h2>What they learned</h2><p>'+e([math,success].filter(Boolean).join(' ')||(example?'Explored “'+example+'”. Ask them to explain one discovery.':days.size?'Practice was saved. Ask your child to show you one puzzle they solved.':'No dated answers for this period.'))+'</p><h2>Where they may need help</h2><p>'+e([retry?'Revisit “'+retry+'”. Let your child explain their first idea.':'',practice].filter(Boolean).join(' ')||'No specific difficulty appears in the saved answers.')+'</p><h2>Try together this weekend</h2><p>'+e(question||((math||practice)&&!retry?'Make a pretend shop. Take turns choosing two prices, adding them and checking the change from ₹100.':prompt))+'</p>'+
+      '<p>'+pretty(first)+(day(first)===day(reportEnd)?'':' – '+pretty(reportEnd))+'</p><h2>'+(days.size?days.size+' recorded '+(days.size===1?'day':'days'):'No dated activity yet')+'</h2><p>'+libraryCount+' active library '+(libraryCount===1?'day':'days')+' · Atlas days '+atlasDays.size+' · River Fort days '+riverDates.size+' · Star map days '+starDates.size+'</p><small>'+(data[7]===undefined?'Star map offline. Only local dates are available. ':starDates.size>syncedStars?'Some star dates are waiting to sync. ':'')+'A date counts once across all activities. Star dates begin with linked play. Older undated puzzles appear in story totals only.</small>'+lines.join('')+
+      fair+'<p class="hint">Atlas dates follow the device used to play. Journal activities use their latest saved date. Missing data can make totals incomplete.</p><h2>Story so far · all time</h2><p>Star map · '+progress+'<br>River Fort · '+river+'</p><h2>What they learned</h2><p>'+e([math,success].filter(Boolean).join(' ')||(example?'Explored “'+example+'”. Ask them to explain one discovery.':days.size?'Practice was saved. Ask your child to show you one puzzle they solved.':'No dated answers for this period.'))+'</p><h2>Where they may need help</h2><p>'+e([retry?'Revisit “'+retry+'”. Let your child explain their first idea.':'',practice].filter(Boolean).join(' ')||'No specific difficulty appears in the saved answers.')+'</p><h2>Try together this weekend</h2><p>'+e(question||((math||practice)&&!retry?'Make a pretend shop. Take turns choosing two prices, adding them and checking the change from ₹100.':prompt))+'</p>'+
       '<div class="buttons noprint">'+action(offset?'report':'report-previous',(offset?'This ':'Previous ')+which,'outline',child.id)+action('print-report','Print or save PDF','primary',child.id)+'</div><small>Updates when opened. Your preferred period is remembered in this browser when storage is available. No email is sent.</small>'))
   }
   function household() {

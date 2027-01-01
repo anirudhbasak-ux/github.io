@@ -103,7 +103,7 @@ article{background:radial-gradient(ellipse at 20% 48%,#233365 0%,transparent 53%
 @media(min-width:901px){article{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px}#art{width:96%}}
 @media(max-width:900px){#art{margin-top:15px;width:94%;border-radius:16px}}
 
-.face.arya{background:url(aryabhata.webp) 50.5% 9% /430% auto}
+.face.arya{background:url(art/aryabhata-900.webp) 50.5% 9% /430% auto}
 
 @media(max-width:800px){header a,nav a,a[href*="#worlds"],#returnMap{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}header nav{flex-wrap:wrap}}
 .mentor .face{width:clamp(64px,6vw,88px);box-shadow:0 0 0 3px #492906,0 4px 18px #060919}
