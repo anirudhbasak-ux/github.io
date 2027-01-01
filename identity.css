@@ -1,0 +1,6 @@
+@font-face{font-family:DM;src:url(sutra-20ccb90498-DMSans_400Regular.ttf)}
+:root{--night:#060d23;--cream:#fff1cf;--gold:#ffcf7a;--aqua:#97eee2;--iris:#393580;--edge:#dfb96170;color-scheme:dark}
+.feather{display:inline-block;width:55px;aspect-ratio:1;background:url(brand.png) 58.7% 58.1% / 875% auto;mask-image:radial-gradient(ellipse,black 56%,transparent 73%)}
+.word{display:inline-flex;align-items:center;color:var(--cream);font:32px Georgia,serif;letter-spacing:-1px;text-decoration:none}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
