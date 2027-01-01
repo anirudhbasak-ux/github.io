@@ -1,0 +1,26 @@
+/* Keep the lights in the painting's 3:2 coordinates as the cover crop changes. */
+.river-light{display:none}
+@supports(width:1cqh){
+@media(prefers-reduced-motion:no-preference){
+.hero .night{overflow:hidden;container-type:size}
+.hero:not(.discover) .river-light{display:block;position:absolute;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,150cqh);aspect-ratio:3/2;mix-blend-mode:screen}
+.river-light i,.river-light b{position:absolute;display:block;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-50%);animation:diya-breathe var(--pace) ease-in-out var(--delay) infinite alternate}
+.river-light i{aspect-ratio:1;background:radial-gradient(ellipse 13% 23%,#fff7bde0,transparent),radial-gradient(closest-side,#ffba46bd,#ff972e4a 45%,transparent)}
+.river-light b{aspect-ratio:24;background:radial-gradient(closest-side,#fff9c9e6,#ffd18475 60%,transparent);animation-name:river-shine}
+@keyframes diya-breathe{0%{opacity:.23}43%{opacity:.65}65%{opacity:.46}100%{opacity:.83}}
+@keyframes river-shine{0%{opacity:.06;translate:-14% 0}52%{opacity:.82;scale:1.18 1}100%{opacity:.12;translate:16% 0}}
+}}
+/* Centre of the star in the cropped peacock feather. */
+.word .feather{position:relative;animation:none}
+.word .feather::before,.word .feather::after{
+ content:"";position:absolute;pointer-events:none;left:52%;top:37%;aspect-ratio:1;
+ transform:translate(-50%,-50%);mix-blend-mode:screen;
+}
+.word .feather::before{width:46%;background:radial-gradient(closest-side,#fffada 1%,#ffca5cc9 19%,#ff992855 51%,transparent);opacity:.48}
+.word .feather::after{width:18%;background:#fff7ca;clip-path:polygon(50% 0,59% 39%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 39%);opacity:.72}
+@media(prefers-reduced-motion:no-preference){
+ .word .feather::before{animation:kautara-halo 5.8s ease-in-out infinite}
+ .word .feather::after{animation:kautara-spark 5.8s ease-in-out infinite}
+}
+@keyframes kautara-halo{0%,100%{opacity:.22;transform:translate(-50%,-50%) scale(.8)}50%{opacity:.92;transform:translate(-50%,-50%) scale(1.16)}}
+@keyframes kautara-spark{0%,33%,70%,100%{opacity:.32;transform:translate(-50%,-50%) scale(.85)}49%{opacity:1;transform:translate(-50%,-50%) scale(1.22)}}

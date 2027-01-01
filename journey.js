@@ -1,6 +1,6 @@
 "use strict";
 const badge={vigyan:"1a7f6b5564",prakriti:"e649ea24c7",itihas:"9a571a5682",parampara:"4efb21f88d",ghar:"cf2e28851d"}[document.body.dataset.world];
-const hostName={"ganita": "Aryabhata", "vigyan": "Priya", "prakriti": "Arjun", "itihas": "The Archivist", "parampara": "Kaveri", "ghar": "Nani"}[document.body.dataset.world];
+const hostName={"ganita": "Aryabhata", "vigyan": "Priya", "prakriti": "Arjun", "itihas": "Anant", "parampara": "Kaveri", "ghar": "Nani"}[document.body.dataset.world];
 'use strict';
 const el=id=>document.getElementById(id),world=document.body.dataset.world,label=world[0].toUpperCase()+world.slice(1);
 const play=el('play'),art=el('art'),pause=el('pause'),trail=['Sun','Moon'];
