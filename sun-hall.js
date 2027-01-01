@@ -130,7 +130,7 @@ function draw(scroll=false){
   play.innerHTML=panel;Mira.end(path,art,play)
   if(path.n<6&&!path.earned[2]){
    const note=document.createElement('details')
-   note.className='ink';note.innerHTML='<summary>Shine your Prism on Mira’s map</summary><p>Invisible ink glows blue. Tiny hoofprints lead to a thirsty fawn in <a href="prakriti.html?trail='+t+'">Prakriti →</a></p>'
+   note.className='ink';note.innerHTML='<summary>Shine your Prism on Mira’s map</summary><p><span aria-hidden="true" style="display:block;margin:6px auto;width:92px;height:92px;background:url(gems1.webp) left top/400% auto;mix-blend-mode:screen"></span>A golden leaf catches the light. Invisible ink glows blue. Tiny hoofprints lead to a thirsty fawn in <a href="prakriti.html?trail='+t+'">Prakriti →</a></p>'
    play.appendChild(note)
   }
   return

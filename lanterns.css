@@ -1,0 +1,35 @@
+body[data-world] #art.hall:before{background-image:linear-gradient(#070d3066,#080e33ac 58%,#03092384),var(--scene);background-position:center,var(--x) var(--y);background-size:cover,var(--scale) auto}
+#art.hall:after{pointer-events:none}
+#art .touch{z-index:3}
+#art .lightstage{z-index:1}
+#art .calf{z-index:2;right:1%;bottom:1%;width:20%}
+#art .glyph{fill:#fff4c2;font:bold 36px Georgia;text-anchor:middle;paint-order:stroke;stroke:#091332;stroke-width:5px}
+#art .bloom{transform-box:fill-box;transform-origin:center;animation:bloom .52s ease-out both}
+@keyframes bloom{from{opacity:.2;transform:scale(.52) rotate(-18deg)}}
+#art .flight{animation:flight 1.65s ease-in-out both}
+@keyframes flight{from{transform:translate(-210px,125px)}50%{transform:translate(0,-44px)}to{transform:translate(150px,0)}}
+#art .orbit{transform-box:fill-box;transform-origin:center;animation:spin 4s ease-in-out}
+@keyframes spin{to{transform:rotate(360deg)}}
+#art .ripple{transform-box:fill-box;transform-origin:center;animation:ripple .94s ease-out both}
+@keyframes ripple{to{opacity:0;transform:scale(2.1)}}
+#art .floatLamp{animation:drift 2.6s ease-in-out both}
+@keyframes drift{from{transform:translate(-40px,50px);opacity:0}to{transform:translate(26px,-10px)}}
+#art .splash{animation:splash .8s ease-out}
+@keyframes splash{40%{transform:translateY(45px) rotate(7deg)}70%{transform:rotate(-9deg)}}
+#play .tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#play .tools button{flex:1 1 auto;min-height:46px;padding:9px 12px;font-size:16px}
+#play .insight{color:#ffe2a1;font-size:17px;line-height:1.4;margin:.65em 0}
+#art .touch:disabled{opacity:0}
+@media(prefers-reduced-motion:reduce){#art.hall *{animation:none!important}}
+#art .jewel{mix-blend-mode:screen}
+#art .touch.pulse{border:5px solid #fffaca;box-shadow:0 0 38px gold,inset 0 0 17px gold}
+#art .lightstage{isolation:auto}
+#art.hall .touch{touch-action:none}
+#art.hall{touch-action:pan-y}
+#art.hall .touch:not(:focus-visible):not(:hover):not(.pulse){border-color:transparent}
+#art .bloom{animation-fill-mode:backwards}
+#art .flight{transform:translate(150px,0);animation-fill-mode:backwards}
+#art .floatLamp{transform:translate(26px,-10px);animation-fill-mode:backwards}
+#art .orbit{animation-fill-mode:backwards}
+#art .touch.pulse{border-color:#fffaca}
+#art .jewel{mix-blend-mode:normal}

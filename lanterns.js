@@ -1,0 +1,388 @@
+// The illuminated pieces use the same saved move indices as the lesson controls.
+let chimeEnabled=false,voiceBox;
+function strike(k){
+ if(!chimeEnabled||!voiceBox)return;
+ const c=voiceBox,start=c.currentTime;
+ for(const [hz,end,level,len] of (k===0?[[183,74,.14,.32],[367,151,.034,.14]]:[[698,698,.065,.54],[1411,1411,.019,.37],[2012,2012,.009,.21]])){
+  const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(hz,start);o.frequency.exponentialRampToValueAtTime(end,start+.095);
+  g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(level,start+.009);g.gain.exponentialRampToValueAtTime(.0001,start+len);o.connect(g).connect(c.destination);o.start(start);o.stop(start+len+.01)
+ }
+}
+function soundChoice(){
+ if(chimeEnabled){chimeEnabled=false;voiceBox?.suspend?.();return}
+ try{voiceBox=voiceBox||new (window.AudioContext||window.webkitAudioContext)();voiceBox.resume().catch(()=>{chimeEnabled=false});chimeEnabled=true}catch{chimeEnabled=false}
+}
+const badge={vigyan:"1a7f6b5564",prakriti:"e649ea24c7",itihas:"9a571a5682",parampara:"4efb21f88d",ghar:"cf2e28851d"}[document.body.dataset.world];
+const hostName={"ganita": "Aryabhata", "vigyan": "Priya", "prakriti": "Arjun", "itihas": "Anant", "parampara": "Kaveri", "ghar": "Nani"}[document.body.dataset.world];
+'use strict';
+const el=id=>document.getElementById(id),world=document.body.dataset.world,label=world[0].toUpperCase()+world.slice(1);
+const play=el('play'),art=el('art'),pause=el('pause'),trail=['Sun','Moon'];
+let t,state,locked=false,paused=false;
+const fresh=(round=0)=>({stage:0,round,solved:false,hints:0,tries:0,help:false,miss:false,moves:[]});
+function load(i){
+ try{
+ const raw=localStorage.getItem(Lights.key(world,i));if(raw===null)return fresh();
+ const x=JSON.parse(raw);
+ if(!['round','stage','tries','hints'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)||x.stage>4||!['solved','help','miss'].every(k=>typeof x[k]==='boolean')||!Array.isArray(x.moves)||x.moves.length>6||!x.moves.every(n=>Number.isInteger(n)&&n>=0&&n<4))return null;
+ return x
+ }catch{return null}
+}
+function save(){
+ if(!locked)try{let k=Lights.key(world,t),v=JSON.stringify(state);localStorage.setItem(k,v);if(localStorage.getItem(k)===v){el('save').textContent=trail[t]+' · Saved in this browser';if(typeof KCloud!=='undefined')KCloud.sync(t,state.solved);return}}catch{}
+ el('save').textContent='Session only. Keep this page open. Previous saves have been left alone.'
+}
+const button=(act,text,attr='')=>'<button data-op="'+act+'" '+attr+'>'+text+'</button>';
+const scenes=['A locked peacock chest beneath marigolds','A scrapbook with leaves, a key, a flower and a feather','A kitchen with cardamom, milk, mangoes and mint','A glowing lamp on the windowsill','A beam crosses three golden mirrors','A peacock shadow on the wall','A rainbow touches the mountains','A butterfly leaves its chrysalis','A bee carries pollen from a flower','A heron watches fish in the pool','A horse coin beside an elephant coin','Clay, beads and a ring in an excavation','Stone steps reach a pool of water','A circle of flowers','Golden ankle bells on red cloth','A river filled with lamps'];
+const places=['A prism splits sunlight','A spotted fawn by the waterfall','A desert fort and an hourglass','Tabla drums in a courtyard'];
+function paint(id,open=false){
+ art.classList.toggle('chest',open);
+ const sheet=id<0?'worlds':['memory','rainbow','forest','river'][Math.floor(id/4)];
+ const pos=id<0?-1-id:id%4;
+ art.style.setProperty('--scene','url('+(open?'chest':sheet)+'.webp)');
+ art.style.setProperty('--scale',open?'100%':'201.5%');
+ art.style.setProperty('--x',pos%2?'100%':'0%');art.style.setProperty('--y',pos>1?'100%':'0%');
+ art.setAttribute('aria-label',open?'The chest is open and filled with golden light':id<0?places[pos]:scenes[id]);
+ art.innerHTML='';
+}
+const star='<path d="M0-30Q3-4 24 0Q3 4 0 30Q-3 4-24 0Q-3-4 0-30" fill="#fff9cc"/>'
+const prism='<path d="M0-39L-38 27H38Z" fill="url(#ice)" stroke="#fff6c2" stroke-width="3"/><path d="M0-39V9L-38 27M0 9L38 27" stroke="white" fill="none" stroke-width="2"/><path d="M0-39V9L38 27Z" fill="#ac4cff85"/>'
+const mirror=bit=>'<circle r="41" fill="#071536" stroke="#f5ba56" stroke-width="3"/><circle r="34" stroke="#fed889" stroke-dasharray="2 5" fill="none"/><rect transform="rotate('+(bit?-45:45)+')" x="-39" y="-7" width="78" height="14" rx="6" fill="url(#ice)" stroke="#fff8c5" stroke-width="3"/>'
+const at=(x,y,shape,scale=1)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+shape+'</g>'
+const spark=(x,y)=>at(x,y,'<circle r="46" fill="url(#aura)"/>'+star)
+const array=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const fan=(x,y,end,r)=>colors.map((c,i)=>'<path d="M'+x+' '+y+'L'+end+' '+(y-r+i*2*r/7)+'v'+(2*r/7+1)+'Z" fill="'+c+'" opacity=".83"/>').join('')
+const ray=points=>'<polyline class="sunRay" points="'+points.join(' ')+'"/><polyline class="thread" points="'+points.join(' ')+'"/>'
+const peacock='<g stroke="#ffdf8a" stroke-width="1.3">'+array(13,i=>'<g transform="rotate('+(i*14-84)+')"><path d="M0 0Q-21-49 0-68Q21-49 0 0" fill="url(#plume)"/><ellipse cy="-50" rx="6" ry="10" fill="#0a315a"/><circle cy="-52" r="3" fill="#39ece0"/></g>')+'<path fill="#101031" d="M-29-22Q-48-17-36 6Q-20 27 20 3Q-12 5-18-12L-20-27Q-22-41-36-34L-45-28L-30-28Z"/><path stroke-width="2" d="M-14 11V22M-5 10V22M-26-37L-31-45M-26-37L-23-46"/><circle cx="-29" cy="-32" r="2" fill="white"/></g>'
+const defs='<defs><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="aura"><stop stop-color="#ffea83"/><stop offset="1" stop-color="#ffa000" stop-opacity="0"/></radialGradient><linearGradient id="ice" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#40eeff"/><stop offset=".6" stop-color="#7569ed"/><stop offset="1" stop-color="#fe95ef"/></linearGradient><linearGradient id="plume" y2="1" x2="0"><stop stop-color="#22dcc0"/><stop offset="1" stop-color="#14145a"/></linearGradient></defs>'
+const math=world==='ganita', beat=world==='parampara'
+const normal=fresh,blank=(r=0)=>math?{round:r,stage:0,n:0,mask:0,tries:0,hints:0,solved:false,help:false,miss:false}:normal(r)
+const read=load
+function restore(i){
+ if(!math){
+ const a=read(i)
+ if(a&&!a.solved&&a.stage<4){
+ const m=a.moves
+ if((world==='parampara'&&m.some(n=>n>1))||(world==='prakriti'&&a.stage===3&&m.some((n,k)=>n!==k))||(world==='itihas'&&a.stage===3&&m.some((n,k)=>n!==k))||(world==='ghar'&&a.stage===1&&m.some((n,k)=>n!==[2,0,1][k])))a.moves=[]
+ }
+ return a
+}
+ try{const s=JSON.parse(localStorage.getItem(Lights.key(world,i))||'null')
+ if(!s)return blank()
+ return ['round','stage','tries','hints','n','mask'].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)&&s.n<=[3,0,7,25,0][s.stage]&&s.mask<=511&&(s.stage!==0||s.solved===(s.n===3))&&['miss','help','solved'].every(k=>typeof s[k]==='boolean')?s:null}catch{return null}
+}
+const intro=math?['The Peacock Observatory','A star cracked into pieces over the lotus pond. Help the golden peacock carry them home to Bindu.']:chapter(world,0)
+const portrait=math?'<span class="face arya"></span>':'<span class="face"><img class="guide" src="sutra-'+badge+'.png" alt=""></span>'
+const guide=world==='itihas'?'Anant, the Archivist':hostName
+function backdrop(j){
+ art.className=''
+ paint(math?0:{prakriti:[-2,7,8,9],itihas:[11,10,12,-3],parampara:[-4,13,14,15],ghar:[0,1,2,3]}[world][j],world==='ghar'&&!j&&state?.solved)
+ if(math){j=[0,2,1,3][j];art.style.setProperty('--scene','url(sky.webp)');art.style.setProperty('--x',j%2?'100%':'0%');art.style.setProperty('--y',j>1?'100%':'0%')}
+ art.className='hall';art.setAttribute('role','group')
+}
+const ring=(r,c='#101639')=>'<circle r="'+r+'" fill="'+c+'" stroke="#ffe395" stroke-width="3"/>'
+const ink=(v,y=11)=>'<text class="glyph" y="'+y+'">'+v+'</text>'
+const shine=s=>'<g class="bloom">'+s+'</g>'
+const flower=c=>array(8,i=>'<ellipse transform="rotate('+45*i+')" cy="-20" rx="10" ry="21" fill="'+c+'" stroke="#ffdeb0" stroke-width="2"/>')+ring(10,'#ffb834')
+const lamp=gem(10,64),leaf=gem(16,84)
+const wave='<path d="M-40 0Q-20-17 0 0T40 0" stroke="#64efff" fill="none" stroke-width="7"/>'
+const feather=gem(6,90)
+const shell=(s)=>ring(44)+s
+const titles={ganita:['The leaping star','A wheel of four','The mirror bank','A bridge for Bindu'],prakriti:['A sleeping stream','The moon nursery','The pollen courier','A living pool'],itihas:['Below the sand','The coin witness','Steps into water','The impossible sign'],parampara:['Answer the drums','A missing petal','Untangle the dance','A river of your own'],ghar:['The hidden key','The torn page','A smudged recipe','A story to keep']}
+const nudges={ganita:['Count the spaces between 1 and 3.','How many stars does one turn add?','Look straight across the golden line.','Try changing the number of arches.'],prakriti:['Look for rocks in the current.','Watch for wings.','Follow one colour at a time.','Begin with something that grows in sunlight.'],itihas:['Think about what was covered first.','What does the lens show?','Watch the waterline.','Check each sign against the plans.'],parampara:['Watch the rings.','Compare the flowers on both sides.','Start at the end.','Choose your own rhythm.'],ghar:['Search beneath the blossoms.','Look for the tip first.','When the ink runs out, ask.','Try a question that needs more than yes.']}
+let note='',timer,playing=false
+function puzzle(op=''){
+ const s=state,j=s.stage,r=s.round%3,m=s.moves||[],i=Number(op.slice(1)),hit=op.startsWith('p'),x=m.length
+ let body='',spots='',tools='',q='',hint='',why='',status='',done=false
+ const object=(a,b,g,k,title)=>{body+=at(a,b,g);if(k!=null)spots+=button('p'+k,'','class="touch" style="left:'+a/6+'%;top:'+b/4+'%" aria-label="'+title+'"')}
+ const tool=(k,v)=>tools+=button('p'+k,v)
+ const wrong=text=>{s.miss=true;s.tries++;note=text}
+ const path=(a,b)=>'<path d="'+a+'" stroke="'+b+'" stroke-width="6" fill="none" stroke-linecap="round"/>'
+ const row=(items,draw,y=174)=>items.forEach((v,k)=>object(300+(k-(items.length-1)/2)*128,y,draw(v,k),k,v))
+ if(math){
+ if(j===0){
+ q='Swipe to stretch the arc or use − and +. Hop from 1 to 3, then keep the same jump.'
+ hint='Each landing is two numbers ahead. Set the jump to 2.'
+ let d=(s.mask%3)+1
+ if(hit){if(i===2){if(d===2)s.n++;else wrong(d>2?'Splash! Shorten the arc.':'One more space will reach the next stone.')}else d=Math.max(1,Math.min(3,d+(i?1:-1)));s.mask=d-1}
+ const a=65+s.n*136
+ body+=array(8,k=>at(65+k*68,254,ring(31,k%2?'#163861':'#138483')+ink(k+1)))
+ if(s.n<3)body+=path('M'+a+' 203q'+d*34+' -140 '+d*68+' 0','#ffdc70')
+ body+=at(a,164,'<g class="'+(s.miss?'splash':'bloom')+'">'+gem(17,139)+'</g>',.81)
+ if(s.miss)body+=at(a,285,wave)
+ tool(0,'−');tool(2,'Hop '+d);tool(1,'+');done=s.n===3;why='1, 3, 5, 7. Three jumps of two carried a star to the wheel.'
+ }else if(j===1){
+ q='Turn the star wheel until twelve stars shine.';hint='Each turn brings four. Count three groups.'
+ if(hit)s.mask=(s.mask%4+1)%4
+ const n=s.mask%4
+ object(300,180,gem(18,273)+ring(73,'#031939da')+array(12,k=>at(96*Math.sin(k*Math.PI/6),96*Math.cos(k*Math.PI/6),k<n*4?shine(star):ring(9),.78))+ink(n*4),0,'Turn wheel')
+ tool(0,'Turn ✦ +4');done=n===3;why='Three turns of four lit twelve stars. Their reflections point to the lotus pond.'
+ }else if(j===2){
+ const goal=[21,13,26][r];q='Match the lower stones to their reflections above the water.';hint='Tap beneath each bright stone. Tap again to remove a spare.'
+ if(hit)s.mask=(s.mask&31)^(1<<i)
+ for(let k=0;k<5;k++){let f=1<<k,a=80+k*110;body+=at(a,94,goal&f?ring(34,'#be772a')+star:ring(12));object(a,246,s.mask&f?shine(ring(36,'#117d83')+star):ring(31),k,'Toggle stone '+(k+1))}
+ body+=ray(['42,170','558,170']);done=(s.mask&31)===goal
+ if(done)body+=at(300,114,'<g class="flight">'+gem(17,139)+'</g>',.72)+at(300,234,'<g transform="scale(1 -1)" opacity=".6"><g class="flight">'+gem(17,139)+'</g></g>',.72)
+ why='Every stone has a twin across the water. The last star rests under the bridge.'
+ }else{
+ const goal=[12,18,16][r],pairs=Array.from({length:6},(_,k)=>k+1).filter(a=>goal%a===0&&goal/a<=9)
+ let a=s.n>=1&&s.n<=6?s.n:1,b=s.mask%9+1,found=(s.mask/9|0)&((1<<pairs.length)-1)
+ if(hit){if(i<2)a=Math.max(1,Math.min(6,a+(i?1:-1)));else if(i<4)b=Math.max(1,Math.min(9,b+(i===3?1:-1)));else if(a*b!==goal)wrong(a*b<goal?'The bridge needs more light.':'Too many lamps. Try fewer per arch.');else{found|=1<<pairs.indexOf(a);done=!s.round||found===(1<<pairs.length)-1;note='That works! Swap the groups or try another arch count.'}
+ s.n=a;s.mask=b-1+9*found}
+ q='Build with '+goal+' lamps.'+(s.round?' Find every arrangement that fits.':'');hint='Try '+pairs.find((p,k)=>!(found>>k&1))+' arches. Share the lamps equally.'
+ status=a+' arches × '+b+' lamps = '+a*b+(s.round?' · Found '+(pairs.filter((p,k)=>found>>k&1).join(', ')||'—')+' of '+pairs.length+' possible arch counts':'')
+ for(let k=0;k<a;k++){let w=510/a;body+=at(45+w*k,283,path('M0 0v-72q'+w/2+' -100 '+w+' 0v72','#ffce76')+at(w/2,-126,gem(19,Math.min(w*.46,50)))+array(b,l=>at(w*(.23+.27*(l%3)),197-283+32*(l/3|0),lamp,Math.min(.48,w/245))))}
+ ;['− arch','+ arch','− lamp','+ lamp','Send the peacock'].forEach((v,k)=>tool(k,v))
+ if(done||s.solved)body+=at(300,83,'<g class="flight">'+gem(17,139)+'</g>')
+ why='Your '+a+' groups of '+b+' light the crossing. Bindu catches the golden feather!'
+ }
+ }
+ if(world==='prakriti'){
+ const pink=gem(19,101),gold=gem(5,110)
+ if(j)body+=at(66,55,leaf)+at(135,55,leaf,.7)+at(210,55,wave)
+ if(!j){
+ q='Free the stream. Lift each rock and watch the forest wake.';hint='Touch the three stones in any order.'
+ if(hit&&!m.includes(i)&&m.length<6)m.push(i)
+ for(let k=0;k<3;k++){let clear=m.includes(k)
+ object(116+k*174,217,clear?shine(wave+at(0,-71,leaf)):gem(32,146),clear?null:k,'Lift rock '+(k+1))}
+ done=[0,1,2].every(k=>m.includes(k));if(done)body+=at(240,289,shine(gem(31,105)))
+ why='Water reached the roots. Fresh leaves shelter tiny eggs, and the fawn steps into the light.'
+ }else if(j===1){
+ q='Turn the moon through a butterfly’s life. Turn back to look again.';hint='Follow egg, caterpillar, chrysalis, butterfly.'
+ let a=m[0]||0;if(hit){a=Math.max(0,Math.min(3,a+(i?1:-1)));s.moves=[a]}
+ const shapes=[ring(16,'#fffacd'),gem(14,122),gem(15,113),gem(13,131)]
+ object(300,185,ring(105,'#17144cbf')+at(0,0,shine(shapes[a]),1.4)+at(106*Math.sin(a*1.57),-106*Math.cos(a*1.57),ring(17,'#ffec99')),1,'Advance moon')
+ status=['Egg','Caterpillar','Chrysalis','Butterfly'][a];tool(0,'← Back');tool(1,'Turn moon');if(a===3)tool(2,'Release butterfly');done=i===2&&m[0]===3
+ why='One animal, four stages. Its wings lead you to the orchard.'
+ }else if(j===2){
+ q='Guide the bee between matching flowers. Make both kinds set seed.';hint='Visit two different pink flowers, then both gold flowers.'
+ let a=m[0],bits=m[1]||0
+ if(hit){if(a!=null&&i!==a&&i%2===a%2){bits|=1<<(i%2);note='Pollen delivered! Seeds are forming.'}else if(a!=null&&i%2!==a%2)note='Different flower. You’re carrying new pollen now.'
+ a=i;s.moves=[a,bits]}
+ row(['Pink left','Gold left','Pink right','Gold right'],(_,k)=>at(0,0,k%2?gold:pink)+(bits>>k%2&1?at(0,68,shine(gem(35,106)),.68):'')+(a===k?at(0,-76,shine(gem(12,89))+at(31,14,ring(9,k%2?'#ffb923':'#ff5493'))):'') ,199)
+ done=bits===3;why='Pollen reached matching flowers. Their seeds will feed the forest.'
+ }else{
+ const foods=[['Algae','Tiny grazers','Small fish','Heron'],['Grass','Grasshopper','Frog','Snake'],['Leaves','Caterpillar','Small bird','Hawk']][r]
+ q='Grow a food chain. Give each new arrival something to eat.';hint=foods.join(' → ')
+ if(hit){if(i===x)m.push(i);else wrong(i>x?foods[i]+' needs '+foods[i-1]+' first.':'Already here. Who eats it?')}
+ ;[2,0,3,1].forEach((k,l)=>{tool(k,foods[k]);object(105+l*130,164,shell(gem([[36,37,30,29],[38,39,40,41],[26,14,42,43]][r][k],88)),k,foods[k])})
+ status=m.map(k=>foods[k]).join(' → ');body+=array(m.length,k=>at(55+76*k,282,shine(gem([[36,37,30,29],[38,39,40,41],[26,14,42,43]][r][m[k]],79))))
+ done=m.length===4;if(done)body+=at(388,312,gem(28,149));why='Energy passes from plants to animals. The fawn joins Bindu for a drink.'
+ }
+ }
+ if(world==='itihas'){
+ const finds=[['Glass','Bead','Clay jar'],['Tile','Ring','Pot'],['Shell','Bangle','Urn']][r]
+ const jar=gem(2,108)
+ if(!j){
+ q='Brush away each layer. Which find was buried first in this undisturbed ground?';hint='The lowest layer was laid down first here.'
+ if(hit){if(x<3)m.push(x);else if(i===2)done=true;else wrong('Look below that layer. The sand has never been disturbed.')}
+ for(let k=0;k<3;k++){
+ let y=72+k*109;body+=at(58,y,'<rect width="320" y="-48" height="95" rx="15" fill="'+['#efbc68','#c08049','#884729'][k]+'" opacity=".92"/>')
+ if(k<m.length){object(452,y,shine(shell([[prism,gem(3,111),jar],[gem(44,89),gem(45,89),jar],[gem(46,89),gem(47,89),jar]][r][k])),m.length>=3?k:null,finds[k]);body+=at(212,y,ink(finds[k]))}
+ else if(k===m.length)object(221,y,gem(33,105),3,'Brush sand')}
+ if(m.length<3)tool(3,'Brush sand');else finds.forEach((v,k)=>tool(k,v))
+ why='The '+finds[2].toLowerCase()+' lay deepest. Digging or flooding can mix layers, so Anant checks the soil too.'
+ }else if(j===1){
+ const claims=['An elephant design','The price of a mango','A horse design','The owner’s age']
+ let lens=(m[0]||0)%2,n=s.solved?4:m[1]||0
+ if(hit){if(i<2)lens=i;else if(lens!==Math.floor(n/2))wrong('Move the lens to the other coin.');else if(i===2+n%2)n++;else wrong(n%2?'A picture cannot tell you that.':'Look at the stamped animal.')
+ s.moves=[lens,Math.min(3,n)]}
+ ;['Elephant','Horse'].forEach((v,k)=>object(172+k*256,172,gem(k,177)+(lens===k?shine(at(51,40,gem(23,125))):''),k,'Inspect '+v))
+ q='Inspect both coins. Can the coin itself show this?';status=claims[n]||'Both inspected';hint='Pictures are visible. Prices and ages need other evidence.'
+ tool(2,'I can see it');tool(3,'Need evidence');done=n===4;why='A design is evidence. A price requires another source. A well appears on the rim.'
+ }else if(j===2){
+ let wet=(m[1]||0)%2,h=(m[0]??1)%2
+ if(hit){if(i<2)h=i;else if(h===wet&&i===2+wet){if(wet)done=true;wet=1;note='Now raise the water for the rains.'}else wrong('Change the water first. Find the lowest dry landing.');s.moves=[h,wet]}
+ q=(wet?'Wet month. Raise':'Dry month. Lower')+' the water, then touch the lowest dry landing.';hint=wet?'Only the top remains dry.':'Reach the bottom step.'
+ body+='<path d="M30 83H220V177H330V271H560V390H30Z" fill="#b4693740" stroke="#ffdc96" stroke-width="6"/>'
+ body+=array(5,k=>at(69+113*k,(h?130:309)+k%2*9,wave,.78));object(151,83,star,3,'Top step');object(436,271,star,2,'Bottom step')
+ body+='<rect y="'+(h?120:302)+'" width="600" height="300" fill="#1383c17a"/>'
+ tool(0,'Lower water');tool(1,'Raise water');why='As the water fell, people could walk farther down to reach it.'
+ }else{
+ const parts=['Gate','Well','Wall'],years=['1420','1530','1640'],fake=r
+ q=x<3?'Build from earliest to latest. Anant found three dated plans.':'Which sign disagrees with the plans?'
+ hint='Plans · Gate 1420, Well 1530, Wall 1640.';status=hint
+ if(hit){if(x<3){if(i===x)m.push(i);else wrong('Check the earliest unused plan.')}else if(i===fake)done=true;else wrong('That date agrees. Check the century.')}
+ ;[1,2,0].forEach((k,l)=>{let v=parts[k]+' '+(m.length>=3&&k===fake?+years[k]+100:years[k]);tool(k,v);object(128+l*168,200,(m.includes(k)?shine(gem(20+k,149)):ring(61))+ink(parts[k],103),k,v)})
+ why='The '+parts[fake].toLowerCase()+' sign was a century late. The fort remembers its true order.'
+ }
+ }
+ if(beat){
+ const pattern=[[0,1,0],[1,0,1,1],[0,0,1,0]][r],target=j===2?[...pattern].reverse():pattern
+ const marks=a=>a.map(k=>k?'R':'L').join(' · ')
+ if(j===1){
+ q='Complete the garland. Follow the flowers clockwise from the star.';hint='Lotus and marigold alternate.'
+ const gap=2+r
+ if(hit){if(i===gap%2)done=true;else wrong('The neighbouring flowers should be different.')}
+ body+='<g class="'+(done||s.solved?'orbit':'')+'">'+array(8,k=>at(290+119*Math.sin(k*Math.PI/4),176-119*Math.cos(k*Math.PI/4),k===gap&&!done&&!s.solved?ring(35):gem(k%2?5:19,85)))+'</g>'+at(215,48,star,.6)
+ tool(0,'Lotus');tool(1,'Marigold')
+ }else{
+ q=j===0?'Echo Kaveri’s drums. Follow the rings from left to right.':j===2?'Bindu danced backwards! Play the steps in reverse order.':'Make four beats for the lamps. Any pattern works.'
+ hint=j===3?'Tap either drum.':marks(target)
+ if(hit&&i<2&&x<4){if(j!==3&&i!==target[x])wrong('Keep your lit lamps. Try the other side.');else m.push(i)}
+ if(j!==3){status=(j?'Dance · ':'Echo · ')+marks(pattern);tools+=button('demo','Show pattern')}
+ ;[0,1].forEach(k=>object(164+k*265,174,gem(j===2?11:8+k,160)+ink(k?'R':'L',-84)+(hit&&k===i?'<g class="ripple">'+ring(68,'none')+'</g>':''),k,k?'Right':'Left'))
+ body+=array(m.length,k=>at(72+107*k,331,'<g class="floatLamp" style="animation-delay:'+k*.15+'s">'+gem(10,79)+ink(m[k]?'R':'L',-38)+'</g>'))
+ done=m.length===(j===3?4:target.length)
+ if(j===3&&done){status='Your river · '+marks(m);tools+=button('demo','Play my pattern')+button('echo','Pass to a friend')}
+ }
+ why=['Your echo woke the first lamps. A flower is missing from their reflection.','The garland turns. Bindu tries its dance!','Reversing the order untangled Bindu’s feet. Now lead the dance.','Your own rhythm carries the lights downstream to Nani.'][j]
+ }
+ if(world==='ghar'){
+ const dish=['cardamom milk','mango mash','mint cooler'][r],keepsake=['feather','flower','leaf'][r],item=[6,5,16][r]
+ if(j===0){
+ q='Search under the flowers. Find the key, then turn it in the lock.';hint='Lift the '+['middle','right','left'][(r)]+' flower first.'
+ const key=(r+1)%3
+ if(hit){if(!x&&i===key)m.push(i);else if(x===1&&i===key)m.push(i);else if(x===2&&i===3)done=true;else wrong(x===2?'Touch the lock.':x?'Pick up the key.':'Only petals here. Look under another flower.')}
+ if(done||s.solved)body=at(300,180,shine(gem(7,260)))
+ else{row(['Left flower','Middle flower','Right flower'],(_,k)=>k===key&&m.length?m.length===1?gem(4,114):spark(0,0):gem(5,120),130)
+ object(300,268,m.length===2?gem(4,106):ring(42)+ring(14,'#ffbb45')+path('M0 5v22','gold'),3,'Turn lock')}
+ }else if(j===1){
+ q='Mend the pressed '+keepsake+'. Match the loose pieces to the missing edges.';hint='Start with the top, then the middle and bottom.'
+ const order=[1,2,0]
+ if(hit){if(order[i]===x){m.push(i);note=['“We followed a path…”','“…past an old tree…”','“…to our first picnic.”'][x]}else wrong('That edge belongs farther down the page.')}
+ done=m.length===3;const piece=k=>'<svg x="-90" y="-31" width="180" height="62" viewBox="-90 '+(k*60-90)+' 180 62" overflow="hidden">'+gem(item,180)+'</svg>'
+ body+=at(181,183,'<rect x="-106" y="-112" width="212" height="224" rx="12" fill="#6b4427" stroke="#ffde95" stroke-width="5"/><g opacity=".22">'+gem(item,180)+'</g>'+array(m.length,k=>at(0,k*60-60,shine(piece(k)))))
+ order.forEach((k,l)=>{if(k>=m.length)object(408,69+l*109,'<rect x="-95" y="-36" width="190" height="72" rx="12" fill="#101431eb" stroke="#edc27b" stroke-width="2"/>'+piece(k),l,['Middle','Bottom','Top'][l]+' piece')})
+ }else if(j===2){
+ const steps=[['Open pods','Crush seeds','Stir milk'],['Wash mango','Peel mango','Mash fruit'],['Wash leaves','Crush mint','Mix water']][r]
+ q='Make pretend '+dish+'. A splash hid the last line.';hint=steps[0]+', then '+steps[1]+'. Ask Nani next.'
+ if(hit){if(i===x)m.push(i);else wrong('Try '+[...steps.slice(0,2),'asking Nani',steps[2]][x]+' next.')}
+ status=m.length>=3?'Nani whispers “'+steps[2]+'!”':steps.slice(0,m.length).join(' → ')
+ object(181,170,gem(24+r,153),0,steps[0]);object(391,170,gem(27,165),1,steps[1])
+ ;[...steps.slice(0,2),'Ask Nani',steps[2]].forEach((v,k)=>{if(k<3||m.length>=3)tool(k,v)})
+ done=m.length===4;if(done||s.solved)body=at(245,165,shine(gem(27,184)))+at(358,96,gem(24+r,102))+at(422,257,gem(10,110))
+ }else{
+ q='Ask Nani about the '+dish+'. Which question opens a longer story?';hint='Try a question beginning with Who.'
+ if(hit){if(i===1)done=true;else{note='Nani smiles. “Yes.” What else could you ask?';s.moves=[0]}}
+ tool(0,'Was it nice?');tool(1,'Who taught you?')
+ body+=at(270,192,gem(7,263))+at(412,202,gem(24+r,132))
+ if(done||s.solved)body+=at(114,106,shine(gem(10,124)))
+ }
+ why=['The chest opens. A torn page flutters out.','“That was our first picnic!” A recipe hides on the back.','A familiar scent stirs a memory. Who taught Nani?',['“My aunt taught me. We crushed the pods by moonlight so the baby could sleep. One rolled away and the cat chased it!”','“My brother showed me under our mango tree. A parrot stole the ripest one and we laughed until it flew away.”','“A neighbour taught me. We grew mint in a cracked cup and shared the first cooler on the hottest day.”'][r]+' Ask someone you trust, or imagine a story. Keep it just between you.'][j]
+ }
+ return {body,spots,tools,q,hint,why,status,done}
+}
+function gem(n,size=100){
+ const u=n%16,a=Math.floor(n/16)
+ return '<svg class="jewel" x="'+(-size/2)+'" y="'+(-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(u%4*313.5+3)+' '+(Math.floor(u/4)*313.5+3)+' 307.5 307.5" overflow="hidden"><image filter="url(#cutout)" href="gems'+a+'.webp" width="1254" height="1254"/></svg>'
+}
+function enter(){
+ state=null;t=null;paused=false;pause.hidden=true;backdrop(0)
+ art.setAttribute('aria-label',intro[0]);art.innerHTML='<svg class="lightstage" viewBox="0 0 600 400">'+defs+at(300,192,shine(gem({ganita:17,prakriti:28,itihas:4,parampara:8,ghar:7}[world],246)))+'</svg>'
+ el('map').textContent=label+' ✦ '+Lights.labels[Lights.ids.indexOf(world)]
+ play.innerHTML=portrait+'<small>With '+guide+'</small><h1>'+intro[0]+'</h1><p>'+intro[1]+'</p><div class="row">'+trail.map((name,i)=>button('slot'+i,'<strong>'+name+'</strong><span>'+(!restore(i)?'Session only':restore(i).stage===4?'View light':Lights.read(world,i)?'Resume':'Start')+'</span>')).join('')+'</div>'+library()
+ el('save').textContent='Choose a trail · Saved separately in this browser'
+}
+function library(){return '<a class="quiet" href="library.html#'+world+'">More from '+label+'</a>'}
+let echo=null
+function draw(a){
+ const s=state,j=s.stage
+ pause.hidden=false;pause.textContent=paused?'Switch trails':'Pause here'
+ el('map').textContent=trail[t]+' · '+label+'   '+'✦ '.repeat(Math.min(4,j+Number(s.solved)))+'◇ '.repeat(Math.max(0,4-j-Number(s.solved)))
+ el('returnMap').href='index.html?trail='+t+'#worlds'
+ backdrop(Math.min(3,j))
+ let panel='<div class="mentor">'+portrait+'<strong>'+guide+'</strong></div>'
+ if(paused)panel+='<h1>Rest here</h1>'+button('resume','Keep playing','class="go"')
+ else if(j===4){
+ const route=Lights.journey(t,world)
+ art.className=''
+ play.innerHTML=panel+'<h1>'+(route.n===6?'Bindu is home!':'Keeper of the '+Lights.labels[Lights.ids.indexOf(world)])+'</h1><p>'+route.n+' of 6 lights</p><a class="go" href="'+route.link+'">'+route.text+' →</a><div class="tools">'+button('again','Play again')+library()+'</div>'
+ Mira.end(route,art,play);return
+ }else{
+ a=a||puzzle()
+ art.setAttribute('aria-label',titles[world][j])
+ art.innerHTML='<svg aria-hidden="true" class="lightstage" viewBox="0 0 600 400">'+defs+a.body+'</svg><span aria-label="Bindu" role="img" class="calf pose'+(s.solved?3:[0,1,2,0][j])+'"></span>'+(s.solved?'':a.spots)
+ panel+='<h1>'+titles[world][j]+'</h1><p>'+(s.solved?a.why:a.q)+'</p>'
+ if(a.status)panel+='<div class="insight">'+a.status+'</div>'
+ if(s.solved){
+ if(j===3&&world==='prakriti')panel+='<span aria-label="Golden peepal leaf" role="img" style="display:block;width:82px;height:82px;background:url(gems1.webp) left top/400% auto;mix-blend-mode:screen"></span>';if(beat&&j===3)panel+='<div class="tools">'+a.tools+'</div>'
+ panel+=button('next',j===3?'Collect the light':'Follow the spark →','class="go"')
+ }else panel+='<div class="tools">'+a.tools+'</div><div class="tools">'+button('hint','Show clue','class="quiet"')+button('clear','Reset puzzle','class="quiet"')+'</div>'
+ if(beat)panel+=button('sound',chimeEnabled?'Mute':'Enable sounds','class="quiet"')
+ panel+='<div role="status" class="insight">'+note+(!s.solved&&(s.help||s.miss)?' '+(s.help&&!note&&!s.miss?nudges[world][j]:a.hint):'')+'</div>'
+ }
+ play.innerHTML=panel
+}
+function demo(){
+ const a=state.stage===3?state.moves:[[0,1,0],[1,0,1,1],[0,0,1,0]][state.round%3]
+ let k=0
+ function pulse(){
+ const side=a[k++],b=art.querySelector('[data-op="p'+side+'"]')
+ art.querySelectorAll('.pulse').forEach(n=>n.classList.remove('pulse'))
+ if(side===undefined)return
+ b?.classList.add('pulse');strike(side)
+ play.querySelector('[role=status]').textContent=k+' · '+(side?'Right':'Left')
+ timer=setTimeout(pulse,750)
+ }
+ pulse()
+}
+function stop(){clearTimeout(timer);echo=null;note=''}
+function start(i){stop();t=i;const s=restore(i);locked=!s;state=s||blank();paused=false;el('save').textContent=locked?'Session only · Earlier save untouched':trail[t]+' · '+label;draw();if(beat&&!state.stage&&!state.solved)demo()}
+pause.onclick=()=>{stop();if(paused)enter();else{paused=true;draw()}}
+art.onclick=play.onclick=e=>{
+ const op=e.target.closest('[data-op]')?.dataset.op
+ if(!op)return
+ clearTimeout(timer);note=''
+ if(op.startsWith('slot'))return start(+op.slice(-1))
+ const s=state
+ if(op==='demo')return demo()
+ if(op==='sound'){soundChoice();return draw()}
+ if(op==='resume'){paused=false;return draw()}
+ if(op==='echo'){
+ echo=[];art.insertAdjacentHTML('beforeend',[0,1].map(i=>button('p'+i,'','class="touch" aria-label="'+(i?'Right':'Left')+'" style="left:'+(164+i*265)/6+'%;top:43.5%"')).join(''))
+ play.querySelector('.tools').innerHTML=button('demo','Show again')+button('cancel','End duet')
+ return demo()
+ }
+ if(op==='cancel'){stop();return draw()}
+ if(echo){
+ const k=+op.slice(1);strike(k)
+ if(k===s.moves[echo.length])echo.push(k);else note='Try the other drum.'
+ if(echo.length===s.moves.length){stop();note='A perfect echo!';return draw()}
+ play.querySelector('[role=status]').textContent=note||echo.length+' of 4';return
+ }
+ let a
+ if(op==='next'&&s.solved)state={...blank(s.round),stage:s.stage+1,hints:s.hints,tries:s.tries}
+ else if(op==='again'&&s.stage===4)state=blank(s.round+1)
+ else if(s.solved||s.stage===4)return
+ else if(op==='clear')state={...blank(s.round),stage:s.stage,hints:s.hints,tries:s.tries}
+ else if(op==='hint'){if(!s.help){s.hints++;s.help=true}else note='Try this next. '}
+ else if(/^p\d$/.test(op)){
+ if(!math&&s.moves.length>=4)s.moves=[];if(beat&&s.stage!==1)strike(+op.slice(1))
+ s.miss=false;a=puzzle(op);s.solved=a.done
+ }else return
+ save();draw(a)
+ if(op==='next'||op==='again')art.scrollIntoView({block:'nearest'})
+ if(e.detail===0)(art.querySelector('[data-op="'+op+'"]')||play.querySelector('[data-op="'+op+'"]')||play.querySelector('button'))?.focus({preventScroll:true})
+}
+enter()
+const selected=new URLSearchParams(location.search).get('trail')
+if(selected==='0'||selected==='1')start(+selected)
+window.addEventListener('kautara-restored',e=>{if(e.detail===t&&t!=null&&restore(t)){stop();state=restore(t);draw()}})
+// Pointer gestures use exactly the same actions as the labelled controls.
+let gesture=null
+art.addEventListener('pointerdown',e=>{
+ if(!state||paused||state.solved||state.stage>3||!e.isPrimary)return
+ const box=art.getBoundingClientRect(),op=e.target.closest('[data-op]')?.dataset.op
+ gesture={x:e.clientX,y:e.clientY,w:box.width,op}
+})
+art.addEventListener('pointercancel',()=>gesture=null)
+art.addEventListener('pointerup',e=>{
+ const g=gesture;gesture=null
+ if(!g||!state||paused||state.solved)return
+ const dx=(e.clientX-g.x)*600/g.w,dy=(e.clientY-g.y)*600/g.w
+ if(Math.hypot(dx,dy)<24)return
+ const j=state.stage,end=document.elementFromPoint(e.clientX,e.clientY)?.closest('#art [data-op]')?.dataset.op
+ let actions=[]
+ if(math&&j===0)actions=[dx>0?1:0]
+ if(math&&j===1)actions=[0]
+ if(world==='itihas'&&!j&&state.moves.length<3)actions=[3]
+ if(world==='itihas'&&j===1)actions=[dx>0?1:0]
+ if(world==='itihas'&&j===2)actions=[dy>0?0:1]
+ if(world==='prakriti'&&j===1)actions=[dx>0?1:0]
+ if(world==='prakriti'&&j===2&&g.op&&end&&end!==g.op)actions=[+g.op.slice(1),+end.slice(1)]
+ if(world==='ghar'&&j===1&&g.op&&dx<0)actions=[+g.op.slice(1)]
+ if(!actions.length)return
+ const suppress=ev=>{if(ev.isTrusted){ev.stopImmediatePropagation();ev.preventDefault()}}
+ art.addEventListener('click',suppress,true);setTimeout(()=>art.removeEventListener('click',suppress,true),280)
+ for(const k of actions){if(state.solved)break;const b=document.querySelector('[data-op="p'+k+'"]');b?.click()}
+})
