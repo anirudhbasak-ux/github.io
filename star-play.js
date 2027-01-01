@@ -1,7 +1,7 @@
 import {createClient} from './sutra-parent-client-96650930e03a.js'
 import {runAutomatic} from './sutra-parent-automatic-5d1c97abf15e.js'
 import {readLocal,linked,subjects} from './sutra-parent-progress-0f10a9483978.js'
-import {names,grant,slotFor,exchange,select,beginRiver} from './star-link.js'
+import {dates,names,grant,slotFor,exchange,select,beginRiver} from './star-calendar.js'
 const api='https://sutra-accounts.anirudh-abf.workers.dev'
 const slot='sutra.parent.session.v1.'+api
 const el=id=>document.getElementById(id)
@@ -29,10 +29,10 @@ async function work(){
    if(b)b.textContent=names[t]+' · '+l.nickname
   }
   try{
-   await locked(()=>exchange(client,store,family,l,t,alive,notify))
+   const cloud=await locked(()=>exchange(client,store,family,l,t,alive,notify))
    if(!alive())return
    if(!game)await beginRiver(client,store,family,l,t,alive)
-   if(current===t)status(names[t]+' · Star map synced',t)
+   if(current===t)status(names[t]+(dates(store,grant(store,t)).some(d=>!cloud.starDays?.includes(d))?' · Puzzles synced · dates saved here':' · Star map synced'),t)
   }catch(err){if(current===t)status(err.message==='different'?'Two attempts kept. Finish this puzzle to sync.':'Sync paused · check Parent account.',t)}
  }
  if(map&&alive())await runAutomatic(client,store,family,{alive})
@@ -80,19 +80,19 @@ try{
  const n=b.dataset.slot??b.dataset.op?.match(/^slot([01])$/)?.[1]
  if(n!=null){choose(+n);queue()}
  })
- if(token&&[0,1].some(t=>grant(store,t)?.active)){
- client=createClient({origin:api,web:location.origin,send:fetch.bind(window),session})
  window.KCloud={sync(t,solved){
  const a=grant(store,t)
  if(solved&&a?.active&&[0,1].includes(t)&&/^(ganita|vigyan|itihas|ghar|parampara|prakriti)\.html$/.test(location.pathname.split('/').pop())){
  try{
  const now=new Date(),key='kautara.dates.'+a.id,date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')
  const history=JSON.parse(store.getItem(key)||'[]')
- store.setItem(key,JSON.stringify([...new Set([...history,date])].sort().slice(-100)))
+ store.setItem(key,JSON.stringify([...new Set([...history,date])].sort().slice(-12000)))
  }catch{}
  }
  queue(t)
  }}
+ if(token&&[0,1].some(t=>grant(store,t)?.active)){
+ client=createClient({origin:api,web:location.origin,send:fetch.bind(window),session})
  window.addEventListener('online',()=>status('Checking saved progress…',current))
  window.addEventListener('offline',()=>status('Offline · saved on this browser.',current))
  if(game)window.setInterval(()=>{if(!document.hidden&&alive()&&!job&&navigator.onLine)queue()},60000)

@@ -29,3 +29,14 @@ header a{min-height:44px;box-sizing:border-box}
 #parent-confirm{max-width:min(90vw,400px);background:#101e38;color:#fff1cf}
 #parent-confirm::backdrop{background:#040a1cdd}
 #river-entry .parentpath,.parentpath,#starmap{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;vertical-align:middle}
+
+#worlds .door i{margin-bottom:0}
+#worlds .door .companion{display:block;position:relative;z-index:2;width:clamp(48px,4.7vw,76px);aspect-ratio:1;margin:-19px auto 9px;border-radius:50%;box-sizing:border-box;border:2px solid #ffe6a0;box-shadow:0 0 0 3px #38220f,0 5px 18px #0008;background-color:#18213a;background-size:252% auto;background-position:8.55% 1.1%;transition:transform .25s}
+#worlds .door .withGuide{font:14px DM,sans-serif;color:#efce89;display:block;margin-top:5px}
+@media(prefers-reduced-motion:no-preference){#worlds .door:is(:hover,:focus-visible) .companion{transform:translateY(-3px)}}
+#worlds .door .companion.ganita{background-image:url(aryabhata.webp);background-position:50% 9%;background-size:430% auto}
+#worlds .door .companion.vigyan{background-image:url(sutra-1a7f6b5564.png);background-position:center;background-size:cover}
+#worlds .door .companion.prakriti{background-image:url(sutra-e649ea24c7.png);background-position:center;background-size:cover}
+#worlds .door .companion.itihas{background-image:url(sutra-9a571a5682.png);background-position:center;background-size:cover}
+#worlds .door .companion.parampara{background-image:url(sutra-4efb21f88d.png);background-position:center;background-size:cover}
+#worlds .door .companion.ghar{background-image:url(sutra-cf2e28851d.png);background-position:center;background-size:cover}

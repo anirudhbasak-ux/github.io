@@ -1,4 +1,4 @@
-import * as Stars from './star-link.js';
+import * as Stars from './star-calendar.js';
 import {
   subjects,
   readLocal,
@@ -489,17 +489,18 @@ export function mount(win, doc, client, storage) {
     const river=data[6]===undefined?'Unavailable':clues(data[6]?.river)+' of 18 clues'
     const libraryCount=days.size
     const riverDates=new Set((data[6]?.river?.days||[]).filter(within))
-    const starDates=new Set()
+    const starDates=new Set((data[7]?.starDays||[]).filter(within))
+    const syncedStars=starDates.size
     try{
       const t=Stars.slotFor(storage,parent,child),a=t===undefined?null:Stars.grant(storage,t)
-      if(a?.active)for(const d of JSON.parse(storage.getItem('kautara.dates.'+a.id)||'[]'))if(within(d))starDates.add(d)
+      if(a?.active)for(const d of Stars.dates(storage,a))if(within(d))starDates.add(d)
     }catch{}
     for(const d of [...riverDates,...starDates])days.add(d)
     const which=monthly?'month':'week'
     const prompt=retry?'Try “'+retry+'” again together. Ask what they would do differently.':example?'Ask your child to teach you one idea from “'+example+'”.':'Let your child pick a world. Ask what they expect to happen before trying the first clue.'
     render('report',narrow(learnerName(child)+' · '+(monthly?'Monthly':'Weekly')+' report',
       '<div class="buttons noprint">'+action('report-week','Weekly',monthly?'link':'outline',child.id)+action('report-month','Monthly',monthly?'outline':'link',child.id)+'</div>'+
-      '<p>'+pretty(first)+(day(first)===day(offset?last:when)?'':' – '+pretty(offset?last:when))+'</p><h2>'+(days.size?days.size+' recorded '+(days.size===1?'day':'days'):'No dated activity yet')+'</h2><p>'+libraryCount+' active library '+(libraryCount===1?'day':'days')+' · River Fort days '+riverDates.size+' · Star map days here '+starDates.size+'</p><small>Library and River Fort dates come from synced saves. Star puzzle dates are recorded on this browser after linking. Earlier or remote star play may only appear below.</small>'+lines.join('')+
+      '<p>'+pretty(first)+(day(first)===day(offset?last:when)?'':' – '+pretty(offset?last:when))+'</p><h2>'+(days.size?days.size+' recorded '+(days.size===1?'day':'days'):'No dated activity yet')+'</h2><p>'+libraryCount+' active library '+(libraryCount===1?'day':'days')+' · River Fort days '+riverDates.size+' · Star map days '+starDates.size+'</p><small>'+(data[7]===undefined?'Star map offline. Only local dates are available. ':starDates.size>syncedStars?'Some star dates are waiting to sync. ':'')+'A date counts once across all three activities. Star dates begin with linked play. Older undated puzzles appear in story totals only.</small>'+lines.join('')+
       '<p class="hint">Journal activities use their latest saved date. Missing data can make totals incomplete.</p><h2>Story so far · all time</h2><p>Star map · '+progress+'<br>River Fort · '+river+'</p><h2>What they learned</h2><p>'+e([math,success].filter(Boolean).join(' ')||(example?'Explored “'+example+'”. Ask them to explain one discovery.':days.size?'Practice was saved. Ask your child to show you one puzzle they solved.':'No dated answers for this period.'))+'</p><h2>Where they may need help</h2><p>'+e([retry?'Revisit “'+retry+'”. Let your child explain their first idea.':'',practice].filter(Boolean).join(' ')||'No specific difficulty appears in the saved answers.')+'</p><h2>Try together this weekend</h2><p>'+e(question||((math||practice)&&!retry?'Make a pretend shop. Take turns choosing two prices, adding them and checking the change from ₹100.':prompt))+'</p>'+
       '<div class="buttons noprint">'+action(offset?'report':'report-previous',(offset?'This ':'Previous ')+which,'outline',child.id)+action('print-report','Print or save PDF','primary',child.id)+'</div><small>Updates when opened. Your preferred period is remembered in this browser when storage is available. No email is sent.</small>'))
   }

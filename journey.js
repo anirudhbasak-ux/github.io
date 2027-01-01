@@ -1,3 +1,6 @@
+"use strict";
+const badge={vigyan:"1a7f6b5564",prakriti:"e649ea24c7",itihas:"9a571a5682",parampara:"4efb21f88d",ghar:"cf2e28851d"}[document.body.dataset.world];
+const hostName={"ganita": "Aryabhata", "vigyan": "Priya", "prakriti": "Arjun", "itihas": "The Archivist", "parampara": "Kaveri", "ghar": "Nani"}[document.body.dataset.world];
 'use strict';
 const el=id=>document.getElementById(id),world=document.body.dataset.world,label=world[0].toUpperCase()+world.slice(1);
 const play=el('play'),art=el('art'),pause=el('pause'),trail=['Sun','Moon'];
@@ -33,7 +36,7 @@ function enter(){
  paint(images[0]);
  el('map').textContent=label+'  ✦  '+Lights.labels[Lights.ids.indexOf(world)];
  pause.hidden=true;
- play.innerHTML='<span class="face"><img class="guide" src="sutra-'+guide+'.jpg" alt="'+label+' guide"></span><h1>'+title+'</h1><p>'+intro+'</p><div class="row">'+trail.map((name,i)=>{let a=load(i);return button('slot'+i,'<strong>'+name+'</strong><span>'+(!a?'Session only':a.stage===4?'View light':Lights.read(world,i)?'Resume':'Start')+'</span>')}).join('')+'</div><a class="quiet" href="library.html#'+world+'">More from '+label+'</a>';
+ play.innerHTML='<span class="face"><img class="guide" src="sutra-'+badge+'.png" alt="'+label+' guide"></span><small>With '+hostName+'</small><h1>'+title+'</h1><p>'+intro+'</p><div class="row">'+trail.map((name,i)=>{let a=load(i);return button('slot'+i,'<strong>'+name+'</strong><span>'+(!a?'Session only':a.stage===4?'View light':Lights.read(world,i)?'Resume':'Start')+'</span>')}).join('')+'</div><a class="quiet" href="library.html#'+world+'">More from '+label+'</a>';
  el('save').textContent='Choose your trail · Saved separately in this browser'
 }
 function start(i){t=i;let x=load(t);locked=!x;state=x||fresh();pause.hidden=false;el('save').textContent=locked?'Session only. Previous save left untouched.':trail[t]+' · Guest trail';draw(true)}
@@ -87,7 +90,7 @@ function draw(scroll=false){
  paint(result?after[world][j]:images[Math.min(j,3)],result&&world==='ghar'&&j===0);
  el('map').innerHTML='<small>'+label+' · '+trail[t]+' &nbsp; '+ '✦ '.repeat(count)+'◇ '.repeat(4-count)+'</small>';
  pause.textContent=paused?'Switch trails':'Pause here';
- let html='<div class="mentor"><span class="face"><img class="guide" src="sutra-'+guide+'.jpg" alt=""></span><small>'+title+'</small></div>';
+ let html='<div class="mentor"><span class="face '+(state.solved||j===4?'cheer':state.help||state.miss?'think':'')+'"><img class="guide" src="sutra-'+badge+'.png" alt=""></span><div><strong>'+hostName+'</strong><small>'+title+'</small></div></div>';
  if(paused)html+='<h1>Rest here</h1>'+button('resume','Keep playing','class="go"');
  else if(j===4){
  const journey=Lights.journey(t,world),all=journey.n===6;
