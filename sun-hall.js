@@ -12,7 +12,7 @@ function load(i){
  }catch{return null}
 }
 function save(){
- if(!locked)try{let k=Lights.key(world,t),v=JSON.stringify(state);localStorage.setItem(k,v);if(localStorage.getItem(k)===v){el('save').textContent=trail[t]+' · Saved in this browser';if(typeof KCloud!=='undefined')KCloud.sync(t,state.solved);return}}catch{}
+ state.hints=Math.min(4,state.hints);if(!locked)try{let k=Lights.key(world,t),v=JSON.stringify(state);localStorage.setItem(k,v);if(localStorage.getItem(k)===v){el('save').textContent=trail[t]+' · Saved in this browser';if(typeof KCloud!=='undefined')KCloud.sync(t,state.solved);return}}catch{}
  el('save').textContent='Session only. Keep this page open. Previous saves have been left alone.'
 }
 const button=(act,text,attr='')=>'<button data-op="'+act+'" '+attr+'>'+text+'</button>';
@@ -20,7 +20,7 @@ const elephant='bindu-sun.webp'
 const priya='<span class="face"><img class="guide" src="sutra-1a7f6b5564.png" alt="Priya"></span>'
 const colors=['#ff626a','#ff9e41','#ffdf65','#65ffc2','#52dfff','#818cff','#ce8aff']
 const titles=['A stolen sunrise','Follow the spark','The door of three moons','The rainbow peacock']
-const proof=['The prism spread white sunlight into colours. A spark escaped into the hall!','You turned the mirror and the light changed direction. Bindu caught the spark!','Three reflections brought the spark to the lock. Something stirs behind the door…','The closer your puppet came to the light, the larger its shadow grew. You woke the peacock!']
+const proof=['The prism spread white sunlight into colours. A spark escaped into the hall!','You turned the mirror and the light changed direction. Bindu caught the spark!','Three reflections brought the spark to the lock. Something stirs behind the door…','Halfway from a point lamp to a screen gives a shadow twice as tall. The prism colours the light around it. You woke the peacock!']
 const star='<path d="M0-30Q3-4 24 0Q3 4 0 30Q-3 4-24 0Q-3-4 0-30" fill="#fff9cc"/>'
 const prism='<path d="M0-39L-38 27H38Z" fill="url(#ice)" stroke="#fff6c2" stroke-width="3"/><path d="M0-39V9L-38 27M0 9L38 27" stroke="white" fill="none" stroke-width="2"/><path d="M0-39V9L38 27Z" fill="#ac4cff85"/>'
 const mirror=bit=>'<circle r="41" fill="#071536" stroke="#f5ba56" stroke-width="3"/><circle r="34" stroke="#fed889" stroke-dasharray="2 5" fill="none"/><rect transform="rotate('+(bit?-45:45)+')" x="-39" y="-7" width="78" height="14" rx="6" fill="url(#ice)" stroke="#fff8c5" stroke-width="3"/>'
@@ -39,7 +39,7 @@ function scene(){
  const spot=(op,x,y,label,pressed,kind='')=>{
   spots+=button(op,'','class="touch '+kind+'" style="left:'+x/6+'%;top:'+y/4+'%" aria-label="'+label+'"'+(pressed==null?'':' aria-pressed="'+pressed+'"')+(finished?' disabled':''))
  }
- const place=(op,x,y,label,bit)=>{body+=at(x,y,mirror(bit));spot(op,x,y,label+(bit?' rising slash':' falling slash'),bit===1)}
+ const place=(op,x,y,label,bit)=>{body+=at(x,y,mirror(bit)+(op[0]==='m'?at(-29,-29,'<circle r="19" stroke="#ffe6ae" stroke-width="2" fill="#071832"/><text y="10" font-size="29" text-anchor="middle" fill="#fff7d0">'+(+op[1]+1)+'</text>') :''));spot(op,x,y,label+(bit?' rising slash':' falling slash'),bit===1)}
  if(j===0){
   const ys=[89,197,305],target=[1,2,0][r],row=finished?target:m.length===1&&m[0]<3?m[0]:(target+1)%3,y=ys[target]
   ok=row===target
@@ -53,13 +53,17 @@ function scene(){
   const single=j===1,up=r!==1,sy=up?302:90,ty=[83,227,163][r],x=family?family.x:[382,345,416][r]
   const pos=single?[[261,197]]:[[114,sy],[114,ty],[x,ty]]
   const need=single?[+up]:[+up,+up,+(r===2)]
-  const bits=finished?need:need.map((_,i)=>+(m.includes(i))^(!up&&(single||i===2)?1:0))
-  const tx=single?261:x,dy=single?(up?56:340):ty+(need[2]?-107:112)
+
+  const corner=ty+(need[2]?-107:112)
+  if(family){pos.push([x,corner]);need.push(need[2])}
+  const scramble=family?1+3*r+[276,350,421].indexOf(x):single?1:[3,7,7][r]
+  const bits=finished?need:need.map((bit,i)=>bit^((scramble>>i)&1)^Number(m.includes(i)))
+  const tx=single?261:family?x+114:x,dy=single?(up?56:340):corner
   const points=[[12,pos[0][1]]]
   let bad=-1
   for(let i=0;i<pos.length;i++){
    const [a,b]=pos[i];points.push(pos[i])
-   if(bits[i]!==need[i]){bad=i;points.push(i===1?[22,b]:[a,bits[i]?17:383]);break}
+   if(bits[i]!==need[i]){bad=i;points.push(i%2?[22,b]:[a,bits[i]?17:383]);break}
   }
   ok=bad<0
   if(ok)points.push([tx,dy])
@@ -69,33 +73,33 @@ function scene(){
   body+=spark(tx,dy)
   if(!ok)body+=at(lx,ly,'<circle r="16" fill="#562851" stroke="#ffd974"/><path d="M-9 3Q0 15 9 3M-7-5v3M7-5v3" stroke="#fff0ab" stroke-width="3" fill="none"/>')
   pos.forEach(([a,b],i)=>place('m'+i,a,b,'Turn mirror '+(i+1),bits[i]))
-  bx=single?tx+48:Math.min(485,lx+59);by=Math.max(24,Math.min(270,ly-48))
+  bx=family?442:single?tx+48:Math.min(485,lx+59);by=Math.max(24,Math.min(270,ly-48))
   instruction=single?'Tap the mirror to send the spark to Bindu’s star.':'Turn the mirrors. Send the beam to the star on the door.'
-  result=ok?(single?'The spark tickles Bindu’s trunk.':'Light pours through the doorway!'):'Mirror '+(bad+1)+' lights a smiling carving '+(bad===1?'on the left':bits[bad]?'above':'below')+'.'
+  result=ok?(single?'The spark tickles Bindu’s trunk.':'Light pours through the doorway!'):'Mirror '+(bad+1)+' lights a smiling carving '+(bad%2?'on the left':bits[bad]?'above':'below')+'.'
   step='m'+bad;hint='Turn mirror '+(bad+1)+'. Follow the beam from the left.'
  }else{
-  const target=[3,2,4][r], [p,b,d]=finished?[1,1,target-1]:m.length===3?m:[0,0,0],ratio=d+1
+  const target=[3,4,2][r], [p,b,d]=finished?[1,1,target-1]:m.length===3?m:[0,0,0],ratio=d+1
   const x=200+344/ratio
   ok=!!(p&&b&&ratio===target)
-  instruction='Turn the mirror, light the prism and make a '+target+'× shadow. Slide the bird or tap a size.'
+  instruction='Turn the mirror and split the light. Slide the puppet towards the point lamp to cast a '+target+'× shadow. The rail shows distance, the arch shows the shadow.'
   body+='<path fill="#081435c9" stroke="#f1c77b" stroke-width="4" d="M308 262V137Q308 103 337 98Q340 60 380 60Q410 53 450 15Q488 51 522 60Q560 60 563 98Q592 103 592 137V262Z"/><path stroke="#fac963" stroke-width="2" stroke-dasharray="4 6" d="M450 24V260M315 253H584"/>'
   body+=ray([[65,0],[65,186],[b?200:0,186]])+spark(65,23)
   if(b)body+=p?fan(200,186,600,164):ray([[200,186],[600,186]])
   place('reflect',65,186,'Turn mirror',1-b)
   body+=at(200,p?186:76,prism);spot('prism',200,p?186:76,'Move prism into or out of the beam',!!p)
-  if(b)body+='<g class="shadow '+(ok?'awaken':'')+'">'+at(450,203,p?peacock:peacock.replaceAll('url(#plume)','#0c1230'),ratio*.45)+'</g>'
-  body+=at(300+(x-286)*.68,301,peacock,.68).replace('<g transform=', '<g class="puppet" transform=')
-  spot('bird',300+(x-286)*.68,301,'Slide peacock or tap to cycle size',null,'drag')
-  for(let i=1;i<=4;i++){
-   const u=300+(200+344/i-286)*.68
-   body+=at(u,333,'<circle r="5" fill="'+(i===ratio?'white':'#d39850')+'"/>')
-  }
+
+  const silhouette=peacock.replace(/(fill|stroke)="[^"]*"/g,'$1="#080c25"')
+  if(b)body+=at(450,183,silhouette,ratio*.41)
+  body+=ray([[200,314],[544,314]])+spark(200,314)+at(544,314,'<path d="M0-47V45" stroke="#fff6d0" stroke-width="6"/>')
+  body+=at(x,314,peacock,.41).replace('<g transform=', '<g class="puppet" transform=')
+  spot('bird',x,314,'Slide peacock or tap to cycle size',null,'drag')
+  for(let i=1;i<=4;i++)body+=at(200+344/i,354,'<circle r="6" fill="'+(i===ratio?'white':'#d39850')+'"/>')
   bx=69;by=260
   if(finished){
    body=fan(211,175,593,156)+at(211,175,prism)+at(439,208,peacock,1.86)+spark(475,45)
    bx=72;by=171;spots=''
   }
-  result=!b?'The light escapes to the left.':!p?'A plain shadow. Where are the colours?':'Shadow '+ratio+'× · '+(ok?'The peacock spreads its tail!':ratio<target?'Still too small.':'Too big for the arch.')
+  result=!b?'The light escapes to the left.':!p?'The puppet blocks light. Split the beam to colour the wall around the shadow.':'Shadow '+ratio+'× · '+(ok?'The peacock spreads its tail!':ratio<target?'Still too small.':'Too big for the arch.')
   hint=!b?'Turn the mirror to send light right.':!p?'Tap the crystal to split the light.':ratio<target?'Move the bird left, closer to the light.':'Move it right, away from the light.'
   step=!b?'reflect':!p?'prism':'s'+(target-1)
  }
@@ -111,7 +115,12 @@ function enter(){
  el('save').textContent='Each trail saves separately';el('returnMap').href='index.html#worlds'
  play.innerHTML=priya+'<small>With Priya</small><h1>The stolen sunrise</h1><p>Bindu sneezed. The morning vanished into a crystal!</p><div class="row">'+trail.map((n,i)=>button('slot'+i,n+' · '+(Lights.read(world,i)?'Resume':'Start'))).join('')+'</div>'
 }
-function start(i){
+function remember(i){
+ const u=new URL(location.href)
+ if(i==null)u.searchParams.delete('trail');else u.searchParams.set('trail',String(i))
+ history.replaceState(history.state,'',u)
+}
+function start(i){remember(i);
  t=i;const v=load(t);locked=!v;state=v||fresh();paused=false;family=null;clue=''
  el('save').textContent=locked?'Session only. Previous save left untouched.':trail[t]+' · Vigyan'
  draw(true)
@@ -142,11 +151,11 @@ function draw(scroll=false){
   art.innerHTML='<svg class="lightstage" viewBox="0 0 600 400" aria-hidden="true">'+defs+a.body+'</svg><span class="calf pose'+(a.ok?[1,3,1,3][j]:[0,1,2,0][j])+'" role="img" aria-label="Bindu '+(a.ok?'celebrates':['watches the sky','chases the spark','inspects the carving','watches the puppet'][j])+'" style="left:'+Math.min(a.bx,457)/6+'%;top:'+Math.max(0,Math.min(a.by,261))/4+'%"></span>'+a.spots
   panel+='<h1>'+(family&&family.edit?'Set a moon door':titles[j])+'</h1>'
   if(family&&family.edit){
-   panel+='<p>Place the last mirror and choose a door. Then hand the puzzle to someone else.</p><div class="row">'+['Near','Middle','Far'].map((n,i)=>button('x'+i,n,'aria-pressed="'+(family.x===[276,350,421][i])+'"')).join('')+'</div><div class="row">'+['East','South','North'].map((n,i)=>button('y'+i,n,'aria-pressed="'+(family.layout===i)+'"')).join('')+'</div>'+button('pass','Pass the maze →','class="go"')
+   panel+='<p>Place the last pair of mirrors and choose a door. Then hand the puzzle to someone else.</p><div class="row">'+['Near','Middle','Far'].map((n,i)=>button('x'+i,n,'aria-pressed="'+(family.x===[276,350,421][i])+'"')).join('')+'</div><div class="row">'+['East','South','North'].map((n,i)=>button('y'+i,n,'aria-pressed="'+(family.layout===i)+'"')).join('')+'</div>'+button('pass','Pass the maze →','class="go"')
   }else if(done){
-   panel+='<p role="status">'+proof[j]+'</p>'+(family?button('make','Build another maze')+button('leave','Back to my light','class="go"'):button('next',j===3?'Place my Prism light ✦':'Follow Bindu →','class="go"'))
+   panel+='<p role="status">'+(family?'Four mirrors brought your spark home.':proof[j])+'</p>'+(family?button('make','Build another maze')+button('leave','Back to my light','class="go"'):button('next',j===3?'Place my Prism light ✦':'Follow Bindu →','class="go"'))
   }else{
-   panel+='<p>'+a.instruction+'</p>'
+   panel+='<p>'+a.instruction+'</p>';if(!family&&Lights.read('ganita',t)===2)panel+=button('feather','Feather · uncover a clue','class="quiet"')
    if(j===3)panel+='<div class="row sizes">'+[0,1,2,3].map(i=>button('s'+i,(i+1)+'×','aria-label="Set shadow to '+(i+1)+' times" aria-pressed="'+((state.moves.length===3?state.moves[2]:0)===i)+'"')).join('')+'</div>'
    panel+='<p id="response" role="status">'+a.result+' '+(clue&&!a.ok?a.hint:'')+'</p><div class="row">'+(a.ok?button('check',j===3?'Wake the peacock':'Catch the spark','class="go"'):button('hint',clue?'Show one step':'Show clue'))+button('clear','Reset puzzle','class="quiet"')+'</div>'
   }
@@ -157,6 +166,12 @@ function draw(scroll=false){
 function change(op){
  if(op.startsWith('slot'))return start(+op.slice(-1))
  if(t==null)return
+ if(op==='feather'){
+ const svg=art.querySelector('svg');if(!svg)return
+ svg.querySelector('.wing')?.remove()
+ svg.insertAdjacentHTML('beforeend','<g class="wing"><svg x="223" y="128" width="126" height="126" viewBox="627 314 313 313" overflow="hidden"><image href="gems0.webp" width="1254" height="1254"/></svg>'+fan(317,174,598,98)+'</g>')
+ el('response').textContent=scene().hint;return
+ }
  const n=Number(op.slice(-1))
  if(op==='leave'){family=null;clue='';const saved=load(t);if(saved&&!locked)state=saved;return draw(true)}
  if(op==='make'){family={moves:[],layout:0,x:350,edit:true,done:false};clue='';return draw(true)}
@@ -200,7 +215,7 @@ function change(op){
  const target=document.querySelector('[data-op="'+dest+'"]')||play.querySelector('button')
  target?.focus({preventScroll:true})
 }
-pause.onclick=()=>{if(family)return change('leave');if(paused)return enter();paused=true;draw(true)}
+pause.onclick=()=>{if(family)return change('leave');if(paused){remember(null);return enter()}paused=true;draw(true)}
 play.onclick=art.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled&&b.dataset.op)change(b.dataset.op)}
 art.onpointerdown=e=>{
  const b=e.target.closest('.drag')
@@ -215,7 +230,7 @@ art.onpointermove=e=>{
  drag.moved=true
  const box=art.getBoundingClientRect(),bird=state.stage===3
  const pos=bird?(e.clientX-box.left)*600/box.width:(e.clientY-box.top)*400/box.height
- const stops=bird?[475,358,320,300]:[89,197,305]
+ const stops=bird?[544,372,314.667,286]:[89,197,305]
  const i=stops.reduce((best,p,k)=>Math.abs(p-pos)<Math.abs(stops[best]-pos)?k:best,0)
  drag.op=(bird?'s':'i')+i
  b.style.translate=(bird?dx:0)+'px '+(bird?0:dy)+'px'

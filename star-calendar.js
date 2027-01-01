@@ -13,8 +13,9 @@ export function collect(s,t){
  const x=JSON.parse(raw),math=w==='ganita'
  const fields=['round','stage','tries','hints','miss','solved','help',...(math?['mask','n']:['moves'])]
  ok(Object.keys(x).length===fields.length&&fields.every(k=>Object.hasOwn(x,k)))
- ok(['round','stage','tries','hints'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)&&x.stage<=4&&x.hints<=4&&['miss','solved','help'].every(k=>typeof x[k]==='boolean'))
+ ok(['round','stage','tries','hints'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)&&x.stage<=4&&['miss','solved','help'].every(k=>typeof x[k]==='boolean'))
  ok(math?Number.isInteger(x.mask)&&Number.isInteger(x.n):Array.isArray(x.moves)&&x.moves.length<=6&&x.moves.every(m=>Number.isInteger(m)&&m>=0&&m<4))
+ x.hints=Math.min(4,x.hints)
  data[w]=x
  }
  return data

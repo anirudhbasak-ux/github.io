@@ -1,7 +1,7 @@
 import {createClient} from './sutra-parent-client-96650930e03a.js'
 import {runAutomatic} from './sutra-parent-automatic-5d1c97abf15e.js'
 import {readLocal,linked,subjects} from './sutra-parent-progress-0f10a9483978.js'
-import {dates,names,grant,slotFor,exchange,select,beginRiver} from './star-calendar.js'
+import {dates,names,grant,slotFor,exchange,select,beginRiver} from './star-calendar.js?v=85de247118'
 const api='https://sutra-accounts.anirudh-abf.workers.dev'
 const slot='sutra.parent.session.v1.'+api
 const el=id=>document.getElementById(id)

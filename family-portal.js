@@ -1,4 +1,4 @@
-import * as Stars from './star-calendar.js';
+import * as Stars from './star-calendar.js?v=85de247118';
 import {
   subjects,
   readLocal,

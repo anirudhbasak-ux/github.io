@@ -33,3 +33,22 @@ body[data-world] #art.hall:before{background-image:linear-gradient(#070d3066,#08
 #art .orbit{animation-fill-mode:backwards}
 #art .touch.pulse{border-color:#fffaca}
 #art .jewel{mix-blend-mode:normal}
+
+#art .current .sunRay{stroke:#27cdef;stroke-width:15;filter:drop-shadow(0 0 7px #0080ab)}
+#art .current .thread{stroke:#ccffff}
+#art.lit:before{filter:brightness(1.45) saturate(1.25)}
+#art.pollinate [data-piece],#art.reflecting [data-piece]{filter:drop-shadow(0 0 10px #ffe388)}
+#art .orbit{transform-origin:0 0;transform-box:view-box;animation:turnFlowers 3s ease-in-out}
+@keyframes turnFlowers{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+#art .swim{animation:swim 2.5s ease-in-out 2 alternate}
+@keyframes swim{to{transform:translate(11px,-14px)}}
+#art .spoon{animation:turnFlowers 2.4s ease both}
+#art .spell{animation:spell 2.7s both}
+@keyframes spell{0%,100%{opacity:0}30%,68%{opacity:1;transform:translateY(20px)}}
+#art.hall{touch-action:none}
+body[data-world=itihas] #art .calf,body[data-world=ghar] #art .calf{width:16%}
+#play .evidence{width:100%;color:#ffdc85}
+#play summary{cursor:pointer;min-height:44px}
+#play .tools{margin:6px 0}
+@media(max-height:500px) and (orientation:landscape){body[data-world] article{display:grid;grid-template-columns:45% 55%;max-width:100%;align-items:start}#art.hall{position:sticky;top:0}#play{padding:8px}#play h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){#art .spell{opacity:.85}}
