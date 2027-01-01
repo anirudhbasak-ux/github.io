@@ -1,6 +1,6 @@
-import {items,hooks} from './atlas-data.js'
-import {reader,complete,record} from './atlas-store.js'
-import {play} from './atlas-studio.js'
+import {items,hooks} from './atlas-data.js?v=9'
+import {reader,complete,record} from './atlas-store.js?v=9'
+import {play} from './atlas-studio.js?v=9'
 const $=id=>document.getElementById(id),root=$('atlas'),q=new URLSearchParams(location.search),t=['0','1'].includes(q.get('trail'))?+q.get('trail'):-1
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),link=(to,text,c='')=>'<a class="'+c+'" href="'+to+'">'+text+'</a>'
 const base='atlas.html?trail='+t,world=q.get('world'),url=w=>base+'&world='+w,back=w=>link(w+'.html?trail='+t,'‹ Back to Bindu')
@@ -15,9 +15,9 @@ function show(){
  const band=age<8?0:age<11?1:2,done=x=>complete(s,r,x),all=items.filter(x=>x.age<=age).sort((a,b)=>a.rank[band]-b.rank[band])
  const groups=[...new Set(all.filter(x=>!x.side).map(x=>x.group))],trail=g=>all.filter(x=>x.group===g),finished=g=>trail(g).every(done)
  const gate=w=>'<span class="gate '+w+'"></span>',heading='<small>'+['Sun','Moon'][t]+' ✦ '+all.filter(done).length+' of '+all.length+' discoveries · '+groups.filter(finished).length+' of '+groups.length+' pages</small>'
- $('progress').innerText=r.link?'Linked library · maths discoveries count as practice.':'Saved on this browser for '+['Sun','Moon'][t]+'.'
+ $('progress').innerText=r.link?'Atlas practice is saved separately from finished lessons.':'Saved on this browser for '+['Sun','Moon'][t]+'.'
  if(!Lights.ids.includes(world)){
- root.innerHTML=heading+'<h1>Explorer’s Atlas</h1><p>Each trail hides a mystery. Solve it to paint a page in your book.</p><div class="grid">'+Lights.ids.map(w=>{
+ root.innerHTML=heading+'<h1>Explorer’s Atlas</h1><p>Atlas discoveries are separate from library lessons. Solve a mystery to paint a page in your book.</p><div class="grid">'+Lights.ids.map(w=>{
  const gs=groups.filter(g=>trail(g)[0].world===w)
  return link(url(w),gate(w)+cap(w)+'<small>'+(gs.length?gs.filter(finished).length+' / '+gs.length+' pages':'Side quests')+'</small>')}).join('')+'</div>'+choices+'<p><small>Choose a different age to explore other puzzles. Your discoveries stay saved.</small></p>';bind();return
  }
@@ -38,16 +38,16 @@ function show(){
  }catch{$('hint').textContent='Could not save. Close other lessons and check the selected trail before trying again.';return false}
  const linkId=x.subject==='ganita'?x.id.slice(7):x.id
  const library='library.html?atlasTrail='+t+'&atlasWorld='+w+'#'+x.subject+'/try-'+band+'/'+linkId
- return '<h2>✦ '+(!side&&!next?'Atlas page earned':'Discovery saved')+'</h2><p>'+text+'</p>'+(side?'<p>Look for the new seal beside Bindu’s discovery link.</p>':'')+'<nav>'+(side?link(w+'.html?trail='+t,'Return to Bindu','gold'):next?link(u+'&play='+next.n,'Next · '+title(next),'gold'):link(u+'&page='+x.n,'See my page','gold'))+'</nav>'+link(library,'Full library lesson ↗')
+ return '<h2>✦ '+(!side&&!next?'Atlas page earned':'Discovery saved')+'</h2><p>'+text+'</p>'+(side?'<p>Look for the new seal beside Bindu’s discovery link.</p>':'')+'<nav>'+(side?link(w+'.html?trail='+t,'Return to Bindu','gold'):next?link(u+'&play='+next.n,'Next · '+title(next),'gold'):link(u+'&page='+x.n,'See my page','gold'))+'</nav>'+link(library,'Try the separate library lesson ↗')
  }
  document.body.dataset.world=w
  const seen=done(x)
- play($('game'),x,finish,seen,age);return
+ play($('game'),x,finish,seen,age,r.owner);return
  }
  const page=all.find(x=>x.n===+q.get('page')&&x.world===w&&!x.side)
  if(page){
  const group=page.group,seq=trail(group),next=seq.find(x=>!done(x))
- const coords=seq.map((x,i)=>[42+456*i/(seq.length-1),75+Math.sin((page.n+i)*1.8)*37])
+ const coords=seq.map((x,i)=>[42+456*i/Math.max(1,seq.length-1),75+Math.sin((page.n+i)*1.8)*37])
  const constellation='<svg class="skyline" viewBox="0 0 540 150" role="img" aria-label="'+seq.filter(done).length+' of '+seq.length+' stars lit"><polyline points="'+coords.join(' ')+'" fill="none" stroke="#aa915e" stroke-width="2"/>'+coords.map(([a,b],i)=>'<g transform="translate('+a+' '+b+')"><path d="M0 -23 Q3 -3 20 0 Q3 3 0 23 Q-3 3 -20 0 Q-3 -3 0 -23" fill="'+(done(seq[i])?'#ffe594':'#1a2c51')+'" stroke="#f6cb81"/></g>').join('')+'</svg>'
  root.innerHTML=heading+'<div class="paper">'+constellation+'<h1>'+group+'</h1><p>'+hooks[group]+'</p>'+(next?link(u+'&play='+next.n,'Continue · '+title(next),'gold'):'<h2>✦ Page complete</h2><p>Show someone your favourite discovery. What changed when you tried again?</p>')+seq.map(row).join('')+'</div>'+link(u,'‹ '+cap(w))+foot;return
  }

@@ -1,11 +1,12 @@
-import {tasks} from './atlas-tasks.js'
-const line=(x,y,a,b,c='#ffd883',d=5)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+d+'" stroke-linecap="round"/>'
-const orb=(x,y,r,c='url(#sun)')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+import {tasks} from './atlas-tasks.js?v=9'
+const solid={'url(#sun)':'#ffdf74','url(#jade)':'#57b68b','url(#sea)':'#32bcd6'}
+const line=(x,y,a,b,c='#ffd883',d=5)=>d>=8?G(x,y,'<g transform="rotate('+Math.atan2(b-y,a-x)*180/Math.PI+')">'+rect(-d/2,-d/2,Math.hypot(b-y,a-x)+d,d,c,d/2)+'</g>'):'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+(solid[c]||c)+'" stroke-width="'+d+'" stroke-linecap="round"/>'
+const orb=(x,y,r,c='url(#sun)')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+enamel9(c)+'"/>'
 const label=(x,y,v)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+v+'</text>'
-const path=(d,c='url(#bronze)')=>'<path d="'+d+'" fill="'+c+'" stroke="#ffdc90" stroke-width="2"/>'
+const path=(d,c='url(#bronze)')=>'<path d="'+d+'" fill="'+enamel9(c)+'" stroke="#ffdc90" stroke-width="2"/>'
 const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
-const shell=inside=>'<div class="sky"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#52edf2"/><stop offset="1" stop-color="#0e4192"/></linearGradient><radialGradient id="jade"><stop stop-color="#9bedba"/><stop offset="1" stop-color="#096459"/></radialGradient><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="sun" cx=".4" cy=".3" r=".72"><stop stop-color="white"/><stop offset=".4" stop-color="#ffdf74"/><stop offset="1" stop-color="#c25b0e"/></radialGradient><linearGradient id="bronze"><stop stop-color="#6e2916"/><stop offset=".27" stop-color="#ffbd65"/><stop offset=".65" stop-color="#9e3e18"/><stop offset="1" stop-color="#441331"/></linearGradient></defs>'+inside+'</svg><div class="calf"></div></div>'
-const pot=(x,y)=>'<g transform="translate('+x+' '+y+')">'+path('M-32 -40 Q-15 -30 -44 -4 Q-65 30 -28 52 Q0 62 28 52 Q65 30 44 -4 Q15 -30 32 -40Z')+path('M-34 -40Q0 -52 34 -40 Q0 -30 -34 -40','#281128')+path('M-48 9Q0 26 48 9L47 20Q0 36 -47 20Z','#087f86')+series(7,i=>orb(i*13-39,21-0.005*(i*13-39)**2,3))+'</g>'
+const shell=inside=>'<div class="sky"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><clipPath id="cameo9"><circle cx="0" cy="0" r="29"/></clipPath>'+materials9(inside)+'<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#52edf2"/><stop offset="1" stop-color="#0e4192"/></linearGradient><radialGradient id="jade"><stop stop-color="#9bedba"/><stop offset="1" stop-color="#096459"/></radialGradient><filter id="cutout" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 4 3 0 -0.76"/></filter><radialGradient id="sun" cx=".4" cy=".3" r=".72"><stop stop-color="white"/><stop offset=".4" stop-color="#ffdf74"/><stop offset="1" stop-color="#c25b0e"/></radialGradient><linearGradient id="bronze"><stop stop-color="#6e2916"/><stop offset=".27" stop-color="#ffbd65"/><stop offset=".65" stop-color="#9e3e18"/><stop offset="1" stop-color="#441331"/></linearGradient></defs>'+inside+'</svg><div class="calf"></div></div>'
+const pot=(x,y)=>J(80,x,y,124)
 const lab={
 5:['Raman’s notebook is blank. Test both samples, then repeat the first reading.',['Water','Oil'],[0,1,0],'A tiny part of the light scattered by molecules changes colour. The repeated line is our clue.'],
 6:['Light the middle diya. The incoming beam meets the normal at 45°.',['25°','45°','65°'],[1],'The angles on either side of the normal match.'],
@@ -16,6 +17,10 @@ const lab={
 40:['Set out the three pots. Try damp air, then dry air. Watch the bare clay pot.',['Set pots','Damp air','Dry air'],[0,1,2],'Water seeps through bare clay and evaporates faster in dry air, carrying heat away.'],
 41:['Try to reverse each change. Freeze the water, unfold the paper, then test the rusty nail.',['Freeze','Unfold','Wipe'],[0,1,2],'Ice forms again and paper opens. Wiping cannot turn rust back into iron.'],
 42:['Place tamarind water, pure water, then baking soda solution on the model scale.',['Below 7','At 7','Above 7'],[0,1,2],'Acidic, neutral, basic. These are virtual samples. Never taste or mix unknown substances.']}
+function J(n,x,y,size){
+ const i=n%16
+ return '<svg x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(i%4*313.5+3)+' '+(Math.floor(i/4)*313.5+3)+' 307.5 307.5" overflow="hidden"><image filter="url(#cutout)" href="paint'+Math.floor(n/16)+'.webp" width="1254" height="1254"/></svg>'
+}
 function relic(n,x,y,size){
  const i=n%16
  return '<svg x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+(i%4*313.5+3)+' '+(Math.floor(i/4)*313.5+3)+' 307.5 307.5" overflow="hidden"><image filter="url(#cutout)" href="gems'+Math.floor(n/16)+'.webp" width="1254" height="1254"/></svg>'
@@ -32,7 +37,7 @@ function picture(n,k,v,m){
  if(n===12)return series(3,i=>i<k?(i===2?label(440,150,"Tiger"):relic([38,28][i],106+167*i,145,155)):orb(106+167*i,145,18,'#7083a1'))
  if(n===13||n===14||n===15||n===16)return relic([0,33,2,1][n-13],202,144,221)+relic(k===m?4:23,356+k*25,164,145)
  if(n===17)return series(16,i=>{let a=i*Math.PI/8;return orb(267+110*Math.sin(a),150-110*Math.cos(a),i===0&&k===5?21:11,i<k*4?'url(#sun)':'#7c89c2')})+relic(8,267,150,132)
- if(n===18)return group(265,148,'<g style="transform:rotate('+(45*k+(v===0?30:v===2?60:0))+'deg);transition:transform .4s">'+series(8,i=>'<ellipse transform="rotate('+45*i+')" cy="-65" rx="23" ry="59" fill="url(#bronze)" stroke="#ffdf77" stroke-width="2"/>')+orb(0,0,27)+'</g>')
+ if(n===18)return group(265,148,'<g style="transform:rotate('+(45*k+(v===0?30:v===2?60:0))+'deg);transition:transform .4s">'+series(8,i=>'<ellipse transform="rotate('+45*i+')" cy="-65" rx="23" ry="59" fill="'+(i?'url(#bronze)':'#ed6881')+'" stroke="#ffdf77" stroke-width="2"/>')+orb(0,0,27)+'</g>')
  if(n===19)return series(12,i=>{let a=i*Math.PI/6;return label(270+124*Math.sin(a),155-111*Math.cos(a),i+1)})+relic(11,270,146,130)+orb(270+(k===2?-62:0),k===2?71:55,7)
  if(n===20)return series(3,i=>relic(i===2?11:8+i,110+153*i,174-i*36,k>i?145:88)+label(110+153*i,257,['Sa','Re','Ga'][i]))
  if(n===23)return relic(24,241,135,194)+series(k*3,i=>orb(158+33*i,255,8,'#cf9456'))
@@ -46,7 +51,7 @@ function picture(n,k,v,m){
 
 function model(n,k,v,m){
  const a=[110,270,430]
- const special=custom(n,k,v,m)||picture(n,k,v,m)
+ const special=gallery9(n,k,v,m)||paint9(n,k,v,m)||custom(n,k,v,m)||picture(n,k,v,m)
  if(special)return special
  if(n===5)return pot(260,155)+line(55,160,240,160,'#64fff3')+line(275,160,515,160,'#64fff3')+(v>=0?line(275,160,515,v?110:92,'#ff94cb',3)+label(390,60,v?'Oil':'Water'):'')+series(k,i=>orb(130+i*58,245,8))
  if(n===6){let b=[25,45,65];return line(125,245,465,245)+line(265,245,265,24,'#babfff',2)+line(75,55,265,245)+b.map((d,i)=>{let x=265+199*Math.sin(d*Math.PI/180),y=245-199*Math.cos(d*Math.PI/180);return (v===i?line(265,245,x,y)+orb(x,y-12,14):'')+path('M'+(x-21)+' '+y+' q21 36 42 0Z')}).join('')}
@@ -54,15 +59,15 @@ function model(n,k,v,m){
  if(n===8)return rays(80+110*v,47+17*(v-2)**2)+line(80,235,480,235)+line(280,230,280,128)+line(280,230,280+(2-v)*86,218,'#8baddb',12)+series(k,i=>orb([452,280,108][i],242,7))
  if(n===38)return (v>=0?'<g class="pour">'+series(6,i=>orb(240+8*(i%2),26+i*12,6,'#f2b567'))+'</g>':'')+path('M140 112 Q265 290 390 112Z','#475072')+series(v===1?21:7,i=>line(155+i*(v===1?11:33),120,265+(i-(v===1?10:3))*4,188,'#cedcf6',2))+series(7,i=>orb(184+i*26,v===0?245:102+i%2*15,8,'#96c77c'))+(v>=0?series(5,i=>orb(254+i%2*20,207+16*i,5)):'')
  if(n===39)return '<ellipse cx="270" cy="160" rx="164" ry="'+(50+k*14)+'" fill="#fff0c9"/>'+series(k*9,i=>orb(145+(i*47)%250,132+i*27%66,5+i%6,'#c69565'))+(k===3?line(107,154,432,154,'#724126',7):'')
- if(n===40)return (k?a.map((x,i)=>pot(x,161)+label(x,252,['Bare','Glazed','Metal'][i])+series(i?0:v===2?9:v===1?2:0,j=>'<g class="mist" style="animation-delay:-'+j/5+'s">'+orb(x-29+9*j,54+j*14%46,4,'#8cf9ff')+'</g>')).join(''):a.map(x=>'<g opacity=".65">'+pot(x,161)+'</g>').join(''))
+ if(n===40)return (k?a.map((x,i)=>J(80+i,x,161,141)+label(x,252,['Bare','Glazed','Metal'][i])+series(i?0:v===2?9:v===1?2:0,j=>'<g class="mist" style="animation-delay:-'+j/5+'s">'+orb(x-29+9*j,54+j*14%46,4,'#8cf9ff')+'</g>')).join(''):a.map((x,i)=>'<g opacity=".65">'+J(80+i,x,161,141)+'</g>').join(''))
  if(n===41)return (k?path('M60 118h88v85H60Z','#9ae8ff'):orb(104,164,38,'#319fcc'))+path('M210 115h'+(k>1?112:48)+'v88H210Z','#ffeecc')+line(412,112,412,205,'#bd6130',15)+line(389,112,435,112,'#bd6130',12)
  if(n===42)return a.map((x,i)=>orb(x,152,55,['#c54663','#14786b','#635dbc'][i])+label(x,160,['&lt; 7','7','> 7'][i])+(k>i?label(x,245,['Tamarind','Water','Soda'][i]):'')).join('')
  return bespoke(n,k,v,m)
 }
-export function play(root,x,finish,replay,age){
+export function play(root,x,finish,replay,age,owner){
  const n=x.n
- const easy={51:['Point to the long string, then the short string.',['Short','Long'],[1,0],'A shorter vibrating length can make a higher sound.'],55:['Find two stars, then join them.',['Join','Star'],[1,1,0],'We imagine lines between stars.'],121:['Help the doll sit. Choose flat ground, then a wide seat.',['Wide seat','Flat ground'],[1,0],'A wide seat helps the doll stay steady.']}
- const [question,options,seq,why]=(age<7&&easy[n])||lab[n]||stories[n]||tasks[n]
+ const easy={13:['Find the twin elephant seals. Tap the matching pair, then the question mark.',['🐘 🐘','🐘 🐟','?'],[0,2],'We can match the animals. The writing on these seals is still a mystery.'],51:['Point to the long string, then the short string.',['Short','Long'],[1,0],'A shorter vibrating length can make a higher sound.'],55:['Find two stars, then join them.',['Join','Star'],[1,1,0],'We imagine lines between stars.'],121:['Help the doll sit. Choose flat ground, then a wide seat.',['Wide seat','Flat ground'],[1,0],'A wide seat helps the doll stay steady.']}
+ const [question,options,seq,why]=(age<7&&n!==121&&easy[n])||lab[n]||stories[n]||tasks[n]
  let misses=0,helped=false,start=Date.now()
  const sheet={ganita:'sky',vigyan:n>=38&&n<=42?'memory':'rainbow',itihas:'forest',ghar:'memory',parampara:'river',prakriti:'worlds'}[x.world]
  const slot=x.world==='prakriti'?1:x.world==='itihas'?2+n%2:x.world==='parampara'?1+n%3:n>=38&&n<=42?2:n%4
@@ -70,30 +75,65 @@ export function play(root,x,finish,replay,age){
  root.style.setProperty('--pos',(slot%2?'100%':'0%')+' '+(slot>1?'100%':'0%'))
  let k=0,v=n===8?1:-1,busy=false
  const order=options.map((_,i)=>i)
- if(replay&&n!==42)order.reverse()
- root.innerHTML='<div id="picture" role="img" aria-label="'+x.title+'"></div><div id="path"></div><p>'+question+'</p>'+(n===8?'<input aria-label="Sun position" type="range" min="0" max="4" value="1">':'')+'<small>Tap a piece or drag it into the picture</small><div class="controls">'+order.map(i=>'<button data-m="'+i+'">'+options[i]+'</button>').join('')+'</div><p id="hint" role="status"></p><div id="reward"><button id="clue">Show clue</button></div>'
+ if(replay&&n!==42)for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ root.innerHTML='<div id="picture" role="img" aria-label="'+x.title+'"></div><div id="path"></div><p>'+question+'</p>'+(n===8?'<input aria-label="Sun position" type="range" min="0" max="4" value="1">':'')+'<small>Tap a piece or drag it into the picture</small><div class="controls">'+order.map(i=>'<button data-m="'+i+'">'+(age<=7?icon9(n,i,options[i]):'')+(n===13&&age<7&&i<2?'<span class="sr9">'+(i?'Elephant and fish':'Two elephants')+'</span>':options[i])+'</button>').join('')+'</div><p id="hint" role="status"></p><div id="reward"><button id="clue">Show clue</button> <button id="read">Read to me</button></div>'
  const targets=n===51&&!(age<7)?null:hit8[n]
  const message=root.querySelector('.controls').previousElementSibling
  message.textContent=n===8?'Slide the Sun, then mark the shadow.':n===51&&!targets?'Tap a choice or drag it to the strings.':targets?'Tap the picture or use the buttons below.':'Drag a piece to the glowing star, or tap a button.'
+ const key='atlas.step.9.'+owner+'.'+n+'.'+age
  let wrong=false
+ try{
+ const a=JSON.parse(sessionStorage.getItem(key))
+ if(a&&Number.isInteger(a.k)&&a.k>=0&&a.k<seq.length&&Number.isInteger(a.v)&&a.v>=0&&a.v<(n===8?5:options.length)){
+ k=a.k;v=a.v;wrong=!!a.w;helped=!!a.h;misses=Math.max(0,Math.min(999,Number(a.m)||0))
+ }
+ }catch{}
+ function remember(){try{sessionStorage.setItem(key,JSON.stringify({k,v,w:wrong,h:helped,m:misses}))}catch{}}
+ const explain=()=>response(n,k,v,options,seq)
+
  const draw=()=>{
- root.querySelector('#picture').innerHTML=shell(model(n,k,v,seq.length)+marker8(n,k,seq))
+ root.querySelector('#picture').innerHTML=shell((wrong&&experiment9(n,k,v,options)||model(n,k,wrong&&![1,2,6,7,8,50].includes(n)?-1:v,seq.length))+(wrong?trial(n,k,v,options,seq):marker8(n,k,seq)))
  const scene=root.querySelector('#picture')
  scene.setAttribute('aria-label',x.title+' · '+k+' of '+seq.length)
  scene.classList.toggle('misstep',wrong)
+ if(!wrong&&k<seq.length){
+ const svg=scene.querySelector('svg'),mark=svg.lastElementChild
+ if(mark?.hasAttribute('data-aim')){
+ const p=point8(n,k)
+ for(const t of svg.querySelectorAll('text')){
+ const b=t.getBoundingClientRect(),r=svg.getBoundingClientRect(),cx=r.left+p[0]*r.width/600,cy=r.top+(p[1]-33)*r.height/300
+ if(cx>b.left-12&&cx<b.right+12&&cy>b.top-10&&cy<b.bottom+10)mark.lastElementChild.setAttribute('transform','translate(0 '+(p[1]>230?-48:43)+')')
+ }
+ }
+ }
  
  root.querySelector('#path').innerHTML=seq.slice(0,k).map(i=>'<span class="rune">'+(n===8?({0:'Morning',2:'Noon',4:'Afternoon'})[i]:options[i])+'</span>').join(' › ')
  }
+ const say=root.querySelector('#read')
+ if(window.speechSynthesis)say.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(question+' '+order.map(i=>options[i]).join('. '));u.lang='en-IN';u.rate=.9;speechSynthesis.speak(u)}
+ else say.remove()
  const hint=root.querySelector('#hint'),slider=root.querySelector('input')
- if(slider)slider.oninput=()=>{v=+slider.value;slider.setAttribute('aria-valuetext',['Morning · long','Late morning','Noon · shortest','Early afternoon','Afternoon · long'][v]);draw()}
+ if(slider)slider.value=v;if(wrong)hint.textContent=explain();if(slider)slider.oninput=()=>{wrong=false;v=+slider.value;slider.setAttribute('aria-valuetext',['Morning · long','Late morning','Noon · shortest','Early afternoon','Afternoon · long'][v]);draw()}
  draw()
- root.querySelector('#clue').onclick=()=>{helped=true;hint.textContent=n===8?'Slide to '+['the left edge','','the middle','','the right edge'][seq[k]]+'.':'Look for “'+options[seq[k]]+'”.'}
+ let asked=-1,level=0
+ root.querySelector('#clue').onclick=()=>{helped=true;remember();if(asked!==k){asked=k;level=0}
+ if(++level===1){hint.textContent=clues9[n];root.querySelector('#clue').textContent='Another clue';return}
+ if(level===2){hint.textContent=n===8?'Watch the direction of the shadow.':(k?'You have '+k+' steps. ':'')+'Look for the move that fits “'+question.split('. ')[0]+'”.';root.querySelector('#clue').textContent='Show one move';return}
+ root.querySelector('[data-m="'+seq[k]+'"]')?.classList.add('guide9')
+hint.textContent=n===8?'Slide to '+['the left edge','','the middle','','the right edge'][seq[k]]+'.':'Look for “'+options[seq[k]]+'”.'}
  const picture=root.querySelector('#picture')
  const coord=e=>{let a=picture.getBoundingClientRect();return [(e.clientX-a.left)*600/a.width,(e.clientY-a.top)*300/a.height]}
  function nearest(e){
  const [x,y]=coord(e)
  const near=targets?.map(([a,b,i])=>[Math.hypot(x-a,y-b),i]).sort((a,b)=>a[0]-b[0])[0]
  return near&&near[0]<73?near[1]:-1
+ }
+ if(n===50){
+ let sx
+ picture.style.touchAction='pan-y'
+ picture.onpointerdown=e=>{sx=coord(e)[0]}
+ picture.onpointerup=e=>{if(!busy&&Math.abs(coord(e)[0]-sx)>29)root.querySelector('[data-m="'+(sx<260?0:k?1:2)+'"]')?.click()}
+ message.textContent='Flick a top sideways, or tap a choice below.'
  }
  if(targets){
  picture.style.cursor='pointer'
@@ -133,15 +173,16 @@ export function play(root,x,finish,replay,age){
  if(busy)return
  v=slider?+slider.value:+b.dataset.m
  const hit=v===seq[k]
- wrong=!hit;if(hit)k++;else misses++
+ wrong=!hit;if(hit){k++;root.querySelector('#clue').textContent='Show clue';root.querySelector('.guide9')?.classList.remove('guide9')}else misses++;if(k<seq.length)remember()
  draw()
  hint.textContent=hit?'✦ '+k+' of '+seq.length:(n===6?'Another diya lit up. Compare the two angles.':n===8?'Notice the shadow length. Move the Sun again.':'Try a different move. Your earlier discoveries are safe.')
- if(k===seq.length){
+ if(wrong)hint.textContent=explain();if(k===seq.length){
  busy=true
  const result=await finish(why,{misses,helped,seconds:Math.round((Date.now()-start)/1000)})
  if(!result){busy=false;k--;draw();return}
- root.classList.add('won');picture.style.cursor='';picture.style.touchAction='';root.querySelector('.controls').previousElementSibling.remove();root.querySelector('.controls').remove();slider?.remove()
+ try{sessionStorage.removeItem(key)}catch{};root.classList.add('won');picture.style.cursor='';picture.style.touchAction='';root.querySelector('.controls').previousElementSibling.remove();root.querySelector('.controls').remove();slider?.remove()
  root.querySelector('#reward').innerHTML=result
+ const won=root.querySelector('#reward h2');won.tabIndex=-1;won.focus({preventScroll:true})
  root.querySelector('#reward').scrollIntoView({block:'nearest'})
  }
  }
@@ -151,17 +192,17 @@ export {lab,model,stories,shell,marker8,point8,hit8}
 
 const gold='url(#sun)',jade='url(#jade)',sea='url(#sea)',ink='#091939',rose='#ed6881',cream='#ffedc5'
 const L=line,O=orb,P=path,G=group,T=label,R=relic,A=series
-const rect=(x,y,w,h,c=ink,r=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="#ffdb88" stroke-width="2"/>'
-const arc=(x,y,w,h,c='none',s='#ffe4a1')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+c+'" stroke="'+s+'" stroke-width="2"/>'
+const rect=(x,y,w,h,c=ink,r=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+enamel9(c)+'" stroke="#ffdb88" stroke-width="2"/>'
+const arc=(x,y,w,h,c='none',s='#ffe4a1')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+enamel9(c)+'" stroke="'+s+'" stroke-width="2"/>'
 const fx=(type,b)=>'<g class="fx '+type+'">'+b+'</g>',spin=b=>fx('rotate',b),pulse=b=>fx('spark',b),wave=b=>fx('sway',b)
-const rays=(x,y)=>G(x,y,spin(A(12,i=>'<g transform="rotate('+i*30+')">'+L(0,26,0,38,'#ffd788',3)+'</g>'))+O(0,0,23))
+const rays=(x,y)=>pulse(J(43,x,y,105))
 const water=(y=196,c=sea)=>P('M38 '+y+' q55 -14 110 0t110 0t110 0t110 0v45H38Z',c)+wave(A(6,i=>L(64+66*i,y+17+6*(i%2),92+i*66,y+17+6*(i%2),'#c1fffa',2)))
 const leaf=(x,y,s=77)=>R(16,x,y,s),flower=(x,y,s=83)=>R(19,x,y,s)
-const tree=(x,y,s=1)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+P('M-18 0Q-4 -39 -13 -98H13Q4 -30 18 0Z')+arc(-31,-92,42,33,jade)+arc(29,-95,48,38,jade)+arc(0,-126,47,45,jade)+'</g>'
+const tree=(x,y,s=1)=>J(24,x,y-94*s,204*s)
 const cloud=(x,y)=>G(x,y,wave(arc(-34,0,35,20,'#b6d4fa')+arc(30,0,40,20,'#d4e6ff')+arc(0,-13,33,29,'#e6f5ff')))
 const rain=(x,y,num=12)=>G(x,y,A(num,i=>fx('drip',L(i*23%112-56,i*17%47,i*23%112-59,i*17%47+11,'#87f7ff',4))))
-const peak=(x,y,h=126)=>G(x,y,P('M-102 0L0 -'+h+'L101 0Z','#1d5975')+P('M-30 -'+h*.71+'L0 -'+h+'L30 -'+h*.71+'L2 -'+h*.81+'Z',cream))
-const bird=(x,y,c=gold)=>G(x,y,wave(P('M-48 10Q-7 2 11 -9Q19 -29 32 -14L50 -7L32 -6Q20 23 -16 15L-45 21Z',c)+P('M10 6Q-12 -30 -42 -20Q-12 17 10 6',jade)+O(23,-13,3,ink)))
+const peak=(x,y,h=126)=>J(60,x,y-h*.62,h*1.69)
+const bird=(x,y,c=gold)=>wave(J(c===sea?57:56,x,y,99))
 const paper=(x,y,text,w=136)=>G(x,y,rect(-w/2,-51,w,102,'#573320')+rect(-w/2+6,-45,w-12,90,'#182749')+L(-w/3,-26,w/3,-26)+L(-w/3,28,w/3,28)+T(0,8,text))
 const note=(x,y,t)=>G(x,y,rect(-Math.max(35,t.length*6.5+9),-21,Math.max(70,t.length*13+18),42)+T(0,7,t))
 const seeds=(x,y,n,cols,c=gold,d=24)=>G(x,y,A(n,i=>O(d*(i%cols),Math.floor(i/cols)*d,d*.36,c)))
@@ -172,14 +213,14 @@ const stars=(x,y,n)=>G(x,y,A(n,i=>pulse(O((i*83)%310,13+(i*41)%96,6))))
 const track=(x,y,n)=>G(x,y,A(n,i=>G(48*i,i%2*25,arc(0,0,10,8,gold)+A(3,j=>O(j*9-9,-11,4)))))
 const brick=(x,y,c=gold)=>rect(x,y,67,31,c,3)
 const candle=(x,y)=>R(10,x,y,94)
-const globe=(x,y,r=65)=>G(x,y,O(0,0,r,sea)+arc(0,0,r*.48,r)+arc(0,0,r,r*.34)+L(-r,0,r,0,'#f3ffc1',2))
+const globe=(x,y,r=65)=>J(41,x,y,2.48*r)
 function custom(n,k,v,m){return [19,41,44,47,51,55,73,74,82,84,11,12,13,14,15,16].includes(n)?bespoke(n,k,v,m):null}
-const turtle=(x,y)=>G(x,y,O(30,0,11,jade)+arc(-5,-17,22,8,jade)+arc(-5,17,22,8,jade)+arc(0,0,29,21,jade)+arc(0,0,15,14,'#6a8b31')+O(34,-2,2,ink))
-const grass=(x,y,count)=>G(x,y,A(count,i=>P('M'+i*24+' 0q-12 -32 -7 -50l10 24l12 -28l-5 54Z',jade)))
-const boat=(x,y)=>G(x,y,wave(P('M-59 0H59L33 24H-37Z')+L(0,0,0,-82)+P('M5 -78L49 -8H5Z',cream)))
-const book=(x,y,left,right)=>G(x,y,rect(-195,-86,195,172,'#753c2a')+rect(0,-86,195,172,'#633035')+A(4,i=>L(-165,20+i*12,-30,20+i*12,'#d3a25a',2)+L(30,20+i*12,165,20+i*12,'#d3a25a',2))+T(-96,-18,left)+T(96,-18,right))
-const hut=(x,y)=>G(x,y,rect(-45,-47,90,55,'#b86433')+P('M-57 -46L0 -91L57 -46Z',gold)+rect(-15,-28,30,36))
-const beast=(x,y,c)=>G(x,y,A(4,i=>L(-38+i*24,0,-38+i*24,40,c,13))+arc(0,0,53,26,c)+O(47,-19,26,c)+O(54,-22,3,ink)+O(69,-13,7,ink))
+const turtle=(x,y)=>J(7,x,y,102)
+const grass=(x,y,count)=>G(x,y,A(Math.ceil(count/2),i=>J(27,i*48,-28,79)))
+const boat=(x,y)=>wave(J(44,x,y-28,137))
+const book=(x,y,left,right)=>J(36,x,y,310)+T(x-79,y,left)+T(x+79,y,right)
+const hut=(x,y)=>J(45,x,y-41,136)
+const beast=(x,y,c)=>J(c==='#dc7c13'?52:54,x,y,123)
 const fort=(x,y,count)=>G(x,y,A(count,i=>G(71*i,0,rect(0,-77,71,77,'#a34429')+A(3,j=>rect(j*24,-90,17,19,gold,2))+P('M20 0V-29Q36 -64 51 -29V0Z',ink))))
 const mapArt=(k,places)=>P('M113 58L181 32L251 76L319 55L415 101L367 146L420 197L278 230L162 207L78 163Z','#12636d')+A(places.length,i=>{let [a,b]=places[i];return (i&&i<k?L(...places[i-1],a,b):'')+O(a,b,12,i<k?gold:ink)})
 const pin=(x,y)=>G(x,y,L(0,0,0,58)+P('M0 0L52 15L0 27Z',rose))
@@ -192,10 +233,10 @@ const month=(x,y,k)=>G(x,y,rect(0,0,169,178)+A(25,i=>rect(10+i%5*30,17+Math.floo
 const sound=(x,y,num,w=310)=>G(x,y,A(num,i=>arc(w/num*i,0,w/(2*num),43,'none','#83f9ff')))
 const dial=(n,k)=>wheel(258,142,97,n,k)
 const sweet=(x,y)=>G(x,y,A(6,i=>O(i%3*43,Math.floor(i/3)*39,22)))
-const jar=(x,y,c)=>G(x,y,rect(-43,-48,86,110,c,19)+rect(-39,-62,78,20,gold)+arc(0,7,28,26,ink))
+const jar=(x,y,c)=>J(87,x,y,133)
 const bowl=(x,y)=>G(x,y,P('M-85 0Q-59 119 59 44L86 0Z')+arc(0,0,84,16,'#965128'))
 const twig=(k)=>L(156,245,336,62,'#8db84d',10)+A(k*3,i=>leaf(177+i*27+(i%2?44:-22),210-i*27,77))
-const drop=(x,y)=>G(x,y,P('M0 -43Q47 24 0 34Q-47 24 0 -43Z',sea))
+const drop=(x,y)=>J(78,x,y,86)
 const groupStill=s=>s
 
 function bespoke(n,k,v,m){const done=k===m,step=(...a)=>a[k]??a.at(-1),on=(i,s)=>k>=i?s:"",pick=(...a)=>a[v]??"";switch(n){
@@ -348,7 +389,7 @@ case 92:return book(259,153,k?'Old record':'?',done?'No sighting':'?')+bird(161,
 case 93:return bird(110,99)+on(1,beast(258,169,'#a17245'))+on(2,rect(393,98,50,90,cream)+rect(398,81,40,17,rose)+L(377,193,461,75,rose,7))
 
 case 185:return rect(269,57,172,165,sea)+candle(149,153)+(k?rect(265,54,180,176,'#623153'):candle(355,153))+on(2,note(150,243,'1'))
-case 186:return month(46,57,[k?13:2])+G(347,done?90:175,wave(P('M0 -49L41 0L0 56L-41 0Z',rose)+L(-41,0,41,0)+L(0,-49,0,56)+L(0,56,-21,90)))
+case 186:return month(46,57,[k?13:2])+G(347,done?90:175,wave(J(88,0,0,162)))
 case 187:return O(157,151,69)+O(374,151,69)+on(1,L(227,150,301,150))+on(2,paper(262,128,'Ingredients',172))
 case 188:return mapArt(k,[[216,211],[146,72],[391,105]])+on(1,pot(126,172))+on(2,candle(220,76))+on(3,grass(364,203,4))
 case 189:return month(64,63,k?[2,3,4,5,6,7,8,9,10]:[])+month(283,63,done?[10,11,12,13,14,15,16,17,18]:[])
@@ -359,7 +400,7 @@ case 193:return A(2,i=>G(152+214*i,147,rect(-84,-82,168,164,k?'#393767':ink)+R(i
 case 194:return P('M113 213L205 90V213Z')+rays(99,73)+(k===1?L(206,215,434,215,'#b5cffd',17):'')+on(2,cloud(134,88))
 case 195:return tree(427-103*k,211)+water(222)+boat(138+k*99,212)
 case 196:return G(241,152,'<g transform="rotate('+k*36+')">'+globe(0,0,80)+'</g>')+stars(145-k*38,20,5)+on(2,note(382,237,'West'))
-case 197:return O(255,155,88,cream)+arc(255,155,191,111)+on(1,pulse(R(18,431,117,71)))+on(2,rect(225,56,60,43,sea))
+case 197:return J(42,255,155,189)+arc(255,155,191,111)+on(1,pulse(R(18,431,117,71)))+on(2,rect(225,56,60,43,sea))
 case 198:return dial(27,k?27:0)+note(259,143,done?'13⅓°':k?'360°':'?')
 case 199:return month(57,65,k?[14]:[])+month(285,65,done?[14]:[])+on(2,L(203,154,428,154))
 case 200:return windowArt(k)+wave(flower(98+141*k,129,91))
@@ -376,7 +417,7 @@ case 210:return A(2,i=>pot(150+208*i,176)+on(i+1,note(150+208*i,76,i?'No coconut
 case 211:return book(259,150,k?'Ayurveda':'?',done?'Tradition':'?')+leaf(265,173)
 case 19:return dial(12,step(0,1,12,12))+R(11,258,141,121)+on(1,pulse(O(k===2?209:258,k===2?59:45,15)))+on(3,note(258,247,'Repeat'))
 
-case 45:return A(4,i=>G(90+i*40,229,L(0,0,10,-140,'#9ddd82')+seeds(10,-145,6,2,k?jade:gold,12)))+P('M296 160H469Q383 296 296 160')+on(1,seeds(334,135,18,6,k===1?gold:cream,17))+on(3,rain(382,55,6))
+case 45:return J(25,155,144,208)+P('M296 160H469Q383 296 296 160')+on(1,seeds(334,135,18,6,k===1?gold:cream,17))+on(3,rain(382,55,6))
 case 46:return rect(48,184,418,62,k?'#854725':ink)+on(1,tree(210,185,.83))+A(6,i=>L(255+31*i,221,255+31*i,done?130:189,'#93d073',9))+on(2,cloud(375,72))
 case 48:return A(2,i=>G(165+i*205,0,rect(-77,218,154,24,i?jade:'#ac5530')+L(0,76,0,212,'#ecdeb2',2)+wave(O(0,k>i?80:195,18,i&&k===0?cream:rose))))
 case 50:return G(249,140,rect(-187,73,374,30,k?sea:'#a9534d')+spin(P('M-70 -25Q0 -90 70 -25L0 65Z')+arc(0,-22,70,22,sea)+O(0,-23,14)))+on(2,pulse(arc(248,140,110,80)))
@@ -387,7 +428,7 @@ case 56:return rays(110,135)+G(339,145,'<g transform="rotate('+(k?23:0)+')">'+gl
 case 57:return globe(274,147,57)+A(3,i=>arc(274,147,96+44*i,67+24*i)+on(i+1,pulse(R(18,274+(i-1)*146,147+(i===1?-91:27),56))))
 case 58:return globe(85,150,38)+L(129,150,466,150)+on(1,O(170,150,17,cream))+on(2,rays(284,150))+on(3,pulse(O(449,150,13)))
 case 59:return A(3,i=>G(117+151*i,144,L(-45,67,0,0,cream,17)+L(0,0,k>i?50:0,k>i?i*32-50:-69,cream,17)+O(0,0,21,i<k?gold:sea)+on(i+1,arc(0,0,45,45))))
-case 60:return G(111,155,wave(P('M-53 23Q-34 7 -31 -34Q0 -86 31 -34Q34 7 53 23Z')+O(0,30,10)))+on(1,arc(110,150,73,85))+on(2,A(6,i=>pulse(arc(202+i*39,147,13,27+i*10))))+arc(445,147,24,78,done?gold:ink)
+case 60:return G(111,155,wave(J(77,0,0,141)))+on(1,arc(110,150,73,85))+on(2,A(6,i=>pulse(arc(202+i*39,147,13,27+i*10))))+arc(445,147,24,78,done?gold:ink)
 case 61:return A(7,i=>G(116,60+27*i,L(0,0,99,0,i%2?rose:sea,11)+L(216,0,315,0,k?(i%3?rose:sea):ink,11)))+on(2,rays(281,140))
 case 62:return arc(151,149,84,78,k?jade:ink)+O(158,146,27,sea)+rect(274,64,182,172,k===2?gold:ink)+rect(286,76,158,148,k?jade:ink)+O(367,142,26,sea)+on(2,A(4,i=>leaf(308+i*37,197,34)))
 case 41:return (k?rect(67,112,85,83,sea):O(108,154,43,sea))+rect(202,107,k>1?117:48,99,cream)+L(412,113,412,204,'#ae482a',18)+L(390,112,434,112,'#ae482a',12)+on(3,pulse(note(407,68,'Rust stays')))
@@ -429,7 +470,7 @@ exhibit(158,'Help Velu Nachiyar plan a return. Find allies first and link their 
 exhibit(159,'Separate evidence about Rani Lakshmibai. File the work of praise and then check dates independently.','Later poem|Timeline|Treat rhyme as proof','A poem can show how someone was remembered.')
 exhibit(161,'Follow pepper and cardamom out of Mysore. Find the growing region, then a port.','Spice gardens|Trading port|Ice field','Control of trade could bring both wealth and political power.')
 exhibit(173,'Map Odia speakers. Mark one community, then follow the language across a boundary.','Place speakers|Cross border|Stop at the line','Madhusudan Das worked to bring Odia-speaking regions together.')
-exhibit(175,'Explore Partition through Amrita Pritam’s writing. Find the border first, then the expression of grief.','Map|Poem|Count words only','A map shows a line. A poem can convey loss.')
+exhibit(175,'Explore Partition through Amrita Pritam’s writing. Find the border first, then the expression of grief.','Border|Poem|Count words only','A map shows a line. A poem can convey loss.')
 exhibit(176,'Order the two seals of government in Sikkim. Place the kingdom before the later state.','Monarchy|Indian state|Both at once','Sikkim became an Indian state in 1975.')
 exhibit(177,'Reconstruct a meeting in Goa. Choose a public square and mark the restriction on gathering.','Place meeting|Mark ban|Assume permission','Ram Manohar Lohia challenged restrictions on civil liberties in Goa.')
 exhibit(178,'Sort Rajendra Prasad’s papers. File work on the Constitution before the later presidential duties.','Constituent Assembly|President of India|Royal court','The two offices carried different responsibilities.')
@@ -448,13 +489,19 @@ const places8={
 125:'256085 248141',126:'370125 417118',127:'277156 373154',128:'145131 405153',129:'237140 404117',130:'207082 258143',131:'293146 311071',132:'145141 353140',133:'244161 264221',134:'154136 338153',135:'126111 344126',136:'163134 350118',137:'343163 409070',138:'250173 362134',139:'116126 333157',140:'148138 378139',141:'125166 367164',142:'165151 336157',143:'133133 375127',144:'367164 262071',145:'143164 340141',146:'192214 357204',147:'254223 267108',148:'185107 310150',149:'177147 323193',150:'165147 340139',151:'227220 199170',152:'255149 341129',153:'137156 345157',154:'141195 249162',155:'176133 360138',156:'112164 387153',157:'142198 316173',158:'129121 419125',159:'164148 363143',160:'167145 360152',161:'120090 345142',162:'182139 394193',163:'295155 419086',164:'157145 341127',165:'136156 314160',166:'167134 357133',167:'138186 397175',168:'169140 365164',169:'114174 260220',170:'215116 366181',171:'156093 247181',172:'134154 333205',173:'158135 330137',174:'353150 145158',175:'172110 251164',176:'133150 385146',177:'248198 305176',178:'156145 342126',179:'198189 353130',180:'169138 353144',181:'202125 379166',182:'327098 327171',183:'146150 340146',184:'247150 383150',
 185:'356144 156150',186:'125134 344098',187:'137149 257135',188:'193203 140089 370104',189:'137148 369148',190:'236210 139137',191:'130135 372146',192:'244142 401112',193:'159147 357144',194:'099073 141101',195:'136187 362149',196:'269144 155070',197:'423110 257089',198:'355144 262144',199:'153139 369143',200:'143132 362135',201:'115137 325130',202:'253051 157128',203:'144123 368130',204:'167144 365143',205:'209093 287206',206:'106127 267123 433127',207:'123118 344124',208:'248241 258049',209:'149125 367137',210:'136165 359177',211:'157137 351139'
 }
-function point8(n,k){const val=places8[n].split(' ')[k];return val?[+val.slice(0,3),+val.slice(3)]:null}
+function point8(n,k){if(n===106&&k===2)return [423,158];const val=places8[n].split(' ')[k];return val?[+val.slice(0,3),+val.slice(3)]:null}
 function marker8(n,k,seq){
  const p=point8(n,k)
- if(!p||k>=seq.length||[1,6,7,8,20,42,51,69,97,200,203].includes(n))return ''
- return G(...p,pulse(arc(0,0,31,31,'none','#ffe5aa')+arc(0,0,35,35,'none','#a9ffe5'))+P('M0 -13Q2 -2 12 0Q2 2 0 13Q-2 2 -12 0Q-2 -2 0 -13Z',gold))
+ if(!p||k>=seq.length||[1,6,7,8,20,42,51,57,59,69,72,97,106,188,200,203].includes(n))return ''
+ return '<g data-aim="1" transform="translate('+p.join(' ')+')">'+(pulse(arc(0,0,31,31,'none','#ffe5aa')+arc(0,0,35,35,'none','#a9ffe5'))+G(0,-33,P('M0 -13Q2 -2 12 0Q2 2 0 13Q-2 2 -12 0Q-2 -2 0 -13Z',gold)))+'</g>'
 }
 const hit8={
+72:[[113,89,1],[263,136,2],[413,183,0]],
+188:[[105,154,2],[268,154,0],[431,154,1]],
+106:[[112,149,1],[264,149,0],[416,149,2]],
+57:[[104,144,1],[259,144,2],[414,144,0]],
+59:[[108,152,2],[260,152,0],[412,152,1]],
+
 1:[[300,143,3],[374,143,0],[448,143,2],[522,143,1]],
 6:[[349,65,0],[406,104,1],[445,161,2]],
 7:[[180,140,0],[284,45,1],[388,140,2]],
@@ -466,3 +513,198 @@ const hit8={
 200:[[164,142,2],[354,144,0]],
 203:[[154,130,1],[367,130,0]]
 }
+
+const clues9={}
+function cluesFrom(n,t){for(const s of t.split('|'))clues9[n++]=s}
+cluesFrom(1,'Pair the outermost stones first.|Look at the last digit before the last two digits.|Count the gaps from the mirror line.|Build ten groups, then take one away.|The first and last samples must match.|Compare the two angles from the upright line.|Which side of the Moon faces the Sun?|The higher the Sun, the shorter the shadow.|Living things downstream still need water.|A lower lamp casts less light across the beach.|Follow the nectar.|Start with the food that grows in sunlight.|A picture can be matched even if its writing is a mystery.|A whisper fades, a carving lasts.|Separate what you see from what you imagine.|Material is evidence. Height alone cannot date a building.|Count four complete groups before coming home.|Eight equal turns fill 360 degrees.|Start where the cycle begins and return there.|Climb the notes one step at a time.|Tell the owner what happened before offering a solution.|Listen to both neighbours before deciding.|The tiny seeds are hidden inside the pod.|Two observations are needed for a comparison.')
+cluesFrom(25,'99 is one less than 100.|50 is half of 100. Account for the missing group next.|Expand the square from the base before adding the small square.|Multiply the tens digit by its successor before attaching the ending.|Split the dividend before looking for a remainder.|Use all the equal parts, not just one.|Check the units digit before judging the claim.|The same pair must satisfy both clues.|How many identical slices fill the whole?|A shared factor divides both piles without leftovers.|Keep the same recipe in every batch.|Each side must stay equal.|The middle term tells you how the two pieces fit.|A wide gap lets small leaves through.|A cut cannot create air pockets.|Evaporation slows when the surrounding air is damp.|Which changes can you undo without making a new material?|Use pure water as the middle reference.|A seed needs anchoring before its leaves can open.|The branch needs a connection to the ground.|The husk must come off the harvested grain.|Look where the tide covers the roots.|Compare a little light with much more light.|Change only the surface, keeping the ball and drop height fixed.|Look at the distance from the pivot.|A soft rug slows a spinning top.|Compare the lengths of vibrating string.|What did your eyes actually see?|If two things change, either could explain the result.|An unexpected observation is still worth keeping.|A constellation joins stars in our imagination.|Notice which half of Earth tilts towards sunlight.|Start with the earliest launch, before the Moon missions.|Look outward from Earth one distance at a time.|Think about what pushes against the ground or air.|Trace the vibration from its source to the ear.|Siblings inherit different mixes and live through different experiences.|Both cells have a boundary. The plant has extra support.')
+function response(n,k,v,o,seq){
+ if(n===1)return (47+k+[51,53,52,50][v])+' is the sum with '+(47+k)+'. Look for 100.'
+ if(n===6)return 'That ray reaches a different lamp. Measure from the upright line.'
+ if(n===8)return ['Find the long shadow pointing right.','','Find the shortest shadow.','','Find the long shadow pointing left.'][seq[k]]
+ if(n===13&&seq[0]===0)return k?'What mark means we still wonder?':'Look for two identical animals.'
+ if(n===50&&v===0)return 'The top tips over on the rug. Try a smoother surface.'
+ return (seq.slice(0,k).includes(v)&&!seq.slice(k).includes(v)?'That step is already in place. ':seq.slice(k+1).includes(v)?'That belongs later. ':'')+clues9[n]
+}
+function trial(n,k,v,o,seq){
+ if([6,7,8,50].includes(n)||experiment9(n,k,v,o))return ''
+ let t=n===1?(47+k)+' + '+[51,53,52,50][v]+' = '+(47+k+[51,53,52,50][v]):o[v]
+ let x=point8(n,k)||[265,140]
+ return G(Math.max(146,Math.min(408,x[0])),Math.max(50,Math.min(238,x[1])),'<g class="rethink">'+rect(-137,-31,274,62,'#492139',19)+T(0,8,t.length>20?t.slice(0,18)+'…':t)+P('M-13 33L0 46L13 33Z',rose)+'</g>')
+}
+const scale9=(x,y,s,b)=>G(x,y,'<g transform="scale('+s+')">'+b+'</g>')
+const frond=(x,y,a,c=jade)=>G(x,y,'<g transform="rotate('+a+')">'+P('M0 0Q-29 -22 -12 -44L-15 -51L-6 -50L0 -65L9 -48L15 -49L13 -40Q26 -16 0 0Z',c)+L(0,0,0,-55,cream,2)+A(3,i=>L(0,-11*i-9,i%2?11:-11,-11*i-19,cream,1))+'</g>')
+const tulsi9=(x,y,k)=>J(16,x,y-65,132+k*20)
+cluesFrom(9,'A dry channel cuts off the fish.|Start with the lamp height, then stop stray light before changing brightness.|Nectar draws a bird to a blossom.|The spotted deer eats plants. What eats the deer?')
+cluesFrom(63,'A macaque needs branches it can reach.|A fence cuts the herd off from water.|Look for a continuous dry route out of the flood.|Overhead wires interrupt flight across open ground.|The sand is hottest when the Sun is high.|A fair count keeps both place and time the same.|Look at the wing patch first, then compare the two necks.|The curved bill can sweep the bottom in shallow water.|The seed travels inside what the hornbill eats.|Check the notch in the tail, then look at flight height.|Warm moist air rises before it cools.|The hill lifts damp air until tiny drops form.|An echo must have a source. Light struggles in muddy water.|Look for sand above the water and leave space around the nest.|A river must loosen material before carrying it away.|A delta meets salt water at the coast.|Watch the water cover the roots before it retreats.|Roots slow moving water, allowing mud to settle.|Start inside the ring and move out towards open water.|Thunder means lightning is close enough to be dangerous. A tree offers no safe shelter.|Land heats faster than water. Follow the rising air.|A slope forces air upwards.|Match the rainy growing season before the cooler one.|Check for rain first and cold at altitude next.|One photograph cannot describe decades of weather.|Squeezing layers makes them buckle.|A flow needs to harden before the next layer builds up.|A rock-cut temple starts with solid rock.|Gain height before the ridge and descend beyond it.|An old record cannot prove a sighting today.|Trace what the bird ate before looking for the medicine.')
+const monkey9=(x,y,c=ink)=>wave(J(c===ink?4:3,x,y,122))
+const croc9=(x,y,long=false)=>J(long?1:2,x,y,237)
+const flight9=(x,y,i)=>wave(J(48+i,x,y,146))
+const wader=(x,y,i)=>J(8+i,x,y-13,153)
+cluesFrom(125,'Opening the mouth releases the stick.|The tree is on the bank, away from the river.|Consider the rest of the herd as well as one deer.|A contest shows the result of earlier training.|The shuttle circled Earth and did not land on the Moon.|Look for something useful in discarded material.|Notice what sticks up above the fish before naming it.|A portrait can be made long after a person lived.|On a number line, moving left reduces the number.|An example tests a rule. A portrait cannot test it.|Look outside the cane before looking inside its cells.|Compare the two scripts before deciding whose work to credit.|The failed launch holds evidence for the next design.|Bright light can hide tiny details.|The storyteller changes voice when a character speaks.|The same opening can lead to different endings.|Retell the story before checking which words changed.|A written verse and a spoken address leave different clues.|A single page can only reach one reader at a time.|A rule can shut a child out even when they want to learn.|A sale has an amount and a person behind it.|The mountain blocks a straight route.|Routes make sense once you know where people live.|Listen with your eyes. Where do the two rows stop matching?|A carving and a sketch tell different kinds of stories.|Who is missing from the surviving frames?|An animal needs a drink as well as food.|One deed can hide many people who use the same land.|A path must connect a real starting point.|Watch where a road meets the line.|A written record may leave out a living memory.|A fleet needs boats before it needs crews.|A market needs a place for goods before traders arrive.|An isolated route makes it harder to find allies.|Check when the events happened before looking at the rhyme.|Look for a date before comparing recollections.|Start where the spices grow and follow them to the coast.|A seller may still have stock bought earlier.|Find somewhere to learn while a new school takes shape.|Read pages in sequence before comparing them.|What rule prompted the protest?|A tighter frame can hide someone at the edge.|Consider both the goal and the cost to people.|Find the right in writing before asking a court to protect it.|A harvest must be measured before you explore possible causes.|One satellite view shows clouds. Another use sends information to a class.|A guide is more useful after a test has shown what works.|What does the message say before it is translated?|A line on paper does not stop a language.|A family can decline to share a page.|A border cannot describe the feeling of losing home.|Place the earlier system of rule before the later one.|Locate the gathering before considering the restriction.|The Constitution was drafted before the first president took office.|Collect more than one voice before translating.|Check the dates on both diary pages.|Start at the water before looking for a place to rest.|Look for the decision that allowed the work to begin.|A seal and a poem belong to different kinds of evidence.|A single name cannot tell us who else took part.')
+const person9=(x,y,c=jade)=>G(x,y,arc(0,0,33,33,gold)+'<g clip-path="url(#cameo9)"><svg x="-28" y="-28" width="56" height="56" viewBox="0 0 100 100" overflow="hidden"><image href="sutra-river-'+(c===rose?'vigyan-d6bbd8ec316d':'itihas-6045cb52b9aa')+'.webp" width="200" height="200"/></svg></g>')
+cluesFrom(17,'The return comes after all sixteen beats.|Divide a full turn by eight equal petals.|A cycle ends back where it began.|Look for the lowest note before climbing.')
+cluesFrom(185,'Cover the reflecting surface before counting again.|Compare the calendar with what actually lifts a kite.|You cannot identify an ingredient from colour alone.|Pongal belongs in the south. Follow the next invitation north, then east.|The length of the festival stays fixed even when the dates shift.|Try a stable stance before the gentle push.|Count cycles in the same interval before comparing pitch.|You can see stillness. Can you see a dream?|Keep the room the same to isolate the activity.|Look for the light source before its obstruction.|Choose what moves before choosing a reference point.|Apparent motion goes against the direction of rotation.|Look for a path around the Moon before touching down.|All equal sections together must make one circle.|The date is shared but the year number can differ.|Air needs a way in as well as a way out.|Compare a hard reflecting surface with soft cloth.|Set both ends before measuring.|Bhairav is associated with morning, Yaman with evening.|Your own feeling cannot establish how everyone felt.|Doubling the frequency moves up one octave.|Find the groups and members before the total.|Winter foods vary with place and time of year.|Count twelve hours to midday and twelve more to the next midnight.|Finding a spice in a dish cannot prove a medical effect.|Compare what grows near the coast with an inland alternative.|Separate the name of the tradition from how it explains an idea.')
+cluesFrom(21,'An honest explanation helps the owner decide what repair is fair.|Listen to each neighbour before collecting both names.|The pod protects what is hidden inside.|Compare only after looking at both times.')
+cluesFrom(94,'Look at the previous crossing and switch sides.|A bigger span covers more distance in a single step.|Off-centre clay wobbles when the wheel turns.|A cross breeze needs an opening on both sides.|Use a visible clue before the smell.|The round fruit and the delicate green leaves belong to the same plant.|Look for what holds the smaller leaflets together.|Look below the flower spike for leaves growing opposite each other.|The loose powder comes before any clumps.|Gas expands in the batter before cooking leaves holes.|Water enters the raisin, making it swell.|Water trapped inside the jar keeps it damp.|Compare each with pure water on the pH scale.|Look at the shadow below before checking who lives above.|A step stops a wheel, even when the bench is shaded.|Find the animal before telling what its gift means.|One bird cannot lift the whole net.|Find the underground stem before looking at its colour inside.|A ginger piece grows underground, away from the flower.|The fruit changes colour and wrinkles as it dries.|Look for an unopened bud before drying.|The curled layer comes from under the outer bark.|Keep both tree and method the same for a fair comparison.|Without a date it is hard to compare counts.|Clouds are evidence, not a promise of rain.|The rain depth stays fixed. Count the squares underneath.|Following one crop with the same crop does not rotate it.|Check whether feet reach the floor and knees can bend comfortably.|Shadows change through the day. Compare both places together.|A family story tells what someone remembers, not what cures an illness.|The quiet space belongs between the two words.')
+function experiment9(n,k,v,o){
+ const choose=o[v],pottery=()=>A(3,i=>G(104+153*i,146,J(80+i,0,0,134)+T(0,92,['Bare','Glazed','Metal'][i])+rect(-38,-92,77,13,i===0&&v===2?sea:rose)))
+ if(n===40&&v>0)return pottery()
+ if(n===75&&v===2)return rect(42,57,443,199,'#414e4c')+rays(110,114)+A(7,i=>'<g opacity="'+(1-i/7)+'">'+L(153+i*37,122,181+i*37,122,gold,6)+'</g>')+T(253,222,'Light fades in muddy water')
+ if(n===94)return loom(k)+L(107+57*k,85,107+57*k,220,rose,12)
+ if(n===119&&v===2)return A(2,i=>G(151+i*223,112,rect(-55,-44,110,146,ink)+rect(-48,91-(i?29:58),96,i?29:58,sea)+T(0,137,i?'½ cup?':'1 cup')))
+ if(n===156&&v===0)return water(174)+beast(130,126,'#a96a39')+L(199,81,199,165,rose,9)+T(290,252,'No way across')
+ if(n===33)return rect(172,46,178,204,ink)+rect(180,244-32*k,162,32*k,sea)+rect(180,204-32*k,162,40,rose)+T(419,201-32*k,'⅕')
+ if(n===35)return A(15,i=>rect(105+i%5*65,64+Math.floor(i/5)*62,57,55,i<+choose?rose:sea))
+ if(n===3)return L(275,40,275,255)+O(275-(2-k)*76,103+79*k,16)+O(275+(v+1)*76,103+79*k,16,rose)
+ if(n===18)return picture(n,k,v,2)
+ if(n===48&&v===1)return A(3,i=>O(122+i*125,141,14+i*12,[sea,jade,rose][i]))+T(254,236,'Different balls • unfair test')
+ if(n===82&&v===2)return cloud(232,68)+tree(191,245)+P('M259 87L222 147H251L213 218L287 125H263L291 87Z',gold)
+ if(n===108&&v===1)return A(4,i=>rect(169+i*65,204-i*35,65,39,ink))+arc(128,197,39,39,'none',rose)
+ if(n===65&&v===2)return water(186)+rect(247,52,34,172,ink)+beast(153,154,cream)
+ if(n===126&&v===2)return water(123)+monkey9(221,198)+A(4,i=>O(255+i*8,143-i*28,6,sea))
+ if(n===190&&v===2)return G(264,152,'<g transform="rotate(32)">'+person9(0,0)+L(-11,35,11,35)+'</g>')
+ return ''
+}
+function icon9(n,i,t){
+ const badge=(a)=>'<svg class="sigil" viewBox="0 0 72 54" aria-hidden="true" focusable="false">'+a+'</svg>'
+ const line=(x,y,u,v)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" fill="none" stroke="#ffe8a1" stroke-width="4" stroke-linecap="round"/>'
+ const sun=O(36,26,12,'#ffc358')+A(8,j=>G(36,26,'<g transform="rotate('+45*j+')">'+line(0,18,0,22)+'</g>'))
+ if(n===13&&t.includes('🐘'))return badge(A(2,j=>R(j&&i?30:0,19+34*j,27,34)))
+ if(n===7)return badge(O(36,27,21,i===2?cream:'#131939')+(i===1?P('M36 6A21 21 0 0 0 36 48Z',cream):'')+arc(36,27,21,21))
+ if([6,18].includes(n))return badge(line(12,43,62,43)+G(12,43,'<g transform="rotate(-'+parseInt(t)+')">'+line(0,0,46,0)+'</g>'))
+ if(n===3)return badge(A(i+1,j=>O(36-i*11+22*j,26,8,cream)))
+ if(n===94)return badge((i?line(36,4,36,48):'')+rect(6,21,60,12,'#29bdbc',5)+(i?'':line(36,4,36,48)))
+ if(n===69)return badge(scale9(35,27,.32,wader(0,0,[2,0,1][i])))
+ if(n===72)return badge(scale9(36,26,.45,flight9(0,0,[2,0,1][i])))
+ if(n===20)return badge(R([9,11,8][i],36,26,50))
+ if(n===8||/light|morning|warm|bright|noon/i.test(t))return badge(sun)
+ if(/bird|kingfisher|flight|kite/i.test(t))return badge(scale9(36,27,.65,bird(0,0,cream)))
+ if(/tree|plant|branches|canopy/i.test(t))return badge(scale9(36,51,.29,tree(0,0)))
+ if(/leaf|leaves|shoot|sprig|stalk/i.test(t))return badge(scale9(21,47,.74,frond(0,0,36,'#43ad77')))
+ if(/water|river|stream|rain|oil|sea/i.test(t))return badge(scale9(36,29,.58,drop(0,0)))
+ if(/flower|petal/i.test(t))return badge(R(19,36,27,51))
+ if(/sand|mountain|high ground/i.test(t))return badge(scale9(36,46,.31,peak(0,0)))
+ if(/glass|window|room|home/i.test(t))return badge(rect(13,6,46,42,'#185586')+line(36,7,36,46)+line(14,26,57,26))
+ if(/compare|scan|inspect|look|evidence/i.test(t))return badge(R(23,36,27,48))
+ if(/beat|wave|echo|click|voice|whisper/i.test(t))return badge(A(5,j=>line(12+12*j,22-j*3,12+12*j,32+j*3)))
+ if(/seed|grain|bubble|hole/i.test(t))return badge(A(5,j=>O(12+j*12,22+j%2*12,6,cream)))
+ if(/pot|pour|jar|clay/i.test(t))return badge(R(2,36,27,47))
+ if(/grass/i.test(t))return badge(scale9(8,47,.78,grass(0,0,3)))
+ if(/animal|chital|tiger/i.test(t))return badge(scale9(10,20,.48,track(0,0,3)))
+ return ''
+}
+
+function paint9(n,k,v,m){let done=k===m;const on=(j,b)=>k>=j?b:"";switch(n){
+case 1:return A(7,i=>G(56+74*i,(Math.min(i,6-i)<k?99:149),O(0,0,32,Math.min(i,6-i)<k?gold:ink)+T(0,8,i+47)))+A(k,i=>P('M'+(56+74*i)+' 65 Q278 '+(-26+27*i)+' '+(500-74*i)+' 65','none'))+note(275,226,done?'100 + 100 + 100 + 50':k+' × 100')
+case 2:{let d=[5,4,2][v]||2;return note(274,46,'3,748 ✦')+A(d,i=>G(274+(i-(d-1)/2)*95,157,P('M-44 0L-36 35H36L44 0Z')+T(0,-13,v<0?'?':Math.floor(3748/d))+T(0,26,'✦')))+A(3748%d,i=>pulse(T(219+49*i,230,'✦')))+T(274,269,v<0?'Choose trays':'Remainder '+3748%d)}
+case 34:return arc(200,142,132,98,'#0d7571ad')+arc(335,142,132,98,'#423697ad')+T(132,146,'12')+T(403,146,'18')+A(k,i=>note(268,91+i*54,['2','3','6'][i]))+on(3,T(269,272,'0 = 6 × 0'))
+
+case 94:return L(81,154,451,154,cream,14)+A(4,i=>G(133+i*86,154,L(0,-88,0,88,'#ffba6b',16)+on(i+1,L(-41,0,41,0,jade,18)+(i%2?L(0,-20,0,20,'#ffba6b',16):''))))
+case 95:return A(2,i=>G(91,91+113*i,L(0,0,345,0)+A((i?2:3)+1,j=>L(j*(i?172:115),-24,j*(i?172:115),24,cream,6))+on(i+1,T(171,53,i?'2 × 15 cm':'3 × 10 cm'))))
+case 99:return G(172,231,L(0,0,0,-138,jade,6)+A(7,i=>G(0,-17*i,'<g transform="rotate('+(i%2?-53:53)+')">'+L(0,0,0,-60,jade)+A(5,j=>arc((j%2?1:-1)*7,-12*j,9,14,jade))+'</g>')))+on(1,O(361,141,58))+on(2,L(361,81,361,202,ink,9)+A(4,i=>arc(361,141,14+i*10,55,'none','#956323'))+T(361,241,'Dry fruit'))
+case 100:return L(132,245,375,55,jade,9)+on(1,arc(251,152,146,112))+on(2,A(6,i=>frond(155+38*i,226-i*30,-32)+frond(155+38*i,226-i*30,116)))
+case 101:return pot(259,214)+tulsi9(259,183,k)+on(2,arc(259,45,29,43))
+case 106:return A(3,i=>G(112+152*i,149,rect(-55,-68,110,139,ink)+on(i+1,rect(-49,-19,98,84,[rose,sea,jade][i])+T(0,26,['< 7','7','> 7'][i].replace('<','&lt;')))+T(0,105,['Lime','Water','Soda'][i])))
+case 108:return tree(413,192,.74)+J(90,399,181,146)+on(1,L(61,242,262,242,cream,11))+on(2,L(262,242,460,242,cream,11))+G(108+95*k,203,arc(0,0,32,32,ink)+O(0,0,9)+L(-18,-7,-18,-59,sea,17)+O(-18,-84,16)+L(-19,-19,33,-19)+L(33,-19,46,12))
+case 109:return J(42,240,142,224)+on(1,arc(225,157,51,43,'#887164')+O(267,128,30,'#887164')+arc(270,81,11,35,'#887164')+arc(244,85,11,35,'#887164')+O(281,123,4,ink))+on(2,flower(354,172,91))
+case 111:return rect(52,142,418,112,'#73391f')+P('M191 151Q105 85 206 23Q255 106 191 151Z',jade)+L(191,151,206,44)+A(4,i=>arc(133+i*38,183+i%2*14,33,22,k?'#ed8618':'#ae5e1c'))+on(2,bowl(380,177)+arc(380,172,63,18,gold))
+case 113:return L(214,239,214,65,jade,8)+frond(214,90,-59)+frond(214,103,51)+A(10,i=>O(214+9*(i%2),104+i*13,k?12:6,jade))+on(2,A(9,i=>arc(346+22*(i%3),136+23*Math.floor(i/3),10,11,ink)))
+case 116:return tree(154,215)+on(1,tree(370,215))+on(2,A(2,i=>arc(154+216*i,120,91,83)))+on(3,T(154,259,'Season 1')+T(370,259,'Season 2'))
+case 119:return A(2,i=>G(69+171*i,119,A(4+4*i,j=>rect(j%(2+i*2)*48,Math.floor(j/(2+i*2))*37,46,35,i<k?sea:ink))+rain(47+45*i,-48,6+6*i)+on(i+1,T(48+i*48,115,i?'2 cups':'1 cup'))))
+case 120:return rect(59,158,412,80,'#783c1e')+(done?A(6,i=>frond(104+i*57,190,-17)+frond(104+i*57,190,39)):on(1,grass(75,194,16)))+T(264,265,k?done?'Pulses':'Rice':'Same plot')
+case 121:return L(55,246,459,246)+A(2,i=>G(139+201*i,243,scale9(0,0,1+i*.52,O(-18,-104,18)+L(-18,-83,-18,-48,sea,19)+L(-18,-48,27,-48,cream,13)+L(27,-48,27,0,cream,12)+on(i+1,rect(-58,-40,71,40,gold)))))
+case 122:return rays(261,61)+tree(144,207,.78)+hut(383,201)+on(1,T(266,142,'Noon'))+on(2,arc(145,226,89,17,ink)+arc(383,226,59,17,ink))
+case 123:return book(259,152,k?'Memory':'?',done?'Evidence?':'?')+rect(112,174,110,13,gold)+A(10,i=>L(117+i*11,178,117+i*11,208))
+
+case 13:return R(0,156,138,158)+R(0,358,138,158)+on(1,L(208,139,308,139))+on(2,note(254,244,'?'))
+case 125:return scale9(123,105,.76,wader(0,0,4))+scale9(413,105,.76,wader(0,0,4))+L(159,54,453,54)+turtle(263,k?85:216)+on(2,arc(263,85,56,47))
+case 126:return water(221)+tree(425,192,.82)+croc9(156+84*k,208)+monkey9(156+84*k,154,'#9b4e1d')+on(1,O(390,94,18,rose))
+case 129:return globe(267,151,85)+on(1,O(251,103,8)+L(249,101,176,59)+note(119,53,'Karnal'))+on(2,arc(267,151,209,119)+G(447,94,P('M-37 14L-13 -8L-7 -41L3 -8L34 11L6 7L0 22L-12 22L-15 8Z',cream)))
+case 131:return water(205)+A(4,i=>R(30,88+108*i,157,86))+P('M286 148L293 106L318 145Z',rose)+on(1,arc(304,149,52,56))+on(2,note(307,63,'Different fin'))
+case 134:return book(250,158,k?'a + b':'?',done?'3 + 4 = 7':'?')+R(6,448,206,87)
+case 135:return A(2,i=>G(132+85*i,231,A(4+i,j=>rect(-12,-30*j,24,28,jade))+frond(0,-91-30*i,-49)+frond(0,-91-30*i,39)))+on(1,L(74,85,74,251))+on(2,arc(372,154,72,72,ink)+A(3,i=>L(338+i*32,129,355+i*32,171,rose)+L(355+i*32,129,338+i*32,171,sea)))
+case 136:return book(258,140,'Page A','Page B')+on(1,A(4,i=>arc(108+i*30,181,13,12,'none',cream)+L(306+i*31,196,325+i*31,171,cream)))+on(2,T(161,254,'A')+T(353,254,'B'))
+case 143:return paper(115,155,'Tamil')+on(1,A(3,i=>rect(209+i*11,81+i*9,89,118,cream)))+on(2,hut(419,198)+L(328,145,375,145))
+case 153:return tree(127,199)+tree(389,164,.8)+on(1,hut(231,205))+on(2,track(238,206,5))
+case 162:return loom(k)+on(1,A(3,i=>rect(367,106+i*27,81,26,i%2?sea:rose)))+on(2,person9(358,227)+person9(421,227,rose))
+case 166:return rect(65,46,k?381:191,201,ink)+hut(160,192)+on(1,person9(363,161))+on(2,note(355,77,'Tell me more'))
+case 171:return rect(67,51,302,176)+A(7,i=>L(93,78+i*18,189+i%3*56,78+i*18,i<4?jade:gold,6))+on(1,note(421,109,'Pass ✓'))+on(2,paper(422,208,'Guide'))
+case 173:return L(260,54,260,245,rose)+on(1,person9(147,142)+note(148,228,'Odia'))+on(2,person9(371,142)+note(371,228,'Odia')+L(183,139,331,139))
+case 174:return book(248,151,'Album',done?'Private':'?')+on(1,note(165,185,'Ask'))+on(2,rect(264,82,157,140,'#732945')+R(7,344,150,90))
+case 175:return person9(123,156)+person9(411,156)+on(1,L(259,45,259,242,rose,9))+on(2,paper(256,146,'Poem'))
+case 156:return water(191)+boat(245,185)+on(1,person9(110,135)+L(72,155,162,113))+on(2,A(3,i=>person9(197+i*50,124,i%2?rose:jade)))
+
+case 10:return rect(48,162,420,80,'#a57546')+water(220)+A(3,i=>G(113+i*140,0,L(0,165,0,k?96:58)+O(0,k?96:58,14,done?ink:gold)+on(2,arc(0,84,24,12,ink))+turtle(-10,171+12*k)))
+case 63:return tree(105,241)+tree(419,241)+on(1,tree(262,240,.84))+on(2,A(17,i=>rect(104+19*i,119+18*Math.sin(Math.PI*i/16),18,23,'#aa6435',4))+L(112,115,421,115,gold,3))+monkey9(124+k*130,78)
+case 65:return peak(399,213,155)+water(206)+on(1,L(142,186,403,111,jade,18))+G(done?373:161,done?89:157,arc(-6,-1,63,39,'#9293ab')+A(4,i=>rect(i*24-49,13,16,32,'#616686',5))+P('M-21 -35Q-4 -12 -19 32L17 30Q46 -8 24 -43Z','#757c9d')+P('M27 -39L21 -56L40 -42Q51 -23 80 -19L92 4Q75 22 34 9Z','#8c91aa')+P('M65 -18Q84 -25 88 -46L85 -12Z',cream)+O(51,-19,4,ink))
+case 66:return grass(55,252,17)+wader(168+73*k,done?116:177,4)+(done?pulse(arc(296,119,172,93)):L(75,56,456,144,rose,6))
+case 67:return rays(done?442:256,done?147:49)+rect(63,157,382,92,'#bf7f3d')+arc(199,203,120,35,ink)+G(k===1?199:314,k===1?200:131,arc(-2,0,53,18,jade)+P('M-44 7L-112 -10L-80 -15L-82 -23L-42 -8Z',jade)+A(2,i=>L(-23+i*50,-4,-37+i*62,21,jade,9))+O(44,-4,15,jade)+O(47,-7,3,ink))+rect(80,48,20,94,ink)+rect(80,done?113:58,20,done?29:84,done?sea:rose)
+case 69:return A(3,i=>G(113+142*i,201-38*i,wader(0,0,i)+on(i+1,arc(0,-12,68,91))))
+case 70:return water(k?208:163)+G(245,141,wader(0,0,3))+on(2,wave(A(6,i=>O(289+i*17,198,5))))
+case 71:return tree(123,242)+G(185+k*86,107,bird(0,0,ink)+P('M29 -19Q65 -42 91 -7L31 -9Z',gold)+arc(52,-23,21,9,'#f1ab32'))+O(k?363:259,done?226:113,12,rose)+on(2,tree(370,239,.53))
+case 72:return grass(50,256,18)+A(3,i=>flight9(113+150*i,89+i*47,i)+on(i+1,arc(113+150*i,89+i*47,73,56)))
+case 75:return rect(44,60,438,195,'#405c60',25)+G(169,157,wave(P('M-99 1L-129 -23L-120 9L-135 25L-93 13Q-36 -35 -12 -30L-2 -48L10 -31Q53 -36 69 -9L123 -1L67 1Q40 15 15 14L-12 38L-9 11Q-39 2 -99 1Z','#7ba4ba')+O(52,-12,3,ink)))+R(32,435,146,87)+A(k*3,i=>pulse(arc(306+i*17,154,8,24+i*7,'none',i<3?cream:'#65ffdf')))
+case 76:return water(229)+arc(146,154,100,65,'#d39841')+on(1,seeds(111,141,6,3,cream,25))+croc9(337,205,true)+on(2,arc(149,154,122,84))
+case 82:return cloud(144,73)+P('M150 87L127 126H142L121 161L170 110H152L168 87Z',gold)+hut(358,229)+(k?'':P('M205 69L239 94L202 138L175 95Z',rose))+A(3,i=>G((done?332:k?204:81)+i*(done?25:44),211,O(0,-31,9)+L(0,-20,0,5)+L(-9,16,0,5)+L(9,16,0,5)))
+case 83:return water(196)+peak(396,236,102)+rays(237,68)+on(1,A(3,i=>wave(L(343+30*i,168,343+i*30,97,rose,6))))+on(2,cloud(367,75))+on(3,P('M75 142H253V121L298 149L253 177V158H75Z',sea)+rain(366,125,7))
+case 91:return peak(272,254,142)+G([132,176,350,401][k],[159,78,74,157][k],A(5,i=>G(-Math.abs(i-2)*48,(i-2)*27,bird(0,0,cream)+L(13,-17,19,-9,ink,3)+L(19,-19,24,-12,ink,3))))
+case 92:return book(259,154,'Then','Today')+scale9(159,184,.66,wader(0,0,0))+on(1,arc(159,170,66,59))+on(2,T(355,260,'No sighting'))
+case 93:return G(133,98,bird(0,0,'#64412f')+arc(20,-6,15,16,cream)+O(30,-24,13,'#cf8765')+P('M39 -28L53 -22L48 -13Z',ink))+on(1,beast(258,171,'#b58145'))+on(2,rect(391,103,50,85,cream)+rect(388,90,56,16,rose)+rect(391,124,50,30,jade))
+
+case 188:return A(3,i=>G(105+163*i,154,arc(0,-19,74,88,i<k?'#14565a':ink)+scale9(0,-20,.72,[pot(0,0),candle(0,0),grass(-49,30,5)][i])+T(0,101,i<k?['Tamil Nadu','Punjab','Assam'][i]:['South','North','East'][i])))
+case 190:return G(248,163,(done?wave:groupStill)(L(0,-50,0,4,cream,18)+O(0,-75,23)+L(-54,-41,54,-41))+A(2,i=>L(0,4,(i?1:-1)*(k?69:16),72,cream,15))+L(-116,79,116,79)+on(2,L(-158,-19,-69,-19,sea,9)))
+case 196:return done?stars(92,69,6)+L(417,149,107,149)+P('M72 149L115 131V169Z',gold)+T(118,208,'West')+T(408,208,'East')+person9(266,221):G(256,155,'<g transform="rotate('+k*37+')">'+globe(0,0,94)+O(0,-81,13)+'</g>')+on(1,T(418,165,'East →'))
+case 207:return arc(132,166,82,52,sea)+A(5,i=>O(91+i*21,155-i%2*29,25))+on(1,arc(361,158,98,62,jade)+A(3,i=>rect(294+i*45,124,42,63,'#c78037')))+on(2,T(257,258,'Winter and beyond'))
+case 208:return wheel(268,143,94,24,k*12)+G(268,143,k===1?rays(0,0):O(0,0,32,cream)+O(13,-10,27,ink))+note(268,264,['Midnight','Noon','24 hours'][k])
+case 209:return A(4,i=>G(155+i%2*207,89+Math.floor(i/2)*121,rect(-95,-47,190,96,i<k?jade:'#75421f')+T(0,0,['Ingredient','Health claim','Tradition','Flavour'][i])+O(0,27,8)))
+
+case 43:return rect(62,172,395,84,'#684028')+arc(235,176,27,18,gold)+on(1,P('M232 181Q216 205 238 236L225 211Z',cream))+on(2,L(235,171,235,92,jade,9))+on(3,frond(235,99,-53)+frond(235,99,53))+wheel(401,91,46,4,k+1)
+case 47:return pot(261,215)+tulsi9(261,194,k)+rays(100,93)+A(2+k*3,i=>L(138,62+i*10,187,79+i*12,gold,3))
+case 48:return A(3,i=>G(119+i*151,0,rect(-62,209,124,24,[sea,jade,rose][i])+T(0,261,['Floor','Grass','Rug'][i])+'<g class="'+(done?'bounce9':'')+'" style="--lift:-'+[93,52,12][i]+'px">'+J(33,0,k===2?190:56+(!k?i*39:0),43)+'</g>'))
+case 49:return P('M234 230L265 154L296 230Z')+G(265,153,'<g transform="rotate('+(k===1?-12:0)+')">'+L(-185,0,207,0,cream,9)+A(5,i=>O(40+i*40,0,8))+on(1,rect(-61,-49,42,44,sea))+on(2,P('M192 -75H208V-43H223L200 -14L177 -43H192Z',gold))+'</g>')+T(364,258,'1    2    3    4    5')
+case 57:return A(3,i=>G(104+155*i,144,arc(0,0,69,74,i<k?'#226471':ink)+(i===0?P('M-44 -8L-20 -45H20L45 -8L27 31H-24Z',sea)+L(-42,-8,43,-8):i===1?rect(-58,-13,116,29,sea)+rect(-19,-32,38,62,gold)+arc(0,-31,32,10):P('M-25 -23H25L35 17H-35Z',gold)+L(-29,12,-49,42)+L(29,12,49,42)+L(0,-23,0,-48))+T(0,108,[1975,2008,2023][i])))
+case 58:return globe(71,148,34)+A(3,i=>rect(116+i*82,135,78,26,k>=2?gold:ink))+on(1,O(113,101,12,cream))+on(2,rays(373,148))+on(3,T(436,224,'Far beyond →'))
+case 59:return A(3,i=>G(108+i*152,152,(i===0?beast(-10,0,cream)+P('M35 -28L30 -58L52 -32Z',gold):i===1?A(7,j=>frond(-10,8,-100+j*24,sea))+bird(0,8,jade):P('M-62 39Q58 51 21 -11Q-15 -59 24 -66Q62 -64 37 -18Q87 62 -62 39Z',jade)+O(24,-54,4,ink))+on(i+1,arc(0,0,73,83))+T(0,111,['Cow','Peacock','Cobra'][i])))
+case 61:return A(2,j=>G(141+240*j,100,A(6,i=>L(-65,i*13,65,i*13,(i+(k&&j&&i%3?1:0))%2?rose:sea,9))+bird(0,done?113:101,k&&j?cream:gold)))+on(2,rays(264,70))
+case 50:return A(2,i=>G(148+227*i,147,rect(-98,72,196,22,i?sea:'#a9534d')+T(0,126,i?'Polished floor':'Rug')+'<g class="'+(i===0&&(k||v===0)?'tumble9':i&&k?'spin9':'')+'">'+J(32,0,0,152)+'</g>'+on(2,i?pulse(arc(0,0,90,67)):'')))
+
+}}
+
+const materials9=inside=>Array.from(new Set(Array.from(inside.matchAll(/url\(#inlay(\d)([a-fA-F0-9]{6})\)/g),m=>m[1]+m[2]))).map(key=>{let i=+key[0];return '<pattern id="inlay'+key+'" width="1" height="1" viewBox="'+(71+i%4*313.5)+' '+(i<4?389:700)+' 169 164" preserveAspectRatio="xMidYMid slice"><image href="paint4.webp" width="1254" height="1254"/><rect width="1254" height="1254" fill="#'+key.slice(1)+'" opacity=".56"/></pattern>'}).join('')
+function enamel9(c){
+ if(c==='none'||c==='transparent'||!c)return c
+ let i=c===gold?0:c===jade?1:c===sea||c===ink?2:c===rose?3:c===cream?5:4
+ if(/^#[a-f0-9]{6}$/i.test(c)&&c!==cream&&c!==rose){
+ let [r,g,b]=c.slice(1).match(/../g).map(v=>parseInt(v,16))
+ i=b>r&&b>=g?2:g>r?1:b>174?5:g>146?0:b>g?3:4
+ }
+ return 'url(#inlay'+i+(solid[c]||(/^#[a-f0-9]{6}$/i.test(c)?c:'#af6025')).slice(1)+')'
+}
+function gallery9(n,k,v,m){
+ if(n===103)return J(k===m?84:85,244,149,195+23*k)+A(k*5,i=>pulse(arc(148+i*41%197,122+i*17%48,5,5,'none',ink)))
+ if(n===121)return A(2,i=>G(147+i*209,153,J(89,0,0,108+i*64)+T(0,104,i?'Adult':'Child')+(k>i?arc(0,0,96,97):'')))
+ if(n===185)return J(74,345,138,215)+J(76,133,153,138)+(k?A(9,i=>rect(273+16*i,63,18,157,rose,6)):J(76,345,151,93))+(k===2?note(133,245,'1'):'')
+
+ if(n===38)return J(83,218,135,227)+G(393,146,rect(-54,-69,108,138,ink)+A(k===2?13:4,i=>L(-47+i*(k===2?8:31),-64,-47+i*(k===2?8:31),62,cream,2))+A(4,i=>leaf(-32+i*21,k===1?95:-71+i%2*13,28)))+A(k*3,i=>pulse(J(78,177+i*14,225+15*(i%2),28)))
+ if(n===39)return J(k===3?84:85,259,149,192+k*25)+(k<3?A(k*6,i=>pulse(arc(198+i*41%126,117+i*17%37,7,7,'none',ink))):'')
+
+const done=k===m,on=(i,b)=>k>=i?b:''
+switch(n){
+case 12:return grass(66,231,k?16:2)+on(2,R(28,174,143,159))+on(3,J(52,369,158,177))
+case 43:return rect(62,190,395,66,'#684028')+J(28,245,166-k*9,98+k*49)+on(1,J(78,391,87,70))
+case 57:case 59:return A(3,i=>G(108+i*152,145,on(i+1,pulse(arc(0,0,73,85)))+J((n===57?[93,93,92]:[54,59,55])[i],0,0,137)+T(0,111,(n===57?[1975,2008,2023]:['Cow','Peacock','Cobra'])[i])))
+case 64:return tree(97,248)+rect(240,40,68,215,'#414557')+on(1,rect(179,141,207,74,jade))+J(62,414,180,152)+J(53,120+125*k,146,158)
+case 65:return peak(399,213,155)+water(206)+on(1,L(142,186,403,111,jade,18))+J(5,done?373:161,done?105:157,166)
+case 67:return rays(done?442:256,done?147:49)+rect(63,157,382,92,'#bf7f3d')+arc(199,203,120,35,ink)+J(6,k===1?199:314,k===1?200:131,146)
+case 71:return tree(123,242)+wave(J(12,185+k*86,107,157))+O(k?363:259,done?226:113,12,rose)+on(2,J(28,401,208,84))
+case 75:return wave(J(0,161,151,248))+R(32,435,146,87)+A(k*3,i=>pulse(arc(296+i*17,154,8,24+i*7,'none',i<3?cream:'#65ffdf')))
+case 91:return peak(272,254,142)+G([132,176,350,401][k],[159,78,74,157][k],A(5,i=>wave(J(15,-Math.abs(i-2)*46,(i-2)*29,82))))
+case 92:return book(259,154,'Then','Today')+J(14,176,89,91)+on(1,arc(176,89,52,54))+on(2,T(355,260,'No sighting'))
+case 93:return J(51,133,98,156)+on(1,J(54,271,176,138))+on(2,rect(393,98,50,90,cream)+rect(398,81,40,17,rose)+L(377,193,461,75,rose,7))
+case 99:return J(17,173,151,198+30*k)+on(2,J(29,379,156,152))
+case 100:return J(18,220,152,174+36*k)+on(2,J(18,408,146,116))
+case 111:case 112:case 113:case 114:case 115:return J([20,21,19,23,22][n-111],202,148,195+k*31)+on(1,arc(203,150,128,131))+on(2,note(397,166,['Turmeric','Rhizome','Pepper','Clove','Bark'][n-111]))
+case 129:return globe(267,151,85)+on(1,L(249,101,176,59)+note(119,53,'Karnal'))+on(2,arc(267,151,209,119)+J(94,437,84,121))
+case 135:return J(26,182,144,238)+on(1,L(74,85,74,251))+on(2,J(95,379,145,166))
+}}

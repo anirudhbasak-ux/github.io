@@ -89,7 +89,7 @@ const lamp=gem(10,64),leaf=gem(16,84)
 const wave='<path d="M-40 0Q-20-17 0 0T40 0" stroke="#64efff" fill="none" stroke-width="7"/>'
 const feather=gem(6,90)
 const shell=(s)=>ring(44)+s
-const titles={ganita:['The leaping star','A wheel of four','The mirror bank','A bridge for Bindu'],prakriti:['A sleeping stream','The moon nursery','The pollen courier','A living pool'],itihas:['Below the sand','The coin witness','Steps into water','The impossible sign'],parampara:['Answer the drums','A missing petal','Untangle the dance','A river of your own'],ghar:['The hidden key','The torn page','A smudged recipe','A story to keep']}
+const titles={ganita:['The leaping star','The counting wheel','The mirror bank','A bridge for Bindu'],prakriti:['A sleeping stream','The moon nursery','The pollen courier','A living pool'],itihas:['Below the sand','The coin witness','Steps into water','The impossible sign'],parampara:['Answer the drums','A missing petal','Untangle the dance','A river of your own'],ghar:['The hidden key','The torn page','A smudged recipe','A story to keep']}
 const nudges={ganita:['Count the spaces between 1 and 3.','How many stars does one turn add?','Look straight across the golden line.','Try changing the number of arches.'],prakriti:['Look for rocks in the current.','Watch for wings.','Follow one colour at a time.','Begin with something that grows in sunlight.'],itihas:['Think about what was covered first.','What does the lens show?','Watch the waterline.','Check each sign against the plans.'],parampara:['Watch the rings.','Compare the flowers on both sides.','Start at the end.','Choose your own rhythm.'],ghar:['Search beneath the blossoms.','Look for the tip first.','When the ink runs out, ask.','Try a question that needs more than yes.']}
 let note='',timer,playing=false
 function puzzle(op=''){
@@ -219,7 +219,7 @@ function puzzle(op=''){
  hint='Plans · Gate 1420, Well 1530, Wall 1640.';status=''
  if(hit){if(x<3){if(i===x)m.push(i);else wrong('Check the earliest unused plan.')}else if(i===fake)done=true;else wrong('That date agrees. Check the century.')}
  if(m.length===3&&!done&&!s.solved)tools+='<details class="evidence"><summary>Inspect Anant’s plans</summary>'+hint+'</details>'
- ;[1,2,0].forEach((k,l)=>{let v=parts[k]+' '+(m.length>=3&&k===fake?+years[k]+100:years[k]);tool(k,v);object(128+l*168,161,(m.includes(k)?shine(gem(20+k,149)):ring(61))+ink(parts[k],103),k,v)})
+ ;[1,2,0].forEach((k,l)=>{let v=parts[k]+' '+(m.length>=3&&k===fake?+years[k]+100:years[k]);tool(k,parts[k]);object(128+l*168,161,(m.includes(k)?shine(gem(20+k,149)):ring(61))+ink(v,103),k,v)})
  why='The '+parts[fake].toLowerCase()+' sign was a century late. The fort remembers its true order.'
  }
  }
@@ -274,7 +274,7 @@ function puzzle(op=''){
  if(k===1){object(290,219,gem(27,206)+at(-65,-95,shine(gem(r?24+r:35,105))),1,steps[1])}
  if(k===2)object(289,179,gem(7,214)+ink('?',5),2,'Ask Nani')
  if(k===3)object(290,184,ring(113,'#bf853d')+ring(98,['#ffe8cb','#ffa73d','#7fbc66'][r])+'<g class="spoon"><path d="M0 5L92-112" stroke="#7d3f18" stroke-width="17" stroke-linecap="round"/><ellipse rx="22" ry="30" fill="#b36b26"/></g>',3,steps[2])
- if(k<4)status+=' · '+[steps[0]+' by tapping or swiping',steps[1]+' in the mortar','Tap the book to ask Nani',steps[2]+' with a swirl or tap'][k]
+ if(k<4)status+=(status?' · ':'')+[steps[0]+' by tapping or swiping',steps[1]+' in the mortar','Tap the book to ask Nani',steps[2]+' with a swirl or tap'][k]
  done=m.length===4;if(done||s.solved)body=at(245,165,shine(gem(27,184)))+at(358,96,gem(24+r,102))+at(422,257,gem(10,110))
  }else{
  q='Ask Nani about the '+dish+'. Which question opens a longer story?';hint='Try a question beginning with Who.'

@@ -1354,13 +1354,13 @@ footer a {
 #game .fieldKit #oldChoices .under{min-height:48px}
 #game .labFace{contain:paint}
 </style><style>.kmark{display:inline-block;width:42px;height:42px;flex:none;vertical-align:middle;background:url(brand.webp) 58.7% 58.1%/875% auto;mask-image:radial-gradient(ellipse,black 55%,transparent 73%)}</style><style>.privacy-shortcut{position:absolute;top:-200px;left:10px;z-index:99999;background:#091536;color:#fff1ca;padding:14px}.privacy-shortcut:focus{top:8px}</style></head>
-<body><a class="privacy-shortcut" href="./web-privacy.html">Website privacy</a><header>
+<body><div aria-label="Privacy" role="navigation"><a class="privacy-shortcut" href="./web-privacy.html">Website privacy</a></div><header>
 <a href="./index.html" class="mark" aria-label="Kautara home"><i class="kmark" aria-hidden="true"></i>Kautara</a>
 <button id="atlasBtn" aria-controls="atlas">Map</button><div id="identity" class="switch" role="group" aria-label="Choose your explorer"><button id="sun">☀ Sun</button><button id="moon">☾ Moon</button></div></header>
 <div id="ribbon"><a id="return" href="./library.html">Back to library</a><button id="openReport" aria-controls="parents">Parent report</button></div>
 <div id="alert" hidden role="alert"><span id="saveMessage"></span> <button id="refreshSlot" hidden>Reload</button><button id="setAside" hidden>Grown-ups: start this explorer again</button><button id="setAsideYes" hidden>Yes, keep a copy and start again</button><button id="setAsideNo" hidden>Not now</button></div>
 <noscript>Turn on JavaScript to open the map. <a href="./library.html">Return to the library</a>.</noscript>
-<section id="welcome" aria-labelledby="arrivalTitle" hidden>
+<section role="main" id="welcome" aria-labelledby="arrivalTitle" hidden>
   <div id="portraitStage">
     <div class="starOrbit" aria-hidden="true"></div>
     <div class="wanderer">
@@ -1381,7 +1381,7 @@ footer a {
     <p class="scope">Saved in this browser. Linked trails can sync through the private parent pilot.</p>
   </div>
 </section>
-<section id="opening" aria-label="Opening story" hidden><div id="scene" aria-live="polite"></div><div id="film" hidden></div><div id="screenNote" role="status"></div><div class="movieBar"><button id="movieBtn">▷ Play captioned story</button><button id="skipGuide">Go to map →</button></div></section>
+<section role="main" id="opening" aria-label="Opening story" hidden><div id="scene" aria-live="polite"></div><div id="film" hidden></div><div id="screenNote" role="status"></div><div class="movieBar"><button id="movieBtn">▷ Play captioned story</button><button id="skipGuide">Go to map →</button></div></section>
 <section hidden id="atlas"  aria-label="Your adventure map">
 <div class="ledger">
 <div class="mini gold" id="heroName">Sun’s map</div>

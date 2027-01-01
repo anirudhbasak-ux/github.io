@@ -10,26 +10,18 @@ export function reader(s,t){
 }
 export function known(r,x){
  if(!r.link)return false
- let p=person(r.snapshot,r.link,x.subject)
- if(x.subject==='ganita')return p.completed.includes(+x.id.slice(7))||p.sessions.some(a=>a.mode==='focus'&&a.skill===+x.id.slice(7)&&a.keys?.includes('atlas.'+x.id))
- let entry=p.journal[x.id]
- return !!entry&&entry.correct!==false
+ return person(r.snapshot,r.link,'ganita').sessions.some(a=>a.mode==='focus'&&a.keys?.includes('atlas.'+x.id))
 }
 export function record(s,t,owner,x,stats={}){
  const r=reader(s,t)
  if(owner!==r.owner)throw Error('Trail changed')
- const id=x.subject
+ const id='ganita'
  if(r.link){
  const p=person(r.snapshot,r.link,id),day=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
  if(!known(r,x)){
- if(id==='ganita'){
+ 
  if(p.sessions.length>=400)throw Error('History full')
- p.sessions.push({day,mode:'focus',skill:+x.id.slice(7),level:1+['start','core','advanced'].indexOf(p.track),keys:['atlas.'+x.id],total:1+(stats.misses||0),correct:1,helped:stats.helped?1:0,seconds:stats.seconds||0})
- }else{
- const [title,prompt]=chapters[id][x.id]
- p.journal[x.id]={title,prompt,day,note:p.journal[x.id]?.note||'',correct:true}
- p.visits++
- }
+ p.sessions.push({day,mode:'focus',skill:x.subject==='ganita'?+x.id.slice(7):0,level:1+['start','core','advanced'].indexOf(p.track),keys:['atlas.'+x.id],total:1+(stats.misses||0),correct:1,helped:stats.helped?1:0,seconds:stats.seconds||0})
  if(!p.days.includes(day))p.days.push(day)
  project(id,p);fresh(s,r.snapshot)
  s.setItem(id==='ganita'?'sutra.family.v2':'sutra.'+id+'.v1',JSON.stringify(r.snapshot.books[id]))

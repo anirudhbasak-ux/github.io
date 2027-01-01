@@ -467,7 +467,9 @@ export function mount(win, doc, client, storage) {
     subjects.forEach((id,i)=>{
       const p=data[i]
       for(const d of p?.days||[])if(within(d))days.add(d)
-      const rows=(id==='ganita'?p?.sessions||[]:Object.values(p?.journal||{})).filter(x=>within(x.day))
+      const played=id==='ganita'?p?.sessions?.filter(x=>within(x.day)&&x.mode==='focus'&&x.keys?.some(k=>k.startsWith('atlas.')))||[]:[]
+      if(id==='ganita')lines.push('<div class="row"><strong>Played in the Atlas</strong><span>'+(p===undefined?'Unavailable':new Set(played.flatMap(x=>x.keys.filter(k=>k.startsWith('atlas.')))).size+' discoveries')+'</span></div>')
+      const rows=(id==='ganita'?p?.sessions||[]:Object.values(p?.journal||{})).filter(x=>within(x.day)&&!played.includes(x))
       for(const row of rows)days.add(row.day)
       let text=rows.length+' saved '+(id==='ganita'?(rows.length===1?'session':'sessions'):(rows.length===1?'activity':'activities'))
       if(rows.length&&id==='ganita'){

@@ -19,8 +19,8 @@ const button=(act,text,attr='')=>'<button data-op="'+act+'" '+attr+'>'+text+'</b
 const elephant='bindu-sun.webp'
 const priya='<span class="face"><img class="guide" src="sutra-1a7f6b5564.png" alt="Priya"></span>'
 const colors=['#ff626a','#ff9e41','#ffdf65','#65ffc2','#52dfff','#818cff','#ce8aff']
-const titles=['A stolen sunrise','Follow the spark','The door of three moons','The rainbow peacock']
-const proof=['The prism spread white sunlight into colours. A spark escaped into the hall!','You turned the mirror and the light changed direction. Bindu caught the spark!','Three reflections brought the spark to the lock. Something stirs behind the door…','Halfway from a point lamp to a screen gives a shadow twice as tall. The prism colours the light around it. You woke the peacock!']
+const titles=['A stolen sunrise','Follow the spark','The moon door','The rainbow peacock']
+const proof=['The prism spread white sunlight into colours. A spark escaped into the hall!','You turned the mirror and the light changed direction. Bindu caught the spark!','The reflections brought the spark to the lock. Something stirs behind the door…','The closer the puppet moves to the point lamp, the taller its shadow grows. The prism colours the light around it. You woke the peacock!']
 const star='<path d="M0-30Q3-4 24 0Q3 4 0 30Q-3 4-24 0Q-3-4 0-30" fill="#fff9cc"/>'
 const prism='<path d="M0-39L-38 27H38Z" fill="url(#ice)" stroke="#fff6c2" stroke-width="3"/><path d="M0-39V9L-38 27M0 9L38 27" stroke="white" fill="none" stroke-width="2"/><path d="M0-39V9L38 27Z" fill="#ac4cff85"/>'
 const mirror=bit=>'<circle r="41" fill="#071536" stroke="#f5ba56" stroke-width="3"/><circle r="34" stroke="#fed889" stroke-dasharray="2 5" fill="none"/><rect transform="rotate('+(bit?-45:45)+')" x="-39" y="-7" width="78" height="14" rx="6" fill="url(#ice)" stroke="#fff8c5" stroke-width="3"/>'
