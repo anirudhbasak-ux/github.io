@@ -1,3 +1,5 @@
+import {syncAtlas,legacy,union} from './atlas-store.js?v=atlas17'
+import {items as atlasItems} from './atlas-data.js?v=9'
 import {createClient} from './sutra-parent-client-96650930e03a.js'
 import {runAutomatic} from './sutra-parent-automatic-5d1c97abf15e.js'
 import {readLocal,linked,subjects} from './sutra-parent-progress-0f10a9483978.js'
@@ -28,11 +30,18 @@ async function work(){
    const b=document.querySelectorAll('.switch button')[t]
    if(b)b.textContent=names[t]+' · '+l.nickname
   }
+  let atlasMessage=''
+  try{
+   const count=await syncAtlas(client,store,family,l,t,alive,atlasItems)
+   atlasMessage=' · Atlas synced ('+count+')'
+   if(alive())window.dispatchEvent(new CustomEvent('atlas-restored'))
+  }catch{atlasMessage=' · Atlas sync pending'}
+  if(!alive())return
   try{
    const cloud=await locked(()=>exchange(client,store,family,l,t,alive,notify))
    if(!alive())return
    if(!game)await beginRiver(client,store,family,l,t,alive)
-   if(current===t)status(names[t]+(dates(store,grant(store,t)).some(d=>!cloud.starDays?.includes(d))?' · Puzzles synced · dates saved here':' · Star map synced'),t)
+   if(current===t)status(names[t]+(dates(store,grant(store,t)).some(d=>!cloud.starDays?.includes(d))?' · Puzzles synced · dates saved here':' · Star map synced')+atlasMessage,t)
   }catch(err){if(current===t)status(err.message==='different'?'Two attempts kept. Finish this puzzle to sync.':'Sync paused · check Parent account.',t)}
  }
  if((map||el('atlas'))&&alive()){

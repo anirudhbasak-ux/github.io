@@ -89,13 +89,20 @@ export function play(root,x,finish,replay,age,owner){
  }
  }catch{}
  function remember(){try{sessionStorage.setItem(key,JSON.stringify({k,v,w:wrong,h:helped,m:misses}))}catch{}}
- const explain=()=>response(n,k,v,options,seq)
+ root.dataset.world=x.world;const guide=mentor12(root,x)
+ const explain=()=>guide.name+' · '+response(n,k,v,options,seq)
 
  const draw=()=>{
- root.querySelector('#picture').innerHTML=shell((wrong&&experiment9(n,k,v,options)||model(n,k,wrong&&![1,2,6,7,8,50].includes(n)?-1:v,seq.length))+(wrong?trial(n,k,v,options,seq):marker8(n,k,seq)))
+ root.querySelector('#picture').innerHTML=shell((wrong&&experiment9(n,k,v,options)||model(n,k,wrong&&![1,2,6,7,8,50].includes(n)?-1:v,seq.length))+(wrong?focus12(x.world,n,k,v,seq):marker8(n,k,seq)))
  const scene=root.querySelector('#picture')
  scene.setAttribute('aria-label',x.title+' · '+k+' of '+seq.length)
  scene.classList.toggle('misstep',wrong)
+ root.dataset.mood=wrong?'retry':k===seq.length?'won':k?'progress':'ready'
+ for(const button of root.querySelectorAll('[data-m]'))button.classList.toggle('retry12',wrong&&+button.dataset.m===(n===8?0:v))
+ if(wrong&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const b=root.querySelector('.retry12')
+ b?.animate([{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],{duration:430})
+ }
  if(!wrong&&k<seq.length){
  const svg=scene.querySelector('svg'),mark=svg.lastElementChild
  if(mark?.hasAttribute('data-aim')){
@@ -110,15 +117,18 @@ export function play(root,x,finish,replay,age,owner){
  root.querySelector('#path').innerHTML=seq.slice(0,k).map(i=>'<span class="rune">'+(n===8?({0:'Morning',2:'Noon',4:'Afternoon'})[i]:options[i])+'</span>').join(' › ')
  }
  const say=root.querySelector('#read')
- if(window.speechSynthesis)say.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(question+' '+order.map(i=>options[i]).join('. '));u.lang='en-IN';u.rate=.9;speechSynthesis.speak(u)}
+ if(window.speechSynthesis)say.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(hint.textContent||question+' '+order.map(i=>options[i]).join('. '));u.lang='en-IN';u.rate=.9;speechSynthesis.speak(u)}
  else say.remove()
  const hint=root.querySelector('#hint'),slider=root.querySelector('input')
  if(slider)slider.value=v;if(wrong)hint.textContent=explain();if(slider)slider.oninput=()=>{wrong=false;v=+slider.value;slider.setAttribute('aria-valuetext',['Morning · long','Late morning','Noon · shortest','Early afternoon','Afternoon · long'][v]);draw()}
  draw()
  let asked=-1,level=0
- root.querySelector('#clue').onclick=()=>{helped=true;remember();if(asked!==k){asked=k;level=0}
- if(++level===1){hint.textContent=clues9[n];root.querySelector('#clue').textContent='Another clue';return}
- if(level===2){hint.textContent=n===8?'Watch the direction of the shadow.':(k?'You have '+k+' steps. ':'')+'Look for the move that fits “'+question.split('. ')[0]+'”.';root.querySelector('#clue').textContent='Show one move';return}
+ root.querySelector('#clue').onclick=()=>{if(busy)return;helped=true;remember();if(asked!==k){asked=k;level=0}
+ if(++level===1){hint.textContent=guide.name+' · '+clues9[n];guide.update('Another clue');return}
+ if(level===2){
+ const other=order.find(i=>i!==seq[k]&&!seq.slice(k+1).includes(i))??order.find(i=>i!==seq[k])
+ hint.textContent=guide.name+' · '+(n===8?'Compare the direction and length of the shadow.':other==null?'Repeat the same move.':'Set “'+options[other]+'” aside for this step. '+(k?'Keep the earlier steps.':'Look at the picture again.'))
+ guide.update('Show one move');return}
  root.querySelector('[data-m="'+seq[k]+'"]')?.classList.add('guide9')
 hint.textContent=n===8?'Slide to '+['the left edge','','the middle','','the right edge'][seq[k]]+'.':'Look for “'+options[seq[k]]+'”.'}
  const picture=root.querySelector('#picture')
@@ -172,8 +182,8 @@ hint.textContent=n===8?'Slide to '+['the left edge','','the middle','','the righ
  async function move(){
  if(busy)return
  v=slider?+slider.value:+b.dataset.m
- const hit=v===seq[k]
- wrong=!hit;if(hit){k++;root.querySelector('#clue').textContent='Show clue';root.querySelector('.guide9')?.classList.remove('guide9')}else misses++;if(k<seq.length)remember()
+ const hit=v===seq[k];root.querySelectorAll('.guide9').forEach(el=>el.classList.remove('guide9'))
+ wrong=!hit;if(hit){k++;guide.update('Show clue');root.querySelector('.guide9')?.classList.remove('guide9')}else misses++;if(k<seq.length)remember()
  draw()
  hint.textContent=hit?'✦ '+k+' of '+seq.length:(n===6?'Another diya lit up. Compare the two angles.':n===8?'Notice the shadow length. Move the Sun again.':'Try a different move. Your earlier discoveries are safe.')
  if(wrong)hint.textContent=explain();if(k===seq.length){
@@ -182,6 +192,13 @@ hint.textContent=n===8?'Slide to '+['the left edge','','the middle','','the righ
  if(!result){busy=false;k--;draw();return}
  try{sessionStorage.removeItem(key)}catch{};root.classList.add('won');picture.style.cursor='';picture.style.touchAction='';root.querySelector('.controls').previousElementSibling.remove();root.querySelector('.controls').remove();slider?.remove()
  root.querySelector('#reward').innerHTML=result
+ const message12=document.createElement('div')
+ message12.className='thanks12'
+ message12.innerHTML=guide.face
+ const insight=root.querySelector('#reward p')
+ message12.append(document.createTextNode(guide.name+' · '+(x.gift||insight?.textContent||why)))
+ if(!x.gift)insight?.remove()
+ root.querySelector('#reward h2').after(message12)
  const painting=subject10(n)
  if(small12()&&painting!=null)root.querySelector('#reward h2').insertAdjacentHTML('afterend','<svg aria-hidden="true" width="148" height="148" viewBox="0 0 200 200">'+(painting<0?J:F)(painting<0?-painting-1:painting,100,100,198)+'</svg>')
  const won=root.querySelector('#reward h2');won.tabIndex=-1;won.focus({preventScroll:true})
@@ -209,7 +226,7 @@ const paper=(x,y,text,w=136)=>G(x,y,rect(-w/2,-51,w,102,'#573320')+rect(-w/2+6,-
 const note=(x,y,t)=>G(x,y,rect(-Math.max(35,t.length*6.5+9),-21,Math.max(70,t.length*13+18),42)+T(0,7,t))
 const seeds=(x,y,n,cols,c=gold,d=24)=>G(x,y,A(n,i=>O(d*(i%cols),Math.floor(i/cols)*d,d*.36,c)))
 const bars=(arr,k)=>A(arr.length,i=>rect(68+i*132,218-(i<k?arr[i]:9),84,i<k?arr[i]:9,i<k?[gold,jade,sea][i]:ink))
-const wheel=(x,y,r,count,k)=>G(x,y,arc(0,0,r,r,'#071b39cc')+A(count,i=>'<g transform="rotate('+i*360/count+')">'+L(0,0,0,-r,'#dfb06b',2)+O(0,-r,10,i<k?gold:ink)+'</g>')+O(0,0,14))
+const wheel=(x,y,r,count,k)=>G(x,y,study11(52,0,0,r*2.32)+arc(0,0,r*.8,r*.8,'#071b39cc')+A(count,i=>'<g transform="rotate('+i*360/count+')">'+L(0,0,0,-r,'#dfb06b',2)+O(0,-r,10,i<k?gold:ink)+'</g>')+O(0,0,14))
 const scale=(k,l,r)=>G(263,153,'<g transform="rotate('+(k===1?-9:0)+')">'+study11(27,0,0,278)+'</g>'+note(-101,k===1?88:71,k?l:'?')+note(101,k===1?54:71,k>1?r:'?'))
 const stars=(x,y,n)=>G(x,y,A(n,i=>pulse(O((i*83)%310,13+(i*41)%96,6))))
 const track=(x,y,n)=>G(x,y,A(n,i=>G(48*i,i%2*25,arc(0,0,10,8,gold)+A(3,j=>O(j*9-9,-11,4)))))
@@ -233,7 +250,7 @@ const wall=(x,y,rows)=>G(x,y,A(rows,i=>A(4,j=>brick(67*j+13*(i%2),i*31,'#af5432'
 const loom=(k)=>A(6,i=>L(117+57*i,52,117+57*i,250,'#ffbe70',11))+A(k,i=>L(88,83+46*i,429,83+46*i,i%2?rose:jade,15)+A(3,j=>L(117+114*j+i%2*57,70+i*46,117+114*j+i%2*57,96+i*46,'#ffbe70',11)))
 const windowArt=(k)=>rect(75,49,375,196,'#162b53')+A(2,i=>rect(95+i*189,67,146,161,k>i?sea:'#925030')+L(168+i*189,67,168+i*189,228)+L(95+i*189,140,240+i*189,140))
 const month=(x,y,k)=>G(x,y,rect(0,0,169,178)+A(25,i=>rect(10+i%5*30,17+Math.floor(i/5)*30,25,24,k.includes(i)?gold:ink)))
-const sound=(x,y,num,w=310)=>G(x,y,A(num,i=>arc(w/num*i,0,w/(2*num),43,'none','#83f9ff')))
+const sound=(x,y,num,w=310)=>G(x,y,A(num,i=>G(w/num*i,0,'<path class="thread12" d="M0 0 q'+w/(4*num)+' -74 '+w/(2*num)+' 0 t'+w/(2*num)+' 0" fill="none" stroke="url(#bronze)" stroke-width="5"/>'+O(0,0,5,gold))))
 const dial=(n,k)=>wheel(258,142,97,n,k)
 const sweet=(x,y)=>G(x,y,A(6,i=>O(i%3*43,Math.floor(i/3)*39,22)))
 const jar=(x,y,c)=>J(87,x,y,133)
@@ -262,7 +279,7 @@ case 22:return arc(267,168,200,69,sea)+on(1,flower(171,166))+on(2,leaf(331,151,1
 case 24:return book(263,145,k?'Morning':'?',k>1?'Evening':'?')+drop(162,191)+on(2,drop(357,194))+on(3,L(192,184,317,184))
 case 94:return loom(k)
 case 95:return L(74,147,449,147)+A(4,i=>L(74+i*125,124,74+i*125,169))+on(1,A(3,i=>T(132+i*125,94,i+1)))+on(2,note(257,217,'30 cm'))
-case 96:return G(252,154,(k>1?spin:groupStill)(wheel(0,0,96,12,k*4))+on(1,k===3?pot(0,0):O(0,0,46,'#b65b32')))
+case 96:return G(252,154,(k>1?spin:groupStill)(study11(53,0,0,249))+on(1,k===3?pot(0,0):O(0,0,46,'#b65b32')))
 case 97:return windowArt(k)+wave(G(138+k*87,153,P('M-54 5Q-10 -52 53 -15L50 24Q-12 -6 -51 40Z',rose)))
 case 98:return R(26,k?194:260,135,156)+on(2,cloud(374,104))
 case 99:return leaf(150,146,k?183:90)+bowl(363,164)+on(2,seeds(314,127,15,5,gold,23))
@@ -408,7 +425,7 @@ case 198:return dial(27,k?27:0)+note(259,143,done?'13⅓°':k?'360°':'?')
 case 199:return month(57,65,k?[14]:[])+month(285,65,done?[14]:[])+on(2,L(203,154,428,154))
 case 200:return windowArt(k)+wave(flower(98+141*k,129,91))
 case 201:return R(11,110,145,128)+A(k?done?2:6:0,i=>pulse(arc(195+i*39,144,13,39+i*10)))+on(2,A(5,i=>rect(323+i*28,52,28,190,rose)))
-case 202:return P('M256 33L130 227H382Z','#254679')+on(1,O(256,33,11)+O(130,227,11)+O(382,227,11))+on(2,T(142,126,'a')+T(369,126,'a'))
+case 202:return study11(55,256,132,264)+on(1,O(256,33,11)+O(130,227,11)+O(382,227,11))+on(2,T(142,126,'a')+T(369,126,'a'))
 case 203:return A(2,i=>G(154+213*i,130,arc(0,0,89,89,i<k?sea:ink)+(i?O(0,0,36,cream)+O(16,-9,31,ink):rays(0,0))+T(0,121,i?'Evening':'Morning')))
 case 204:return paperPair(k,'My feeling','Everyone?')+R(8,261,207,96)
 case 205:return sound(92,90,3)+sound(92,206,3*2**k)+note(260,148,220*2**k+' Hz')
@@ -529,12 +546,6 @@ function response(n,k,v,o,seq){
  if(n===50&&v===0)return 'The top tips over on the rug. Try a smoother surface.'
  return (seq.slice(0,k).includes(v)&&!seq.slice(k).includes(v)?'That step is already in place. ':seq.slice(k+1).includes(v)?'That belongs later. ':'')+clues9[n]
 }
-function trial(n,k,v,o,seq){
- if([6,7,8,50].includes(n)||experiment9(n,k,v,o))return ''
- let t=n===1?(47+k)+' + '+[51,53,52,50][v]+' = '+(47+k+[51,53,52,50][v]):o[v]
- let x=point8(n,k)||[265,140]
- return G(Math.max(146,Math.min(408,x[0])),Math.max(50,Math.min(238,x[1])),'<g class="rethink">'+rect(-137,-31,274,62,'#492139',19)+T(0,8,t.length>20?t.slice(0,18)+'…':t)+P('M-13 33L0 46L13 33Z',rose)+'</g>')
-}
 const scale9=(x,y,s,b)=>G(x,y,'<g transform="scale('+s+')">'+b+'</g>')
 const frond=(x,y,a,c=jade)=>G(x,y,'<g transform="rotate('+a+')">'+P('M0 0Q-29 -22 -12 -44L-15 -51L-6 -50L0 -65L9 -48L15 -49L13 -40Q26 -16 0 0Z',c)+L(0,0,0,-55,cream,2)+A(3,i=>L(0,-11*i-9,i%2?11:-11,-11*i-19,cream,1))+'</g>')
 const tulsi9=(x,y,k)=>J(16,x,y-65,132+k*20)
@@ -608,7 +619,7 @@ case 2:{let d=[5,4,2][v]||2;return note(274,46,'3,748 ✦')+A(d,i=>G(274+(i-(d-1
 case 34:return '<g opacity=".87">'+study11(17,169,141,279)+study11(18,356,141,279)+'</g>'+T(132,146,'12')+T(403,146,'18')+A(k,i=>note(268,91+i*54,['2','3','6'][i]))+on(3,T(269,272,'0 = 6 × 0'))
 
 case 94:return L(81,154,451,154,cream,14)+A(4,i=>G(133+i*86,154,L(0,-88,0,88,'#ffba6b',16)+on(i+1,L(-41,0,41,0,jade,18)+(i%2?L(0,-20,0,20,'#ffba6b',16):''))))
-case 95:return A(2,i=>G(91,91+113*i,L(0,0,345,0)+A((i?2:3)+1,j=>L(j*(i?172:115),-24,j*(i?172:115),24,cream,6))+on(i+1,T(171,53,i?'2 × 15 cm':'3 × 10 cm'))))
+case 95:return A(2,i=>G(91,91+113*i,study11(59,172,0,363)+L(0,0,345,0)+A((i?2:3)+1,j=>L(j*(i?172:115),-24,j*(i?172:115),24,cream,6))+on(i+1,T(171,53,i?'2 × 15 cm':'3 × 10 cm'))))
 case 99:return G(172,231,L(0,0,0,-138,jade,6)+A(7,i=>G(0,-17*i,'<g transform="rotate('+(i%2?-53:53)+')">'+L(0,0,0,-60,jade)+A(5,j=>arc((j%2?1:-1)*7,-12*j,9,14,jade))+'</g>')))+on(1,O(361,141,58))+on(2,L(361,81,361,202,ink,9)+A(4,i=>arc(361,141,14+i*10,55,'none','#956323'))+T(361,241,'Dry fruit'))
 case 100:return L(132,245,375,55,jade,9)+on(1,arc(251,152,146,112))+on(2,A(6,i=>frond(155+38*i,226-i*30,-32)+frond(155+38*i,226-i*30,116)))
 case 101:return pot(259,214)+tulsi9(259,183,k)+on(2,arc(259,45,29,43))
@@ -618,7 +629,7 @@ case 109:return J(42,240,142,224)+on(1,arc(225,157,51,43,'#887164')+O(267,128,30
 case 111:return rect(52,142,418,112,'#73391f')+P('M191 151Q105 85 206 23Q255 106 191 151Z',jade)+L(191,151,206,44)+A(4,i=>arc(133+i*38,183+i%2*14,33,22,k?'#ed8618':'#ae5e1c'))+on(2,bowl(380,177)+arc(380,172,63,18,gold))
 case 113:return L(214,239,214,65,jade,8)+frond(214,90,-59)+frond(214,103,51)+A(10,i=>O(214+9*(i%2),104+i*13,k?12:6,jade))+on(2,A(9,i=>arc(346+22*(i%3),136+23*Math.floor(i/3),10,11,ink)))
 case 116:return tree(154,215)+on(1,tree(370,215))+on(2,A(2,i=>arc(154+216*i,120,91,83)))+on(3,T(154,259,'Season 1')+T(370,259,'Season 2'))
-case 119:return A(2,i=>G(69+171*i,119,A(4+4*i,j=>rect(j%(2+i*2)*48,Math.floor(j/(2+i*2))*37,46,35,i<k?sea:ink))+rain(47+45*i,-48,6+6*i)+on(i+1,T(48+i*48,115,i?'2 cups':'1 cup'))))
+case 119:return A(2,i=>G(i?305:64,85,A(4+4*i,j=>rect(j%(2+i*2)*41,Math.floor(j/(2+i*2))*41,39,39,i<k?sea:ink))+rain(38+41*i,-47,6+6*i)+on(i+1,A(i+1,j=>study11(57,41+82*j,205-90,78))+T(41+i*41,176,i?'2 cups':'1 cup'))))
 case 120:return rect(59,158,412,80,'#783c1e')+(done?A(6,i=>frond(104+i*57,190,-17)+frond(104+i*57,190,39)):on(1,grass(75,194,16)))+T(264,265,k?done?'Pulses':'Rice':'Same plot')
 case 121:return L(55,246,459,246)+A(2,i=>G(139+201*i,243,scale9(0,0,1+i*.52,O(-18,-104,18)+L(-18,-83,-18,-48,sea,19)+L(-18,-48,27,-48,cream,13)+L(27,-48,27,0,cream,12)+on(i+1,rect(-58,-40,71,40,gold)))))
 case 122:return rays(261,61)+tree(144,207,.78)+hut(383,201)+on(1,T(266,142,'Noon'))+on(2,arc(145,226,89,17,ink)+arc(383,226,59,17,ink))
@@ -663,13 +674,13 @@ case 188:return A(3,i=>G(105+163*i,154,arc(0,-19,74,88,i<k?'#14565a':ink)+scale9
 case 190:return G(248,163,(done?wave:groupStill)(L(0,-50,0,4,cream,18)+O(0,-75,23)+L(-54,-41,54,-41))+A(2,i=>L(0,4,(i?1:-1)*(k?69:16),72,cream,15))+L(-116,79,116,79)+on(2,L(-158,-19,-69,-19,sea,9)))
 case 196:return done?stars(92,69,6)+L(417,149,107,149)+P('M72 149L115 131V169Z',gold)+T(118,208,'West')+T(408,208,'East')+person9(266,221):G(256,155,'<g transform="rotate('+k*37+')">'+globe(0,0,94)+O(0,-81,13)+'</g>')+on(1,T(418,165,'East →'))
 case 207:return arc(132,166,82,52,sea)+A(5,i=>O(91+i*21,155-i%2*29,25))+on(1,arc(361,158,98,62,jade)+A(3,i=>rect(294+i*45,124,42,63,'#c78037')))+on(2,T(257,258,'Winter and beyond'))
-case 208:return wheel(268,143,94,24,k*12)+G(268,143,k===1?rays(0,0):O(0,0,32,cream)+O(13,-10,27,ink))+note(268,264,['Midnight','Noon','24 hours'][k])
+case 208:return wheel(268,143,94,24,k*12)+G(268,143,k===1?rays(0,0):study11(54,0,0,78))+note(268,264,['Midnight','Noon','24 hours'][k])
 case 209:return A(4,i=>G(155+i%2*207,89+Math.floor(i/2)*121,rect(-95,-47,190,96,i<k?jade:'#75421f')+T(0,0,['Ingredient','Health claim','Tradition','Flavour'][i])+O(0,27,8)))
 
 case 43:return rect(62,172,395,84,'#684028')+arc(235,176,27,18,gold)+on(1,P('M232 181Q216 205 238 236L225 211Z',cream))+on(2,L(235,171,235,92,jade,9))+on(3,frond(235,99,-53)+frond(235,99,53))+wheel(401,91,46,4,k+1)
 case 47:return pot(261,215)+tulsi9(261,194,k)+rays(100,93)+A(2+k*3,i=>L(138,62+i*10,187,79+i*12,gold,3))
-case 48:return A(3,i=>G(119+i*151,0,rect(-62,209,124,24,[sea,jade,rose][i])+T(0,261,['Floor','Grass','Rug'][i])+'<g class="'+(done?'bounce9':'')+'" style="--lift:-'+[93,52,12][i]+'px">'+J(33,0,k===2?190:56+(!k?i*39:0),43)+'</g>'))
-case 49:return P('M234 230L265 154L296 230Z')+G(265,153,'<g transform="rotate('+(k===1?-12:0)+')">'+L(-185,0,207,0,cream,9)+A(5,i=>O(40+i*40,0,8))+on(1,rect(-61,-49,42,44,sea))+on(2,P('M192 -75H208V-43H223L200 -14L177 -43H192Z',gold))+'</g>')+T(364,258,'1    2    3    4    5')
+case 48:return A(3,i=>G(119+i*151,0,study11([62,60,61][i],0,208,83)+T(0,261,['Floor','Grass','Rug'][i])+'<g class="'+(done?'bounce9':'')+'" style="--lift:-'+[93,52,12][i]+'px">'+study11(63,0,k===2?168:56+(!k?i*39:0),43)+'</g>'))
+case 49:return study11(55,265,192,81)+G(265,153,'<g transform="rotate('+(k===1?-12:0)+')">'+L(-185,0,207,0,cream,9)+A(5,i=>O(40+i*40,0,8))+on(1,rect(-61,-49,42,44,sea))+on(2,P('M192 -75H208V-43H223L200 -14L177 -43H192Z',gold))+'</g>')+T(364,258,'1    2    3    4    5')
 case 57:return A(3,i=>G(104+155*i,144,arc(0,0,69,74,i<k?'#226471':ink)+(i===0?P('M-44 -8L-20 -45H20L45 -8L27 31H-24Z',sea)+L(-42,-8,43,-8):i===1?rect(-58,-13,116,29,sea)+rect(-19,-32,38,62,gold)+arc(0,-31,32,10):P('M-25 -23H25L35 17H-35Z',gold)+L(-29,12,-49,42)+L(29,12,49,42)+L(0,-23,0,-48))+T(0,108,[1975,2008,2023][i])))
 case 58:return globe(71,148,34)+A(3,i=>rect(116+i*82,135,78,26,k>=2?gold:ink))+on(1,O(113,101,12,cream))+on(2,rays(373,148))+on(3,T(436,224,'Far beyond →'))
 case 59:return A(3,i=>G(108+i*152,152,(i===0?beast(-10,0,cream)+P('M35 -28L30 -58L52 -32Z',gold):i===1?A(7,j=>frond(-10,8,-100+j*24,sea))+bird(0,8,jade):P('M-62 39Q58 51 21 -11Q-15 -59 24 -66Q62 -64 37 -18Q87 62 -62 39Z',jade)+O(24,-54,4,ink))+on(i+1,arc(0,0,73,83))+T(0,111,['Cow','Peacock','Cobra'][i])))
@@ -702,7 +713,7 @@ const done=k===m,on=(i,b)=>k>=i?b:''
 switch(n){
 case 12:return grass(66,231,k?16:2)+on(2,R(28,174,143,159))+on(3,J(52,369,158,177))
 case 43:return rect(62,190,395,66,'#684028')+J(28,245,166-k*9,98+k*49)+on(1,J(78,391,87,70))
-case 57:case 59:return A(3,i=>G(108+i*152,145,on(i+1,pulse(arc(0,0,73,85)))+(n===57?study11(32+i,0,0,139):J([54,59,55][i],0,0,137))+T(0,111,(n===57?[1975,2008,2023]:['Cow','Peacock','Cobra'])[i])))
+case 57:case 59:return A(3,i=>G(108+i*152,145,on(i+1,pulse(arc(0,0,73,85)))+(n===57?study11(32+i,0,0,139):J([54,59,55][i],0,0,137))+T(0,111,(n===57?(k>i?[1975,2008,2023]:['?','?','?']):['Cow','Peacock','Cobra'])[i])))
 case 64:return tree(97,248)+rect(240,40,68,215,'#414557')+on(1,rect(179,141,207,74,jade))+J(62,414,180,152)+J(53,120+125*k,146,158)
 case 65:return peak(399,213,155)+water(206)+on(1,L(142,186,403,111,jade,18))+J(5,done?373:161,done?105:157,166)
 case 67:return rays(done?442:256,done?147:49)+rect(63,157,382,92,'#bf7f3d')+arc(199,203,120,35,ink)+J(6,k===1?199:314,k===1?200:131,146)
@@ -774,6 +785,34 @@ function diagram10(n,k,v,m){
 
 function study11(n,x,y,size){
  const space=n>=32&&n<36,i=space?n-32:n%16,cols=space?2:4,unit=1254/cols
- const box=n>=36?[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,311],[314,628,312,311],[628,628,311,311],[941,628,312,311],[1,941,311,312],[314,941,312,312],[628,941,311,312],[941,941,312,312]][n-36]:space?[i%cols*unit+2,Math.floor(i/cols)*unit+2,unit-4,unit-4]:[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,295],[314,314,311,295],[627,314,312,295],[941,314,312,295],[1,611,311,300],[314,611,312,300],[628,611,311,300],[941,611,312,300],[1,913,311,340],[314,913,312,340],[628,913,311,340],[941,913,312,340],[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,284],[314,628,312,284],[628,628,311,284],[941,628,312,284],[1,914,311,339],[314,914,312,339],[628,914,311,339],[941,914,312,339]][n],u=size/Math.max(box[2],box[3]),w=u*box[2],h=u*box[3]
- return '<svg class="jewel" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="'+(n>=36?'study2':space?'space11':'study'+Math.floor(n/16))+'.webp" width="1254" height="1254"/></svg>'
+ const box=n>=52?[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,310],[314,628,312,310],[628,628,311,310],[941,628,312,310],[1,940,311,313],[314,940,312,313],[628,940,311,313],[941,940,312,313]][n-52]:n>=36?[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,311],[314,628,312,311],[628,628,311,311],[941,628,312,311],[1,941,311,312],[314,941,312,312],[628,941,311,312],[941,941,312,312]][n-36]:space?[i%cols*unit+2,Math.floor(i/cols)*unit+2,unit-4,unit-4]:[[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,295],[314,314,311,295],[627,314,312,295],[941,314,312,295],[1,611,311,300],[314,611,312,300],[628,611,311,300],[941,611,312,300],[1,913,311,340],[314,913,312,340],[628,913,311,340],[941,913,312,340],[1,1,311,311],[314,1,312,311],[628,1,311,311],[941,1,312,311],[1,314,311,312],[314,314,312,312],[628,314,311,312],[941,314,312,312],[1,628,311,284],[314,628,312,284],[628,628,311,284],[941,628,312,284],[1,914,311,339],[314,914,312,339],[628,914,311,339],[941,914,312,339]][n],u=size/Math.max(box[2],box[3]),w=u*box[2],h=u*box[3]
+ return '<svg class="jewel" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'" overflow="hidden"><image filter="url(#cutout)" href="'+(n>=52?'study3':n>=36?'study2':space?'space11':'study'+Math.floor(n/16))+'.webp" width="1254" height="1254"/></svg>'
+}
+
+const guides12={
+ ganita:['Aryabhata','',14],vigyan:['Priya','1a7f6b5564',13],prakriti:['Arjun','e649ea24c7',15],
+ itihas:['Anant','9a571a5682',12],parampara:['Kaveri','4efb21f88d',0],ghar:['Nani','cf2e28851d',13]
+}
+function focus12(world,n,k,v,seq){
+ const [x,y]=point8(n,k)||[265,140]
+ const [a,b]=[Math.max(48,Math.min(540,x)),Math.max(48,Math.min(244,y))]
+ const direction=seq.slice(k+1).includes(v)?'later':seq.slice(0,k).includes(v)?'earlier':'retry'
+ const token=study11(52+guides12[world][2],0,0,64)
+ const response={
+ ganita:()=>G(0,0,token+A(2,j=>G(j?31:-31,0,'<g class="sum12">'+F(68,0,0,21)+'</g>'))),
+ vigyan:()=>token+'<g class="beam12">'+L(-28,14,0,0,cream,3)+L(0,0,31,-20,sea,4)+'</g>',
+ prakriti:()=>token+'<g class="drift12">'+study11(67,23,-17,30)+'</g>',
+ itihas:()=>study11(26,0,0,89)+'<g class="write12">'+study11(64,10,-6,46)+'</g>',
+ parampara:()=>token+A(3,j=>G(0,0,'<g class="beat12" style="animation-delay:'+j*90+'ms">'+arc(0,0,19+j*6,19+j*6,'none',cream)+'</g>')),
+ ghar:()=>token+'<g class="look12">'+study11(66,-12,9,26)+'</g>'
+ }
+ return G(a,b,'<g class="trace12 '+direction+' '+world+'">'+response[world]()+'</g>')
+}
+function mentor12(root,x){
+ const [name,id]=guides12[x.world]
+ const clue=root.querySelector('#clue')
+ const face='<span aria-hidden="true" class="face12" style="background-image:url('+(id?'sutra-'+id+'.png':'aryabhata.webp')+')"></span>'
+ function update(text){clue.innerHTML=face+'<span>'+name+' · '+text+'</span>'}
+ update('Show clue')
+ return {name,face,update}
 }

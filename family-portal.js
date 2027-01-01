@@ -1,3 +1,5 @@
+import {syncAtlas,legacy,union} from './atlas-store.js?v=atlas17'
+import {items as atlasItems} from './atlas-data.js?v=9'
 import * as Stars from './star-calendar.js?v=85de247118';
 import {
   subjects,
@@ -431,7 +433,7 @@ export function mount(win, doc, client, storage) {
     render('trail-review',narrow('Choose a trail for '+learnerName(kid),
       '<p>Use the same trail each time on this browser. Pick only a trail that belongs to this child. Other people on this device can see and add to it.</p>'+
       (paired?'<p>Linked library profiles in subject order: '+names+'</p>':'<p>Creates six fresh library profiles. Existing profiles stay separate. To keep playing with existing lesson history, link those profiles first.</p>'+action('connect','Choose existing profiles instead','link',kid.id))+
-      form('approve-trail',options+'<p>While signed in, we’ll save lesson results and dates, the six lights, puzzle moves, hints and River Fort clues. Journal writing stays here. Offline changes retry on return. Conflicting saves may need review.</p>'+
+      form('approve-trail',options+'<p>While signed in, we’ll save lesson results, Atlas discoveries and dates, the six lights, puzzle moves, hints and River Fort clues. Journal writing stays here. Offline changes retry on return. Conflicting saves may need review.</p>'+
       password('password','Confirm parent password')+check('consent','I am the parent or guardian. The selected trail and lesson profiles belong to '+learnerName(kid)+'. I approve automatic sync on this browser.')+submit('Approve and sync'))))
   }
   async function syncStars(parent,child,alive){
@@ -439,9 +441,11 @@ export function mount(win, doc, client, storage) {
     if(t===undefined||!Stars.grant(storage,t).active)return
     const show=text=>{if(alive()){const node=doc.querySelector('[data-star="'+child.id+'"]');if(node)node.textContent=text}}
     try{
+      let atlasStatus=' · Atlas sync pending'
+      try{atlasStatus=' · '+await syncAtlas(client,storage,parent,child,t,alive,atlasItems)+' Atlas discoveries synced'}catch{}
       const data=await Stars.exchange(client,storage,parent,child,t,alive)
       await Stars.beginRiver(client,storage,parent,child,t,alive)
-      show(Stars.names[t]+' · '+Object.values(data).filter(x=>x.round||x.stage===4).length+' of 6 lights · Star map synced')
+      show(Stars.names[t]+' · '+Object.values(data).filter(x=>x.round||x.stage===4).length+' of 6 lights · Star map synced'+atlasStatus)
     }catch(err){show(err.message==='different'?'Two puzzle attempts are different. Finish one puzzle and retry.':'Sync paused. Check the connection and your profile links.')}
   }
   const rhythm=l=>'sutra.report.v1.'+family.id+'.'+l.id
@@ -458,17 +462,20 @@ export function mount(win, doc, client, storage) {
     const day=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
     const within=d=>typeof d==='string'&&d>=day(first)&&d<=day(last)&&d<=day(when)
     const pretty=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})
-    const all=[...subjects,'adventure','kautara']
+    const all=[...subjects,'adventure','kautara','atlas']
     const data=await Promise.all(all.map(async id=>{try{return (await saved(child.id,id)).data}catch{return undefined}}))
     if(family!==parent||learner!==child)throw Error('changed')
     await client.check(parent)
+    const discoveries=union(legacy(atlasItems,data[0]?.sessions),data[8]?.wins||[])
+    const found=discoveries.filter(([,d])=>within(d))
+    const atlasDays=new Set(found.map(([,d])=>d))
     const days=new Set(),lines=[]
     let retry='',example='',math='',success='',practice='',question=''
     subjects.forEach((id,i)=>{
       const p=data[i]
       for(const d of p?.days||[])if(within(d))days.add(d)
       const played=id==='ganita'?p?.sessions?.filter(x=>within(x.day)&&x.mode==='focus'&&x.keys?.some(k=>k.startsWith('atlas.')))||[]:[]
-      if(id==='ganita')lines.push('<div class="row"><strong>Played in the Atlas</strong><span>'+(p===undefined?'Unavailable':new Set(played.flatMap(x=>x.keys.filter(k=>k.startsWith('atlas.')))).size+' discoveries')+'</span></div>')
+      if(id==='ganita')lines.push('<div class="row"><strong>Played in the Atlas</strong><span>'+(data[8]===undefined?'Atlas unavailable':found.length+(found.length===1?' discovery':' discoveries')+' · '+discoveries.length+' of 211 all time')+'</span></div>')
       const rows=(id==='ganita'?p?.sessions||[]:Object.values(p?.journal||{})).filter(x=>within(x.day)&&!played.includes(x))
       for(const row of rows)days.add(row.day)
       let text=rows.length+' saved '+(id==='ganita'?(rows.length===1?'session':'sessions'):(rows.length===1?'activity':'activities'))
@@ -497,12 +504,12 @@ export function mount(win, doc, client, storage) {
       const t=Stars.slotFor(storage,parent,child),a=t===undefined?null:Stars.grant(storage,t)
       if(a?.active)for(const d of Stars.dates(storage,a))if(within(d))starDates.add(d)
     }catch{}
-    for(const d of [...riverDates,...starDates])days.add(d)
+    for(const d of [...riverDates,...starDates,...atlasDays])days.add(d)
     const which=monthly?'month':'week'
     const prompt=retry?'Try “'+retry+'” again together. Ask what they would do differently.':example?'Ask your child to teach you one idea from “'+example+'”.':'Let your child pick a world. Ask what they expect to happen before trying the first clue.'
     render('report',narrow(learnerName(child)+' · '+(monthly?'Monthly':'Weekly')+' report',
       '<div class="buttons noprint">'+action('report-week','Weekly',monthly?'link':'outline',child.id)+action('report-month','Monthly',monthly?'outline':'link',child.id)+'</div>'+
-      '<p>'+pretty(first)+(day(first)===day(offset?last:when)?'':' – '+pretty(offset?last:when))+'</p><h2>'+(days.size?days.size+' recorded '+(days.size===1?'day':'days'):'No dated activity yet')+'</h2><p>'+libraryCount+' active library '+(libraryCount===1?'day':'days')+' · River Fort days '+riverDates.size+' · Star map days '+starDates.size+'</p><small>'+(data[7]===undefined?'Star map offline. Only local dates are available. ':starDates.size>syncedStars?'Some star dates are waiting to sync. ':'')+'A date counts once across all three activities. Star dates begin with linked play. Older undated puzzles appear in story totals only.</small>'+lines.join('')+
+      '<p>'+pretty(first)+(day(first)===day(offset?last:when)?'':' – '+pretty(offset?last:when))+'</p><h2>'+(days.size?days.size+' recorded '+(days.size===1?'day':'days'):'No dated activity yet')+'</h2><p>'+libraryCount+' active library '+(libraryCount===1?'day':'days')+' · Atlas days '+atlasDays.size+' · River Fort days '+riverDates.size+' · Star map days '+starDates.size+'</p><small>'+(data[7]===undefined?'Star map offline. Only local dates are available. ':starDates.size>syncedStars?'Some star dates are waiting to sync. ':'')+'A date counts once across all activities. Star dates begin with linked play. Older undated puzzles appear in story totals only.</small>'+lines.join('')+
       '<p class="hint">Journal activities use their latest saved date. Missing data can make totals incomplete.</p><h2>Story so far · all time</h2><p>Star map · '+progress+'<br>River Fort · '+river+'</p><h2>What they learned</h2><p>'+e([math,success].filter(Boolean).join(' ')||(example?'Explored “'+example+'”. Ask them to explain one discovery.':days.size?'Practice was saved. Ask your child to show you one puzzle they solved.':'No dated answers for this period.'))+'</p><h2>Where they may need help</h2><p>'+e([retry?'Revisit “'+retry+'”. Let your child explain their first idea.':'',practice].filter(Boolean).join(' ')||'No specific difficulty appears in the saved answers.')+'</p><h2>Try together this weekend</h2><p>'+e(question||((math||practice)&&!retry?'Make a pretend shop. Take turns choosing two prices, adding them and checking the change from ₹100.':prompt))+'</p>'+
       '<div class="buttons noprint">'+action(offset?'report':'report-previous',(offset?'This ':'Previous ')+which,'outline',child.id)+action('print-report','Print or save PDF','primary',child.id)+'</div><small>Updates when opened. Your preferred period is remembered in this browser when storage is available. No email is sent.</small>'))
   }

@@ -40,3 +40,40 @@
  #game #picture .sky{border-radius:48px 48px 16px 16px}
  #game #reward{overflow-wrap:anywhere}
 }
+#game #clue,.thanks12{display:inline-flex;align-items:center;justify-content:center;gap:.65em;vertical-align:middle}
+#game #clue{padding:5px 15px 5px 6px}
+.face12{display:inline-block;width:44px;height:44px;flex:none;border-radius:50%;background-size:cover;background-position:50% 30%;box-shadow:0 0 0 1.5px #edc278,0 0 18px #ffca6429}
+#game[data-world=ganita] .face12{background-size:360%;background-position:50% 22%}
+.thanks12{font-size:1rem;line-height:1.4;text-align:left;color:#ffe6ae;max-width:96%}
+#game .retry12{border-color:#efad7c;box-shadow:0 0 0 2px #cd8943}
+.trace12{transform-box:fill-box;transform-origin:center;pointer-events:none;opacity:.36}
+#game[data-mood=retry] #hint{color:#ffdfaf}
+@media(prefers-reduced-motion:no-preference){
+.trace12{animation:seek12 1.25s ease-out both}
+.trace12.later{animation-name:later12}
+.trace12.earlier{animation-name:earlier12}
+#game[data-mood=retry] .face12{animation:nod12 .7s ease-in-out}
+.thanks12 .face12{animation:reveal12 .75s ease-out}
+.thread12{stroke-dasharray:420;animation:weave12 1.1s ease-out}
+}
+@keyframes seek12{0%{opacity:0;transform:rotate(-35deg) scale(.6)}40%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:translateY(-19px)}}
+@keyframes later12{0%{opacity:0;transform:translateX(-25px)}40%{opacity:1}100%{opacity:0;transform:translateX(38px) rotate(22deg)}}
+@keyframes earlier12{0%{opacity:0;transform:translateX(28px)}45%{opacity:1}100%{opacity:0;transform:translateX(-35px) rotate(-23deg)}}
+@keyframes nod12{45%{transform:rotate(-9deg) translateY(-3px);box-shadow:0 0 20px #ffd88491}}
+@keyframes reveal12{0%{transform:scale(.75)}60%{transform:scale(1.08)}}
+@keyframes weave12{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.trace12{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+.trace12 :is(.sum12,.beat12,.drift12,.write12,.look12,.beam12){transform-origin:center;transform-box:fill-box}
+.sum12,.beat12{animation:echo12 .84s ease-out both}
+.beam12{animation:tilt12 .86s ease-out both}
+.drift12{animation:wind12 .97s ease-in-out both}
+.write12,.look12{animation:follow12 .98s ease-in-out both}
+@keyframes echo12{from{transform:scale(.35)}70%{opacity:1}to{transform:scale(1.45);opacity:0}}
+@keyframes tilt12{from{transform:rotate(35deg)}to{transform:rotate(-30deg)}}
+@keyframes wind12{to{transform:translate(-24px,38px) rotate(-105deg)}}
+@keyframes follow12{from{transform:translateX(-15px)}to{transform:translateX(14px)}}
+}
+/* Cropped sprite bounds include adjacent cells. Use the local pivot. */
+.sky .fx.rotate,.sky .trace12,.sky .trace12 .drift12,.sky .trace12 .sum12,.sky .trace12 .beat12{transform-box:view-box;transform-origin:0 0}
+@media(prefers-reduced-motion:reduce){#game *,#game *::before,#game *::after{animation:none!important;transition:none!important}}

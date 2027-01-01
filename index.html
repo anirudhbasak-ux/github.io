@@ -64,4 +64,4 @@ function show(t){
 buttons.forEach((b,i)=>b.onclick=()=>show(i));
 const param=new URLSearchParams(location.search).get('trail');if(param==='0'||param==='1')show(+param);
 window.addEventListener('kautara-restored',e=>{if(buttons[e.detail].getAttribute('aria-pressed')==='true')show(e.detail)});window.addEventListener('pageshow',()=>{let i=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(i<0)try{const last=sessionStorage.getItem('sutra.lastTrail');if(last==='0'||last==='1')i=+last}catch{} if(i>=0)show(i);else if([0,1].some(t=>Lights.journey(t).n===6)){const copy=document.querySelector('.hero .copy');copy.querySelector('h1').innerHTML='A seventh<br>shadow.';copy.querySelector('p').textContent='One trail has led Bindu home. Choose your trail to see what Mira has found.'}})
-</script><script src="opening.js"></script><script src="family-light.js"></script><script type="module" src="./star-play.js?v=night6"></script></body></html>
+</script><script src="opening.js"></script><script src="family-light.js"></script><script type="module" src="./atlas-cloud.js?v=atlas17"></script></body></html>
