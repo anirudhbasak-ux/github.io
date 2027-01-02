@@ -1,3 +1,7 @@
+import {climb} from './tower.js'
+function tower(){
+ climb(names()[3],s().tower||0,k=>put({...s(),tower:Math.max(s().tower||0,k)}),()=>map(true),trail,s().beat<7)
+}
 import {$,stage,begin,wait,el,place,sprite,swap,again,say,choice,note,chime,thud,chirp,water,signal} from './ui.js'
 import * as W from './world.js'
 import * as G from './games.js'
@@ -27,7 +31,7 @@ const s=()=>state,put=n=>{
  if(identity()!==owner)stop('The trail changed. Open the garden again from the star map.')
  const old=read()
  if(JSON.stringify(old)!==JSON.stringify(state))stop('Your garden grew in another tab. Return via the star map to see it.')
- try{localStorage.setItem(KEY,JSON.stringify(state=n))}catch{stop('Storage is full. This visit could not be saved.')}
+ try{localStorage.setItem(KEY,JSON.stringify(state=n));sync()}catch{stop('Storage is full. This visit could not be saved.')}
 },pick=(k,v)=>put(W.choose(s(),k,v,now()))
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 addEventListener('storage',e=>{if(!e.key||e.key===KEY||e.key==='sutra.stars.v1.'+trail)location.reload()})
@@ -48,7 +52,7 @@ const AREA={
 const LOST={ganita:'The clock tower. It stopped one evening and nobody knows why.',vigyan:'The river still moves, but its light has gone.',ghar:'Nani’s house. No lamp, no cooking smells. Nobody has come home yet.',parampara:'The lotus courtyard. There used to be drums here every full moon.',itihas:'The red fort. It has forgotten its own name.'}
 const TITLE={ganita:'Ganita',vigyan:'Vigyan',prakriti:'Prakriti',ghar:'Ghar',parampara:'Parampara',itihas:'Itihas'}
 const pics={};const load=n=>pics[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='art/gdn-'+n+'.webp'})
-const level=w=>(w==='door'?1:w==='ganita'&&s().beat>=7?.17:Math.max(W.light(s(),w),Lights.read(w,trail)/2))
+const level=w=>(w==='door'?1:Math.max(W.light(s(),w),Lights.read(w,trail)/2,w==='ganita'&&s().beat===7?.17+.83*(s().tower||0)/3:0))
 function painter(cv,sleep,lit){
  const c=cv.getContext('2d'),m=document.createElement('canvas'),t=document.createElement('canvas'),o=document.createElement('canvas');m.width=t.width=240;m.height=t.height=360;o.width=960;o.height=1440
  const mc=m.getContext('2d'),tc=t.getContext('2d'),oc=o.getContext('2d')
@@ -90,9 +94,9 @@ async function map(arrive){
  const guest=b&&resident?[resident,'Your '+resident+' came back!','You made a place for it by the stream.']:b&&!open?W.visitor(s(),today()):null
  if(guest){const q=sprite(guest[0],47,57.5,8,'pop breathe','button','A visitor');q.onclick=()=>{again(q,'hop');const n=structuredClone(s());n.seen[guest[0]]??=today();put(n);chirp(1);say(guest[1]+' '+guest[2]);rest()}}
  for(const w of W.WORLDS){const a=AREA[w],h=place(el('button','spot'+(level(w)>.16?' on':'')+(w==='prakriti'&&open?' call':'')),a.at[0]/9.6,a.at[1]/14.4);h.type='button';if(w==='vigyan')h.style.top='65%';if(w==='prakriti'){h.style.top='33.5%';h.style.left='24%'}if(w==='ganita')h.style.top='80%';h.style.setProperty('--pin',h.style.left);h.style.zIndex=4
-  el('span','',h).textContent=TITLE[w];h.setAttribute('aria-label',TITLE[w]+(level(w)>.16?'':', still asleep'));h.onclick=()=>{if(w==='prakriti')return garden();note(200,.3,'sine',.05);again(h,'shake');const tick=w==='ganita'&&s().beat>=7;say(level(w)===1?'Your light is shining here. Shall we visit again?':tick?'The hand moved. Only once. There is a piece of dry grass between the wheels. Your sparrow was here!':LOST[w]);choice([{label:'Visit '+TITLE[w],key:1},{label:'Stay here',key:0}]).then(v=>{if(v)location.href=w+'.html?trail='+trail;else map(true)})}}
+  el('span','',h).textContent=TITLE[w];h.setAttribute('aria-label',TITLE[w]+(level(w)>.16?'':', still asleep'));h.onclick=()=>{if(w==='prakriti')return garden();note(200,.3,'sine',.05);again(h,'shake');const tick=w==='ganita'&&s().beat>=7;say(level(w)===1?'Your light is shining here. Shall we visit again?':tick?'The hand moved. Only once. There is a piece of dry grass between the wheels. Your sparrow was here!':LOST[w]);choice([...(w==='ganita'?[{label:tick?'The clock tower':'Try the clock',key:2}]:[]),{label:'Visit '+TITLE[w],key:1},{label:'Stay here',key:0}]).then(v=>{if(v===2)return tower();if(v)location.href=w+'.html?trail='+trail;else map(true)})}}
  const d=place(el('button','spot on'),88.5,90);d.style.setProperty('--pin','84%');d.type='button';el('span','',d).textContent='Your door';d.onclick=paintDoor
- const rest=()=>{const c=[{label:!b?'Go with Bindu':open?'Go to the garden':'Sit in the garden',key:1}];if(b)c.push({key:2,label:'Play by the stream',soft:true});choice(c).then(i=>i===2?bank():garden())}
+ const rest=()=>{const c=[{label:!b?'Go with Bindu':open?'Go to the garden':'Sit in the garden',key:1}];if(b)c.push({key:2,label:'Play by the stream',soft:true});if(b===7)c.unshift({key:3,label:s().tower===3?'Revisit the tower':'Follow '+names()[3]});choice(c).then(i=>i===3?tower():i===2?bank():garden())}
  if(s().opened!==today()){wasAway={days:s().opened?W.between(s().opened,today()):0,list:W.sketches(s(),today())};const n=structuredClone(s());n.opened=today();put(n)}
  const nm=s().name
  if(!arrive&&b===7&&wasAway!=='flown'){wasAway='flown';return clock(rest)}
@@ -101,13 +105,13 @@ async function map(arrive){
   if(wasAway?.days>2&&wasAway.list.length){say(`${nm}! Everything is safe. I drew what came by. And the big thing waited for you.`);const r=el('div','sketch',$('extra'));for(const g of wasAway.list){const f=el('figure','',r),i=el('img','',f);i.src='art/gdn-'+g[0]+'.webp';i.alt='';el('figcaption','',f).textContent=g[1]}wasAway=null;await choice([{label:'What waited?'}])}
   say(call);return rest()}
  const left=W.waitDays(s(),today())
- if(b===7)say(guest?`${guest[1]} The garden looks after itself now. I keep looking at that clock.`:'')
+ if(s().tower===3)say(names()[3]+' is perched above the river. The clock is turning again!');else if(b===7)say(guest?`${guest[1]} The garden looks after itself now. I keep looking at that clock.`:'')
  else if(b===1)say('The seed is busy under the soil. While it grows, see who lives by the stream.')
  else say([0,0,'Your flowers are open. Someone came to look at them.','She is carrying grass into your pot.','She has hardly left the pot. That is all I know!','She is keeping the eggs warm. He takes turns. Quiet days are important days.','The chicks are eating all day long. They are almost too big for the pot.'][b]+(left>1?'':' I wonder about tomorrow.'))
  rest()
  async function clock(after){say('There they go! Wait. One of them has some dry grass. Where is it taking it?')
   const bs=[0,1,2,3].map(i=>{const n=sprite('sparrow',34,42,5);place(n,34+i*3,42-i*2);n.style.transition=`left ${2.6+i*.3}s ease-in-out,top ${2.6+i*.3}s ease-in-out`;return n});chirp(4);await wait(500)
-  bs.forEach((n,i)=>place(n,12+i*4,55+i*1.3));await wait(3300);note(1200,.06,'square',.06);note(900,.06,'square',.06,.5);await wait(600)
+  bs.forEach((n,i)=>place(n,12+i*4,73+i*1.3));await wait(3300);note(1200,.06,'square',.06);note(900,.06,'square',.06,.5);await wait(600)
   say(`Tick. Did you see that, ${nm}? The clock has not ticked for a hundred years.`);await choice([{label:'I saw it'}]);say('It ticked once, and stopped again. A bird did that, with a piece of grass. Now I want to know how the clock works. Do you?');after()}
 }
 async function paintDoor(){say('This door belongs to you. What colour shall we paint it?');const c=await choice(Object.entries(DOORS).map(([key,[label,colour]])=>({key,label,colour})));pick('door',c);chime();await map(false)}
@@ -176,6 +180,7 @@ function adults(){
  const h=(tag,txt,p=r)=>{const n=el(tag,'',p);n.textContent=txt;return n},list=a=>{const u=el('ul','',r);a.forEach(q=>h('li',q,u))}
  h('h2',k?k.name+'’s Kautara':'Kautara').id='bookh'
  if(k&&k.log.length){if(k.choices.bank)h('p','Riverbank visitors noticed here: '+(Object.keys(k.seen).join(', ')||'still exploring')+'.');const did=[],learnt=[],again_=[]
+  if(k.tower){did.push('Clock tower · '+k.tower+' of 3 gears');learnt.push(['','Set the clock forward by a quarter hour.','Moved the hands by a quarter and half an hour.','Counted in fives across the hour to find the ferry time.'][k.tower])}
   if(e.water){did.push('A dry garden has water, and a '+({jamun:'jamun',mangotree:'mango',banyan:'banyan'}[tree()])+' seed is planted');learnt.push('Led water along ground that only goes down ('+t(e.water.tries)+').');if(e.water.tries>4)again_.push('Reading height numbers ahead of time: most squares were tried rather than planned.')}
   if(e.sun){did.push('Three marigolds are in bloom');learnt.push('Watched six places through a whole day and chose the sunniest three ('+t(e.sun.tries)+').');if(e.sun.tries>2)again_.push('Using evidence already collected before choosing.')}
   if(e.pot){did.push('A clay pot is a home for sparrows');learnt.push('Tested a shelter in a storm and changed the design ('+t(e.pot.tries)+').')}
@@ -187,11 +192,10 @@ function adults(){
   h('h3','Try it at home');h('p',['','After a wash, tip a little water on a sloping path. Ask where it will go before you pour.','Put a stone on a sunny floor each hour where a chair’s shadow ends. What shape do the stones make?','Hang a small clay pot or box under the roof, out of the rain. Sparrows take their time, so watch for a few weeks.','Collect five light things and five heavy things. Which would you carry if you had no hands?','Sit by a window for three minutes without moving. Count who comes.','Ask at dinner: who in our family eats different food from us, and why?','Draw the kingdom from memory. What does the clock need?'][k.beat])
   h('p','This shows what was done in the game. It is not a test result.')}
  else h('p','A child brings a sleeping kingdom back to life. Each visit takes about ten minutes and ends by itself. Things grow on later days. If nobody comes, nothing is lost and nothing is missed.')
- h('p','This garden stays on this device in this app or browser, separate from family sync. Return on another day for the next visit. Nothing wilts while you are away.')
+ h('p','Approved, signed-in trails sync garden visits and the tower. Guest gardens stay on this device. Return on another day for the next visit. Nothing wilts while you are away.')
  d.showModal()
 }
 $('adult').onclick=adults
-map(true).catch(()=>say('The valley could not open. Return to the star map and try again.'))
 
 // Free play is independent of story time. Only the last arrangement and first sightings persist.
 function bank(){
@@ -239,3 +243,32 @@ function bank(){
  guide.onclick=()=>menu(hints[Math.max(0,Object.keys(stories).findIndex(k=>!s().seen[k]))])
  show('Tap the grass, flowers or rocks to change the riverbank. Who can you bring here?')
 }
+
+import {syncTrail} from './kingdom-sync.js'
+let busy=false,dirty=false
+async function sync(){
+ dirty=true
+ if(busy)return
+ busy=true
+ try{
+ while(dirty){
+ dirty=false
+ $('cloud').textContent='Checking kingdom…'
+ $('cloud').textContent=await syncTrail(trail,owner,read,n=>{
+ if(JSON.stringify(read())!==JSON.stringify(state))throw Error('Changed')
+ localStorage.setItem(KEY,JSON.stringify(n))
+ state=n
+ if(started){begin();map(true)}
+ })
+ }
+ }catch{$('cloud').textContent='Saved here · sync pending'}
+ finally{busy=false}
+}
+let started=false
+addEventListener('online',sync)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
+setInterval(()=>{if(!document.hidden&&owner.startsWith('linked-')&&navigator.onLine)sync()},60000)
+Promise.race([sync(),new Promise(r=>setTimeout(r,2200))]).then(()=>{
+ started=true
+ map(true).catch(()=>say('The valley could not open. Return to the star map and try again.'))
+})
