@@ -166,13 +166,12 @@ button.sp{background:none;border:0;padding:0;pointer-events:auto}
 #stage button.sp:disabled:after{pointer-events:none}
 #say:focus{outline-offset:2px}
 #stage .scenery{background:linear-gradient(#273353,#493045)}
-#stage button.sp[aria-label="A visitor"],#stage button.sp:has(>img[src$="gdn-sparrow.webp"]){min-width:44px;min-height:44px;padding:0}
+#stage button.sp:has(>img[src$="gdn-sparrow.webp"]){min-width:44px;min-height:44px;padding:0}
 
 #acts .soft{font-size:15px;min-height:44px}
 @media(max-width:420px){#stage.tall{width:min(100vw,calc((100dvh - 243px)*.6667));min-width:175px}#voice button{padding:4px 10px}#panel{padding-top:6px}#bubble{padding:10px 14px}}
 
-/* Keep the visitor's hit area steady while the painted figure arrives. */
-#stage button.sp.pop[aria-label="A visitor"]{animation:none;z-index:2}
-#stage button.sp.pop.breathe:not(.hop)[aria-label="A visitor"]>img{
- animation:po .5s cubic-bezier(.2,1.6,.4,1) both,br 3.6s ease-in-out infinite
-}
+/* The map owns the hit area. Only the illustration moves. */
+#stage .mapVisitor{left:calc(47% - 24px);top:calc(57.5% - 48px);width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;background:none;appearance:none;z-index:5;pointer-events:auto}
+.mapVisitor>img{width:100%;height:48px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}
+.mapVisitor.breathe:not(.hop)>img{animation:po .5s cubic-bezier(.2,1.6,.4,1) both,br 3.6s ease-in-out infinite}
