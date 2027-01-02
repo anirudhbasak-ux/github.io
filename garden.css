@@ -172,7 +172,7 @@ button.sp{background:none;border:0;padding:0;pointer-events:auto}
 @media(max-width:420px){#stage.tall{width:min(100vw,calc((100dvh - 243px)*.6667));min-width:175px}#voice button{padding:4px 10px}#panel{padding-top:6px}#bubble{padding:10px 14px}}
 
 /* Keep the visitor's hit area steady while the painted figure arrives. */
-#stage button.sp.pop[aria-label="A visitor"]{animation:none}
+#stage button.sp.pop[aria-label="A visitor"]{animation:none;z-index:2}
 #stage button.sp.pop.breathe:not(.hop)[aria-label="A visitor"]>img{
  animation:po .5s cubic-bezier(.2,1.6,.4,1) both,br 3.6s ease-in-out infinite
 }
