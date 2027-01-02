@@ -7,7 +7,7 @@ const title=i=>route[i][0].toUpperCase()+route[i].slice(1)
 export async function river(i,save,back,bird,restored,festival=false,variant=0){
  const alt=variant%3
  begin();stage.classList.add('stream','stream'+i)
- const pic=el('img','full scenery');pic.alt=titles[i];pic.src='art/flow'+i+'-light.webp'
+ const pic=el('img','full scenery');pic.alt=titles[i];pic.style.background="url(art/flow"+i+"-preview.webp) center/cover";pic.src='art/flow'+i+'-light.webp'
  if(i<5&&!navigator.connection?.saveData)pic.onload=()=>{const next=new Image();next.fetchPriority='low';next.src='art/flow'+(i+1)+'-light.webp'}
  const label=title(i)+' · '+(i+1)+' of 6'
  const caption=el('div','rTitle');caption.textContent=titles[i]

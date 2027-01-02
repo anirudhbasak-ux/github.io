@@ -33,7 +33,7 @@ function read(){
  try{
  const n=JSON.parse(localStorage.getItem(KEY))
  if(!n)return W.fresh(label,6)
- if(n.v===1&&n.log.length===n.beat&&n.beat>=0&&n.beat<=7&&n.choices&&n.evidence&&n.seen)return n
+ if(n.v===1&&n.guesses&&Array.isArray(n.log)&&n.log.length===n.beat&&n.beat>=0&&n.beat<=7&&n.choices&&n.evidence&&n.seen)return n
  }catch{}
  stop('I could not read this garden. Your saved copy has been left alone.')
 }
@@ -94,7 +94,13 @@ const AREA={
 const LOST={ganita:'The clock tower. It stopped one evening and nobody knows why.',vigyan:'The river still moves, but its light has gone.',ghar:'Nani’s house. No lamp, no cooking smells. Nobody has come home yet.',parampara:'The lotus courtyard. There used to be drums here every full moon.',itihas:'The red fort. It has forgotten its own name.'}
 const TITLE={ganita:'Ganita',vigyan:'Vigyan',prakriti:'Prakriti',ghar:'Ghar',parampara:'Parampara',itihas:'Itihas'}
 const pics={};const load=n=>pics[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='art/gdn-'+n+'.webp'})
-const level=w=>w==='door'?1:brightness(w,currentAge,won,route.indexOf(w)>=0&&route.indexOf(w)<reach(),Lights.read(w,trail)===2?1:0,s().beat,s().tower||0)
+function storyShare(w){
+ const light=Lights.read(w,trail)
+ if(light!==1)return light/2
+ const a=JSON.parse(localStorage.getItem(Lights.key(w,trail)))
+ return Math.min(1,(a.stage+Number(a.solved))/4)
+}
+const level=w=>w==='door'?1:brightness(w,currentAge,won,route.indexOf(w)>=0&&route.indexOf(w)<reach(),storyShare(w),s().beat,s().tower||0)
 
 function painter(cv,sleep,lit){
  const c=cv.getContext('2d'),m=document.createElement('canvas'),t=document.createElement('canvas'),o=document.createElement('canvas');m.width=t.width=240;m.height=t.height=360;o.width=960;o.height=1440
@@ -107,6 +113,15 @@ function painter(cv,sleep,lit){
   if(all){mc.fillRect(0,0,240,360)}else for(const [k,a] of Object.entries(AREA)){const v=L[k];if(!v)continue;tc.globalCompositeOperation='source-over';tc.clearRect(0,0,240,360);tc.drawImage(shape[k],0,0,240,360)
    if(v<1){const r=(.3+.95*v**.62)*a.r/4*.85,x=a.at[0]/4,y=a.at[1]/4,g=tc.createRadialGradient(x,y,r*.55,x,y,r);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');tc.globalCompositeOperation='destination-in';tc.fillStyle=g;tc.fillRect(0,0,240,360)}
    mc.drawImage(t,0,0)}
+  // Reveal the existing painted river through a feathered mask, one reach at a time.
+  const bends=[[[146,414],[154,389],[169,367],[140,347],[159,305]],[[159,305],[186,292],[221,274],[161,269]],[[161,269],[150,245],[136,230],[155,211]],[[155,211],[144,189],[173,175]],[[173,175],[156,159],[184,145]],[[184,145],[175,126],[182,111],[191,90]]]
+  mc.save();mc.scale(.75,.75);mc.lineCap='round';mc.lineJoin='round';mc.shadowColor='black';mc.shadowBlur=6;mc.globalAlpha=.82
+  for(const [i,points] of bends.slice(0,reach()).entries()){
+   mc.lineWidth=[14,15,8,9,6,8][i];mc.beginPath()
+   for(const [j,[x,y]] of points.entries())if(j)mc.lineTo(x,y);else mc.moveTo(x,y)
+   mc.stroke()
+  }
+  mc.restore()
   c.drawImage(sleep,0,0,960,1440);oc.globalCompositeOperation='source-over';oc.clearRect(0,0,960,1440);oc.drawImage(m,0,0,960,1440);oc.globalCompositeOperation='source-in';oc.drawImage(lit,0,0,960,1440);c.drawImage(o,0,0)}
 }
 const levels=()=>Object.fromEntries(Object.keys(AREA).map(k=>[k,level(k)]))
@@ -146,16 +161,19 @@ async function map(arrive){
  const sleeps=W.waitDays(s(),today())
  if(b&&b<7&&sleeps>0)el('p','',$('extra')).textContent=sleeps===1?'One sleep until the garden changes.':sleeps+' sleeps until the garden changes.'
  if(b===7){const f=el('button','soft',$('extra'));f.textContent='Explore the garden freely';f.onclick=()=>garden(true)}
- const c=[{label:!b?'Go with Bindu':open?'Go to the garden':'Sit in the garden',key:1}];if(b)c.push({key:2,label:'Play by the stream',soft:true});if(b===7)c.unshift({key:3,label:s().tower===3?'Revisit the tower':'Follow '+names()[3]});c.push({key:4,soft:b<7||s().tower!==3,label:reach()===6?'Replay the river':reach()?'Continue the river · '+reach()+'/6':'The River That Forgot Its Way'});if(reach()===6)c.push({key:5,label:'Visit the festival'});choice(c).then(i=>i===5?river(5,()=>{},()=>map(true),names()[3],true,true):i===4?journey():i===3?tower():i===2?bank():garden())}
+ const c=[{label:!b?'Go with Bindu':open?'Go to the garden':'Sit in the garden',key:1}];if(b)c.push({key:2,label:'Play by the stream',soft:true});if(b===7)c.unshift({key:3,label:s().tower===3?'Revisit the tower':'Follow '+names()[3]});c.push({key:4,soft:b<7||s().tower!==3,label:reach()===6?'Replay the river':reach()?'Continue the river · '+reach()+'/6':'The River That Forgot Its Way'});if(reach()===6)c.push({key:5,label:'Visit the festival'});const first=!b||open?1:b===7&&s().tower!==3?3:reach()<6?4:5
+ c.sort((a,z)=>Number(z.key===first)-Number(a.key===first))
+ for(const option of c)option.soft=option.key!==first
+ choice(c).then(i=>i===5?river(5,()=>{},()=>map(true),names()[3],true,true):i===4?journey():i===3?tower():i===2?bank():garden())}
  if(s().opened!==today()){wasAway={days:s().opened?W.between(s().opened,today()):0,list:W.sketches(s(),today())};const n=structuredClone(s());n.opened=today();put(n)}
  const nm=explorer
  if(!arrive&&b===7&&wasAway!=='flown'){wasAway='flown';return clock(rest)}
- if(!arrive&&!open){say(b===1?'Look! The first bit of light has come back. You did that.':b===2?'More light. And you can paint your door any colour. Tap it!':'The light reaches further today. That part is yours.');return rest()}
+ if(!arrive&&!open&&b<7){say(b===1?'Look! The first bit of light has come back. You did that.':b===2?'More light. And you can paint your door any colour. Tap it!':'The light reaches further today. That part is yours.');return rest()}
  if(open){const call=[`You found my door, ${nm}. Six lights keep Kautara alive. My garden is the thirstiest. Will you come?`,`${nm}! Come quickly. There is something green!`,'Shh. Someone is sitting in our tree. She has something in her beak.','She has been flying in and out all morning. I think she likes your pot.','The pot has gone very quiet. Walk softly.',`${nm}, listen! Tap, tap, tap. It is coming from inside the pot!`,'They keep standing at the edge and looking down. I think today is the day.'][b]
   if(wasAway?.days>2&&wasAway.list.length){say(`${nm}! Everything is safe. I drew what came by. And the big thing waited for you.`);const r=el('div','sketch',$('extra'));for(const g of wasAway.list){const f=el('figure','',r),i=el('img','',f);i.src='art/gdn-'+g[0]+'.webp';i.alt='';el('figcaption','',f).textContent=g[1]}wasAway=null;await choice([{label:'What waited?'}])}
   say(call);return rest()}
  const left=W.waitDays(s(),today())
- if(reach()===6)say('Six places, one river. The lamps are still afloat. Shall we follow the water again?');else if(s().tower===3)say(names()[3]+' is perched above the river. The clock is turning again!');else if(b===7)say(guest?`${guest[1]} The garden looks after itself now. I keep looking at that clock.`:'')
+ if(b===7&&s().tower!==3)say(names()[3]+' is waiting by the clock tower. Shall we follow?');else if(reach()===6)say('Six places, one river. The lamps are still afloat. Shall we visit the festival?');else if(s().tower===3)say(names()[3]+' is perched above the river. The clock is turning again!');else if(b===7)say(guest?`${guest[1]} The garden looks after itself now. I keep looking at that clock.`:'')
  else if(b===1)say('The seed is busy under the soil. While it grows, see who lives by the stream.')
  else say([0,0,'Your flowers are open. Someone came to look at them.','She is carrying grass into your pot.','She has hardly left the pot. That is all I know!','She is keeping the eggs warm. He takes turns. Quiet days are important days.','The chicks are eating all day long. They are almost too big for the pot.'][b]+(left>1?'':' I wonder about tomorrow.'))
  rest()

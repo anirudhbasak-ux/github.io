@@ -167,3 +167,6 @@ button.sp{background:none;border:0;padding:0;pointer-events:auto}
 #say:focus{outline-offset:2px}
 #stage .scenery{background:linear-gradient(#273353,#493045)}
 #stage button.sp[aria-label="A visitor"],#stage button.sp:has(>img[src$="gdn-sparrow.webp"]){min-width:44px;min-height:44px;padding:0}
+
+#acts .soft{font-size:15px;min-height:44px}
+@media(max-width:420px){#stage.tall{width:min(100vw,calc((100dvh - 243px)*.6667));min-width:175px}#voice button{padding:4px 10px}#panel{padding-top:6px}#bubble{padding:10px 14px}}

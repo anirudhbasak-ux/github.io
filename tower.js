@@ -5,7 +5,7 @@ export const hands=m=>[m/2,m*6]
 export async function climb(name,start,save,back,trail,practice){
  begin()
  stage.classList.add('tower')
- const sky=el('img','full');sky.src='art/tower-light.webp';sky.alt='A brass clock above the river valley'
+ const sky=el('img','full');sky.style.background="url(art/tower-preview.webp) center/cover";sky.src='art/tower-light.webp';sky.alt='A brass clock above the river valley'
  const bird=sprite('sparrow',83,85,19,'breathe','button',name)
  const twig=sprite('straw',75,81,10,'move')
  const face=el('div','dial')
@@ -13,8 +13,15 @@ export async function climb(name,start,save,back,trail,practice){
  const sun=sprite('sun',50,35.25,11,'mid')
  const display=el('output','reading')
  display.setAttribute('aria-live','polite')
- const prompts=['Sunrise is at six. The clock is a quarter of an hour behind. Can you bring back the dawn?','The flower sellers open half an hour after sunrise. Move the long hand half a turn.','The ferry leaves 45 minutes after the market opens. Can you help '+name+' catch it?']
- let index=start===3?0:start,m=steps[index],locked=false
+ let variation=0,clues=0
+ if(start===3)try{
+ const key='kautara.clock.replay.'+trail
+ variation=1+(Number(localStorage.getItem(key))||0)%2
+ localStorage.setItem(key,String(variation))
+ }catch{}
+ const times=[steps,[345,365,400,425],[345,375,395,445]][variation]
+ const prompts=variation?['This morning the light arrives '+(times[1]-times[0])+' minutes from now. When will the sun appear?', 'The flower sellers need '+(times[2]-times[1])+' minutes after dawn. When does the market open?', 'The ferry leaves '+(times[3]-times[2])+' minutes after the market opens. Can you catch it?']:['Sunrise is at six. The clock is a quarter of an hour behind. Can you bring back the dawn?','The flower sellers open half an hour after sunrise. Move the long hand half a turn.','The ferry leaves 45 minutes after the market opens. Can you help '+name+' catch it?']
+ let index=start===3?0:start,m=times[index],locked=false
  const nums=Array.from({length:12},(_,i)=>{
  const a=i*Math.PI/6,b=place(el('button','digit',face),50+42*Math.sin(a),50-42*Math.cos(a))
  b.textContent=i||12;b.setAttribute('aria-label',(i*5)+' minutes past')
@@ -24,11 +31,11 @@ export async function climb(name,start,save,back,trail,practice){
  hands(m).forEach((angle,i)=>needles[i].style.transform='rotate('+angle+'deg)')
  display.textContent=time(m)
  nums.forEach((b,i)=>b.classList.toggle('lit',m%60===i*5))
- sky.style.filter='brightness('+(.60+index*.14)+')'
+ sky.style.filter='brightness('+(.56+index*.12+Math.min(.16,(m-times[index])/300))+')'
  }
  const move=d=>{
  if(locked)return
- m=Math.max(steps[index],Math.min(steps[index]+60,m+d));draw()
+ m=Math.max(times[index],Math.min(times[index]+60,m+d));draw()
  }
  let drag
  const mark=e=>{
@@ -56,16 +63,16 @@ export async function climb(name,start,save,back,trail,practice){
  for(const [title,fn] of [['−5 min',()=>move(-5)],['+5 min',()=>move(5)],['Try the gears',check],['Map',back]]){
  const b=el('button',title==='Try the gears'?'':'soft',actions);b.textContent=title;b.onclick=fn}
  }
- bird.onclick=()=>{if(locked)return;again(bird,'hop');say('We started at '+time(steps[index])+'. Count '+[3,6,9][index]+' jumps of five minutes. You have moved '+(m-steps[index])+' minutes.',name);controls()}
+ bird.onclick=()=>{if(locked)return;again(bird,'hop');say(++clues===1?'Find the long hand. Each small step moves it five minutes.':'We started at '+time(times[index])+'. Count '+((times[index+1]-times[index])/5)+' jumps of five minutes. You have moved '+(m-times[index])+' minutes.',name);controls()}
  async function check(){
  if(locked)return
- const gap=steps[index+1]-m
+ const gap=times[index+1]-m
  if(gap){
  again(bird,'hop')
- say('The gears '+(gap>0?'need more time.':'went too far.')+' You moved '+(m-steps[index])+' minutes from '+time(steps[index])+'. Try '+(gap>0?'turning forward.':'going back.')+' Tap '+name+' for a clue.')
+ say('The gears '+(gap>0?'need more time.':'went too far.')+' You moved '+(m-times[index])+' minutes from '+time(times[index])+'. Try '+(gap>0?'turning forward.':'going back.')+' Tap '+name+' for a clue.')
  controls();return
  }
- locked=true;index++;draw()
+ locked=true;clues=0;index++;draw()
  if(!practice&&index>start)save(index)
  place(twig,50,70,10);again(sun,'hop')
  say(['','Sunlight spills down the tower steps. The first gear turns!','The market awnings unfold. One more wheel to wake.','Across the river, the ferry casts off.'][index])
