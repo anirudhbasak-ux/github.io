@@ -218,7 +218,7 @@ function bank(){
  const found=W.habitat(patch)
  guests.forEach(g=>g.remove())
  guests=found.map((id,j)=>{
- const g=sprite(id,j?73:50,j?47:34,22,id==='butterfly'?'flutter':'breathe','button',id)
+ const g=sprite(id,[50,78,25][j],[32,47,22][j],20,id==='butterfly'?'flutter':'breathe','button',id)
  g.animate?.(matchMedia('(prefers-reduced-motion: reduce)').matches?[]:[{opacity:0,left:'105%'},{opacity:1,left:g.style.left}],{duration:750})
  g.onclick=()=>{again(g,'hop');const n=structuredClone(s());n.seen[id]??=today();put(n);menu(stories[id])}
  return g})
