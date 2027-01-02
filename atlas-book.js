@@ -1,4 +1,5 @@
-import {homeOf,phase,stages} from './places.js?v=2'
+import {progress as restoredProgress} from './restoration.js'
+import {places,homeOf,phase,stages} from './places.js?v=3'
 import {items,hooks} from './atlas-data.js?v=discovery21'
 import {reader,complete,record} from './atlas-store.js?v=atlas17'
 import {play,task15,model,shell,picture15} from './atlas-studio.js?v=wonder15'
@@ -43,8 +44,10 @@ function show(){
  queueMicrotask(()=>queueMicrotask(()=>bind15(s,r,age)))
  if(r.link)$('syncStatus').textContent='Saved here · checking Atlas sync…';window.KCloud?.sync(t,false)
  }catch{$('hint').textContent='Could not save. Check storage and the selected trail before trying again.';return false}
- const place=homeOf(x.n),count=items.filter(y=>place.ids.includes(y.n)&&done(y)).length
- const restored=link('restore.html?trail='+t+'&place='+place.id,place.name+' · '+stages[phase(place,count)]+' · '+count+'/'+place.ids.length+' →')
+ const won=new Set(items.filter(done).map(y=>y.n))
+ const place=places.find(p=>String(p.id)===q.get('fromPlace')&&restoredProgress(p,age,won).ids.includes(x.n))||homeOf(x.n)
+ const {count,ids:targets,stage:earnedStage}=restoredProgress(place,age,won)
+ const restored=link('restore.html?trail='+t+'&place='+place.id,place.name+' · '+stages[earnedStage]+' · '+count+'/'+targets.length+' →')
  const linkId=x.subject==='ganita'?x.id.slice(7):x.id
  const library='library.html?atlasTrail='+t+'&atlasWorld='+w+'#'+x.subject+'/try-'+band+'/'+linkId
  return '<h2>✦ '+(!side&&!next?'Atlas page earned':'Discovery saved')+'</h2><p>'+text+'</p>'+restored+wonder15(x,age)+link(base+'&book='+w,'Book of Wonders')+(side?'<p>Look for the new seal beside Bindu’s discovery link.</p>':'')+'<nav>'+(side?link(w+'.html?trail='+t,'Return to Bindu','gold'):next?link(u+'&play='+next.n,'Next · '+title(next),'gold'):link(u+'&page='+x.n,'See my page','gold'))+'</nav>'+(w==='ganita'?link(u+'&practice=1','Practise with Aryabhata'):'')+link(library,'Try the separate library lesson ↗')
@@ -232,7 +235,7 @@ function fair14(root,s,r,t,u,mission){
  tools=bills.map(x=>btn('₹'+x,x)).join('')+btn('Undo','undo')
  ok=value===target&&notes.length===min
  hint=value===target?'The amount is right. Can you swap smaller pieces for a larger one?':value>target?'You have too much. Undo a piece.':({change:'Count up from the price to 100.',profit:'Keep only what is left after the ₹80 cost.',round:'Look at the ones. Five or more rounds up.'})[tag]||'Start with the biggest piece that fits.'
- result='₹'+target+' in '+min+' pieces'
+ result='₹'+target+' in '+min+(min===1?' piece':' pieces')
  }else if(kind==='grid'||kind==='mirror'){
  const mirror=kind==='mirror',rows16=['dots','groups','area','tile'].includes(tag),count=mirror?9:rows16?target+width:15
  const grid=(locked)=>'<div class="squares" style="--cols:'+(mirror?3:width)+'">'+cells(count,i=>{

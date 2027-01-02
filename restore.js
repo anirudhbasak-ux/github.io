@@ -1,9 +1,10 @@
+import {ageOf,progress} from './restoration.js'
 import {connect,gardenKey,read,designs} from './season-sync.js'
 let push=()=>{},refresh=()=>{}
 import {items} from './atlas-data.js?v=discovery21'
 import {reader,complete,syncAtlas} from './atlas-store.js?v=atlas17'
 import {createClient} from './sutra-parent-client-96650930e03a.js'
-import {places,phase,tally,scene,stages} from './places.js?v=2'
+import {places,phase,tally,scene,stages} from './places.js?v=3'
 const $=id=>document.getElementById(id),root=$('places'),q=new URLSearchParams(location.search),t=+(q.get('trail')==='1'),s=localStorage
 const home='restore.html?trail='+t,atlas='atlas.html?trail='+t,worlds=[...new Set(places.map(p=>p.world))]
 $('back').href='kingdom.html?trail='+t
@@ -16,18 +17,25 @@ let who
 try{who=reader(s,t)}catch{root.textContent='Check your trail in For parents before returning.'}
 function draw(){
  const won=new Set(items.filter(x=>complete(s,who,x)).map(x=>x.n))
- const age=+(s.getItem('kautara.atlas.age.'+who.owner)||({ankur:7,jigyasu:9,khojkar:12}[who.band]||0))
+ const age=ageOf(s,who)
+ if(!age){
+ root.innerHTML='<h1>Choose your trail difficulty</h1><p>Choose an age to see the quests you can play now. You can change it later.</p><nav id="ages"></nav>'
+ for(let i=5;i<=14;i++){
+ const b=document.createElement('button');b.textContent=String(i);b.onclick=()=>{s.setItem('kautara.atlas.age.'+who.owner,String(i));draw()};$('ages').append(b)
+ }
+ return
+ }
  const head='<small>'+(t?'MOON':'SUN')+' · '+won.size+' / 211 DISCOVERIES</small>'
  if(!p){
- root.innerHTML=head+'<h1>My 24 places</h1><p>Each new Atlas discovery helps bring a place back to life.</p><nav>'+worlds.map(w=>'<a class="'+(world===w?'chosen':'')+'" href="'+home+'&world='+w+'">'+cap(w)+'</a>').join('')+'</nav><div class="grid">'+places.filter(a=>a.world===world).map(a=>{
- const n=tally(a,won)
- return '<a href="'+home+'&place='+a.id+'">'+scene(a,n)+'<strong>'+a.name+'</strong><span>'+stages[phase(a,n)]+' · '+n+'/'+a.ids.length+'</span></a>'
+ root.innerHTML=head+'<h1>My 24 places</h1><p>Follow the quests for your age. Some discoveries help neighbouring places, too.</p><nav>'+worlds.map(w=>'<a class="'+(world===w?'chosen':'')+'" href="'+home+'&world='+w+'">'+cap(w)+'</a>').join('')+'</nav><div class="grid">'+places.filter(a=>a.world===world).map(a=>{
+ const {count:n,ids,stage}=progress(a,age,won)
+ return '<a href="'+home+'&place='+a.id+'">'+scene(a,n,stage)+'<strong>'+a.name+'</strong><span>'+stages[stage]+' · '+n+'/'+ids.length+'</span></a>'
  }).join('')+'</div>'+nav
  return
  }
- const n=tally(p,won),k=phase(p,n),next=p.ids.findIndex((_,i)=>phase(p,i+1)>k)+1
- const list=p.ids.map(id=>items.find(x=>x.n===id)).sort((a,b)=>Number(won.has(a.n))-Number(won.has(b.n)))
- root.innerHTML='<a href="'+home+'&world='+world+'">‹ '+cap(world)+'</a><h1>'+p.name+'</h1><p>'+p.clue+'</p><div class="hero">'+scene(p,n)+'</div><strong>'+stages[k]+' · '+n+' / '+p.ids.length+'</strong><p>'+(next?(next-n)+' more to reach “'+stages[k+1]+'”':'You brought this place back to life!')+'</p><nav id="stages">'+stages.slice(0,k+1).map((label,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===k)+'">'+label+'</button>').join('')+'</nav><nav>'+list.map(x=>x.age<=age?'<a href="'+atlas+'&world='+world+'&play='+x.n+'">'+(won.has(x.n)?'✓ ':'')+x.title+'</a>':'<span>'+x.title+' · '+x.age+'+</span>').join('')+'</nav><a href="'+atlas+'">'+(age?'Change':'Choose')+' challenge age</a>'+nav
+ const {count:n,stage:k,ids}=progress(p,age,won),next=ids.findIndex((_,i)=>phase({ids},i+1)>k)+1
+ const list=ids.map(id=>items.find(x=>x.n===id)).sort((a,b)=>Number(won.has(a.n))-Number(won.has(b.n)))
+ root.innerHTML='<a href="'+home+'&world='+world+'">‹ '+cap(world)+'</a><h1>'+p.name+'</h1><p>'+p.clue+'</p><div class="hero">'+scene(p,n,k)+'</div><strong>'+stages[k]+' · '+n+' / '+ids.length+'</strong><p>'+(next?(next-n)+' more to reach “'+stages[k+1]+'”':(n<ids.length?'Restored! The remaining quests are extra discoveries.':'You brought this place back to life!'))+'</p><nav id="stages">'+stages.slice(0,k+1).map((label,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===k)+'">'+label+'</button>').join('')+'</nav><nav>'+list.map(x=>x.age<=age?'<a href="'+atlas+'&world='+x.world+'&fromPlace='+p.id+'&play='+x.n+'">'+(won.has(x.n)?'✓ ':'')+x.title+'</a>':'<span>'+x.title+' · '+x.age+'+</span>').join('')+'</nav><a href="'+atlas+'">'+(age?'Change':'Choose')+' challenge age</a><p>Related quests can help more than one place. New challenges appear as you grow.</p>'+nav
 }
 root.addEventListener('click',e=>{
  const b=e.target.closest('[data-step]')
@@ -54,8 +62,11 @@ function year(){
  let n=Math.min(parts.length,Math.max(0,parseInt(s.getItem(key))||0))
  function show(){
  const a={...places[id],name:title,ids:parts,parts}
- root.innerHTML='<small>'+(j===current?'THIS SEASON':'SEASON STORIES')+'</small><h1>'+title+'</h1><div class="hero">'+scene(a,n)+'</div><p role="status" id="hint">'+(hints[n]||fact)+'</p><nav id="tokens"></nav><p>Season stories are always open.</p><nav>'+seasons.map(([v],idx)=>'<a class="'+(j===idx?'chosen':'')+'" href="'+home+'&season='+idx+'">'+v+'</a>').join('')+'</nav>'+nav
- tokens(parts.slice(n).reverse(),x=>{
+ root.innerHTML='<small>'+(j===current?'THIS SEASON':'SEASON STORIES')+'</small><h1>'+title+'</h1><div class="hero">'+scene(a,n,stage)+'</div><p role="status" id="hint">'+(hints[n]||fact)+'</p><nav id="tokens"></nav><p>Season stories are always open.</p><nav>'+seasons.map(([v],idx)=>'<a class="'+(j===idx?'chosen':'')+'" href="'+home+'&season='+idx+'">'+v+'</a>').join('')+'</nav>'+nav
+ const remaining=parts.slice(n)
+ for(let a=remaining.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[remaining[a],remaining[b]]=[remaining[b],remaining[a]]}
+ if(remaining.length>1&&remaining.at(-1)===parts[n]&&n===0&&j%2===0)remaining.reverse()
+ tokens(remaining,x=>{
  if(x!==parts[n]){$('hint').textContent=names[x]+' comes later. '+hints[n];return}
  n=Math.max(n+1,Number(s.getItem(key))||0);s.setItem(key,String(n));show();push()
  })
@@ -67,7 +78,7 @@ function pair(){
  const key=gardenKey(who.owner),options=designs
  const prior=s.getItem('kautara.shared.garden.1')||''
  let last=(s.getItem(key)||(!who.link&&prior)||'').split(',').filter(x=>options.includes(x)).slice(0,4),first=[],second=[]
- let viewing=true
+ let viewing=true,miss=0
  const picture=g=>[options[g>>2],options[g%4],options[g%4],options[g>>2]]
  function show(mode){
  viewing=mode===0||mode===4
@@ -97,8 +108,10 @@ function pair(){
  $('tokens').onclick=()=>{if(mode!==2){first=[];second=[]}show(mode===2?3:1)}
  }else tokens(options.filter(x=>!parts.includes(x)),x=>{
  if(mode===1){first.push(x);show(first.length===2?2:1);return}
- if(x!==first[1-second.length]){$('hint').textContent='Think back. Sun chose '+first.map(v=>names[v]).join(' then ')+'. Pick the '+(second.length?'first':'last')+' one.';return}
- second.push(x)
+ if(x!==first[1-second.length]){
+ if(!miss++){ $('hint').textContent=({grass:'Look for thin green blades.',butterfly:'Think of colourful wings.',flower1:'Think of petals.',sparrow:'Look for a little beak.'})[first[1-second.length]];return }
+ $('hint').textContent='Think back. Sun chose '+first.map(v=>names[v]).join(' then ')+'. Pick the '+(second.length?'first':'last')+' one.';return}
+ miss=0;second.push(x)
  if(second.length===2){last=first.concat(second);s.setItem(key,last.join(','));s.setItem(key+'.'+(options.indexOf(first[0])*4+options.indexOf(first[1])),'1');show(4);push()}else show(3)
  })
  }

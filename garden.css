@@ -142,7 +142,7 @@ button.sp{background:none;border:0;padding:0;pointer-events:auto}
 .rTitle,.rMeter{left:50%;top:4%;z-index:3;pointer-events:none}
 .rMeter{top:auto;bottom:7%}.rTag{min-height:44px}
 .rCount{position:absolute;bottom:0;left:50%;min-width:44px}
-.rStrip{height:25%;background:url(art/flow4.jpg) center/100% 400%;border:1px solid #ffe3a4;transition:background-position .45s}
+.rStrip{height:25%;background:url(art/flow4-light.webp) center/100% 400%;border:1px solid #ffe3a4;transition:background-position .45s}
 .rStrip[aria-pressed=true]{box-shadow:inset 0 0 20px #ffd764;border:3px solid #ffea92}
 .spanStone{height:7%;background:url(art/flow0.jpg) 26% 35%/900% 1430%;transform:rotate(-4deg);border-right:1px solid #d9953c;box-shadow:0 0 8px #ffda77;animation:lay .4s}
 @keyframes lay{from{translate:0 -55px;opacity:.2}}
@@ -157,3 +157,13 @@ button.sp{background:none;border:0;padding:0;pointer-events:auto}
 .rim{height:58%;pointer-events:none;transform:translate(-50%,-50%) rotate(10deg);animation:turnWater 6s linear infinite;opacity:0}
 .bead{position:absolute;width:4%;aspect-ratio:1;border-radius:100%;background:radial-gradient(white,#93eeff66,transparent);box-shadow:0 0 9px #fff7a6}
 @keyframes turnWater{to{transform:translate(-50%,-50%) rotate(-350deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#voice{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#voice button{font-size:14px;border:1px solid #ebca8455;color:var(--gold);background:var(--night);padding:5px 12px;border-radius:22px;min-height:44px}
+#warning:empty{display:none}
+#warning{padding:8px 14px;color:var(--gold)}
+#stage button.sp:after,#stage button.drop:after{position:absolute;content:"";top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,44px);height:max(100%,44px);pointer-events:auto}
+#stage button.sp:disabled:after{pointer-events:none}
+#say:focus{outline-offset:2px}
+#stage .scenery{background:linear-gradient(#273353,#493045)}
+#stage button.sp[aria-label="A visitor"],#stage button.sp:has(>img[src$="gdn-sparrow.webp"]){min-width:44px;min-height:44px;padding:0}

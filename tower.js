@@ -1,11 +1,11 @@
-import {begin,stage,el,place,sprite,say,choice,wait,again} from './ui.js'
+import {begin,stage,el,place,sprite,say,choice,wait,again} from './ui.js?v=care3'
 export const steps=[345,360,390,435]
 export const time=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0')
 export const hands=m=>[m/2,m*6]
 export async function climb(name,start,save,back,trail,practice){
  begin()
  stage.classList.add('tower')
- const sky=el('img','full');sky.src='art/tower.png';sky.alt='A brass clock above the river valley'
+ const sky=el('img','full');sky.src='art/tower-light.webp';sky.alt='A brass clock above the river valley'
  const bird=sprite('sparrow',83,85,19,'breathe','button',name)
  const twig=sprite('straw',75,81,10,'move')
  const face=el('div','dial')

@@ -29,8 +29,7 @@ export const homeOf=n=>places.find(p=>p.ids.includes(n))
 export const stages=['Asleep','First light','Stirring','In bloom','Restored']
 export const phase=(p,count)=>count===0?0:1+Math.floor((count-1)*3/(p.ids.length-1))
 export const tally=(p,won)=>p.ids.filter(n=>won.has(n)).length
-export function scene(p,count){
- const k=phase(p,count)
+export function scene(p,count,k=phase(p,count)){
  if(places[p.id]===p)return '<div class="painting bespoke step'+k+'" role="img" aria-label="'+p.name+' · '+stages[k]+'"><img class="land" alt="" src="art/kingdom-'+p.id+'-'+k+'.webp"></div>'
  const layers=p.parts.slice(0,k).map((name,i)=>{
  const flying=['moon','sun','dragonfly','butterfly','sunbird','hornbill'].includes(name)

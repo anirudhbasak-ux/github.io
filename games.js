@@ -1,5 +1,5 @@
 // The seven garden visits. Each game is the idea itself: remove the knowledge and there is no game left.
-import {$,stage,el,place,sprite,swap,again,say,choice,wait,signal,note,chime,thud,chirp,water,movable} from './ui.js'
+import {$,stage,el,place,sprite,swap,again,say,choice,wait,signal,note,chime,thud,chirp,water,movable} from './ui.js?v=care3'
 import {GROUND,flow,SPOTS,HOURS,shades,sunny,sunHours} from './world.js'
 
 // 1. Water runs downhill. The child digs; the water, not a tick or a cross, answers.
@@ -64,7 +64,7 @@ export async function potGame(s,pot,bird){
  const holes=places.map(p=>{const d=place(el('button','drop'),p.x,p.y,15);d.style.aspectRatio=1;d.type='button';d.setAttribute('aria-label',{low:'A low place near the ground',mid:'A branch on the right',high:'A high branch on the left'}[p.key]);return {el:d,key:p.key}})
  const item=sprite(pot,50,96,17,'mid','button','The clay pot');item.style.zIndex=6
  let spot=null,face='right',tries=0,low=0,wet=0,busy=false;const [done,finish]=signal()
- const turn=()=>{item.firstChild.style.transition='transform .4s';item.firstChild.style.transform=`rotate(${face==='left'?-72:72}deg)`}
+ const turn=()=>{$('extra').replaceChildren();item.firstChild.style.transition='transform .4s';item.firstChild.style.transform=`rotate(${face==='left'?-72:72}deg)`}
  const offer=()=>{$('acts').replaceChildren();if(!spot||busy)return;const a=el('button','soft',$('acts')),b=el('button','',$('acts'));a.textContent='Turn the door '+(face==='left'?'right':'left');a.onclick=()=>{face=face==='left'?'right':'left';turn();note(360,.1);offer()};b.textContent='Send a storm';b.onclick=storm}
  movable(item,()=>holes,(n,key)=>{if(busy)return;spot=key;const p=places.find(q=>q.key===key);place(item,p.x,p.y);turn();note(300,.15,'triangle');offer()})
  turn()
@@ -140,7 +140,7 @@ export async function feedGame(s,names){
 
 // 7. Letting go. The last one needs quiet company, not tapping.
 export async function flyGame(s,names){
- const xs=[22,38,62,79],ys=[49,42,42,51];let gone=0;const [done,finish]=signal()
+ const xs=[14,38,62,86],ys=[55,36,56,35];let gone=0;const [done,finish]=signal()
  const kids=names.map((n,i)=>{const b=sprite('sparrow',xs[i],ys[i],11,'pop breathe'+(i%2?' flip':''),'button',n);el('span','',b).textContent='';return b})
  const off=async(b,i)=>{b.disabled=true;chirp(3);b.classList.add('move');b.style.transition='left 1.5s ease-in,top 1.5s ease-in,width 1.5s,opacity 1.5s';place(b,i%2?112:-12,4,4);b.style.opacity=.2;gone++;await wait(900)}
  say('They have real feathers now. Tap one to cheer it on.')

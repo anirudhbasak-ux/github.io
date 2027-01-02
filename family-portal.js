@@ -1,4 +1,4 @@
-import {keepsake} from './places.js?v=2'
+import {keepsake} from './places.js?v=3'
 import {syncAtlas,legacy,union} from './atlas-store.js?v=atlas17'
 import {items as atlasItems} from './atlas-data.js?v=discovery21'
 import * as Stars from './star-calendar.js?v=85de247118';
@@ -463,7 +463,7 @@ export function mount(win, doc, client, storage) {
     const day=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
     const within=d=>typeof d==='string'&&d>=day(first)&&d<=day(last)&&d<=day(when)
     const pretty=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})
-    const all=[...subjects,'adventure','kautara','atlas']
+    const all=[...subjects,'adventure','kautara','atlas','kingdom','river']
     const data=await Promise.all(all.map(async id=>{try{return (await saved(child.id,id)).data}catch{return undefined}}))
     if(family!==parent||learner!==child)throw Error('changed')
     await client.check(parent)
@@ -472,7 +472,10 @@ export function mount(win, doc, client, storage) {
     const found=discoveries.filter(([,d])=>within(d)||(!offset&&d===day(tomorrow)&&d<=day(last)))
     const reportEnd=offset?last:found.some(([,d])=>d===day(tomorrow))?tomorrow:when
     const atlasDays=new Set(found.map(([,d])=>d))
-    const days=new Set(),lines=[]
+    const garden=data[9],waterway=data[10],visits=(garden?.log||[]).filter(([,date])=>within(date))
+ const actions={water:'guided water downhill',sun:'compared sunlight for flowers',pot:'tested a shelter in a storm',nest:'chose materials for a nest',hush:'observed eggs quietly',feed:'fed the chicks',fly:'gave a fledgling time to fly'}
+ const kingdomSummary='<h2>Living Kingdom</h2><p>'+(garden===undefined?'Garden history unavailable.':visits.length?'This period your explorer '+visits.map(([key])=>actions[key]).join(', ')+'.':'No dated garden visits this period.')+'</p><p>All time · Garden '+(garden===undefined?'unavailable':(garden?.beat||0)+'/7')+' · Clock tower '+(garden===undefined?'unavailable':(garden?.tower||0)+'/3')+' · River '+(waterway===undefined?'unavailable':(waterway?.stage||0)+'/6')+'</p>'
+ const days=new Set(),lines=[]
     let retry='',example='',math='',success='',practice='',question=''
     subjects.forEach((id,i)=>{
       const p=data[i]
@@ -500,6 +503,7 @@ export function mount(win, doc, client, storage) {
     const progress=data[7]===undefined?'Unavailable':Object.values(data[7]||{}).filter(x=>x.round>0||x.stage===4).length+' of 6 lights'
     const river=data[6]===undefined?'Unavailable':clues(data[6]?.river)+' of 18 clues'
     const libraryCount=days.size
+    for(const [,d] of visits)days.add(d)
     const riverDates=new Set((data[6]?.river?.days||[]).filter(within))
     const starDates=new Set((data[7]?.starDays||[]).filter(within))
     const syncedStars=starDates.size
@@ -537,7 +541,7 @@ export function mount(win, doc, client, storage) {
     render('report',narrow(learnerName(child)+' · '+(monthly?'Monthly':'Weekly')+' report',
       '<div class="buttons noprint">'+action('report-week','Weekly',monthly?'link':'outline',child.id)+action('report-month','Monthly',monthly?'outline':'link',child.id)+'</div>'+
       '<p>'+pretty(first)+(day(first)===day(reportEnd)?'':' – '+pretty(reportEnd))+'</p><h2>'+(days.size?days.size+' recorded '+(days.size===1?'day':'days'):'No dated activity yet')+'</h2><p>'+libraryCount+' active library '+(libraryCount===1?'day':'days')+' · Atlas days '+atlasDays.size+' · River Fort days '+riverDates.size+' · Star map days '+starDates.size+'</p><small>'+(data[7]===undefined?'Star map offline. Only local dates are available. ':starDates.size>syncedStars?'Some star dates are waiting to sync. ':'')+'A date counts once across all activities. Star dates begin with linked play. Older undated puzzles appear in story totals only.</small>'+lines.join('')+
-      (monthly?keepsake(found,discoveries,atlasItems,day(first).slice(0,7)):'')+fair+'<p class="hint">Atlas dates follow the device used to play. Journal activities use their latest saved date. Missing data can make totals incomplete.</p><h2>Story so far · all time</h2><p>Star map · '+progress+'<br>River Fort · '+river+'</p><h2>What they learned</h2><p>'+e([math,success].filter(Boolean).join(' ')||(example?'Explored “'+example+'”. Ask them to explain one discovery.':days.size?'Practice was saved. Ask your child to show you one puzzle they solved.':'No dated answers for this period.'))+'</p><h2>Where they may need help</h2><p>'+e([retry?'Revisit “'+retry+'”. Let your child explain their first idea.':'',practice].filter(Boolean).join(' ')||'No specific difficulty appears in the saved answers.')+'</p><h2>Try together this weekend</h2><p>'+e(question||((math||practice)&&!retry?'Make a pretend shop. Take turns choosing two prices, adding them and checking the change from ₹100.':prompt))+'</p>'+
+      (monthly?keepsake(found,discoveries,atlasItems,day(first).slice(0,7)):'')+kingdomSummary+fair+'<p class="hint">Atlas dates follow the device used to play. Journal activities use their latest saved date. Missing data can make totals incomplete.</p><h2>Story so far · all time</h2><p>Star map · '+progress+'<br>River Fort · '+river+'</p><h2>What they learned</h2><p>'+e([math,success].filter(Boolean).join(' ')||(example?'Explored “'+example+'”. Ask them to explain one discovery.':days.size?'Practice was saved. Ask your child to show you one puzzle they solved.':'No dated answers for this period.'))+'</p><h2>Where they may need help</h2><p>'+e([retry?'Revisit “'+retry+'”. Let your child explain their first idea.':'',practice].filter(Boolean).join(' ')||'No specific difficulty appears in the saved answers.')+'</p><h2>Try together this weekend</h2><p>'+e(question||((math||practice)&&!retry?'Make a pretend shop. Take turns choosing two prices, adding them and checking the change from ₹100.':prompt))+'</p>'+
       '<div class="buttons noprint">'+action(offset?'report':'report-previous',(offset?'This ':'Previous ')+which,'outline',child.id)+action('print-report','Print or save PDF','primary',child.id)+'</div><small>Updates when opened. Your preferred period is remembered in this browser when storage is available. No email is sent.</small>'))
   }
   function household() {

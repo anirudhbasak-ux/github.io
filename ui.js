@@ -16,7 +16,7 @@ export function sprite(img,x,y,w,cls='',tag='div',label=''){
 export const swap=(n,img)=>{n.firstChild.src='art/gdn-'+img+'.webp'}
 export function again(n,cls){n.classList.remove(cls);void n.offsetWidth;n.classList.add(cls)}
 // ---- Bindu's voice
-export function say(t,who='Bindu'){$('who').textContent=who;$('say').textContent=t;$('acts').replaceChildren();$('extra').replaceChildren()}
+export function say(t,who='Bindu'){$('who').textContent=who;$('say').textContent=t;$('say').focus({preventScroll:true});$('acts').replaceChildren();$('extra').replaceChildren()}
 export function choice(list){
  const [p,ok]=signal(),box=$('acts');box.replaceChildren()
  for(const c of list){
@@ -28,8 +28,38 @@ export function choice(list){
  }
  return p
 }
-export function note(){}
-export const chime=note,chirp=note,water=note,thud=note
+let ctx,enabled=false
+const toggle=$('effects'),read=$('read')
+if(toggle){
+ try{enabled=localStorage.getItem('kautara.effects')==='on'}catch{}
+ function paint(){toggle.textContent=enabled?'Sound on':'Sound off';toggle.setAttribute('aria-pressed',String(enabled))}
+ paint()
+ toggle.onclick=()=>{enabled=!enabled;paint();try{localStorage.setItem('kautara.effects',enabled?'on':'off')}catch{};if(!enabled){window.speechSynthesis?.cancel();ctx?.suspend()}else note(500,.08)}
+}
+if(read)read.onclick=()=>{
+ try{
+ if(!window.speechSynthesis)throw Error()
+ speechSynthesis.cancel()
+ const line=new SpeechSynthesisUtterance($('say').textContent)
+ line.lang='en-IN'
+ const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith('en'))
+ if(!voice)throw Error()
+ line.voice=voice
+ line.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))read.textContent='Voice unavailable'}
+ speechSynthesis.speak(line)
+ }catch{read.textContent='Device voice unavailable'}
+}
+export function note(hz=420,d=.12,type='sine',vol=.04,delay=0,end=hz){
+ if(!enabled||!navigator.userActivation?.hasBeenActive)return
+ try{
+ ctx??=new AudioContext();ctx.resume().catch(()=>{})
+ const osc=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+delay
+ osc.type=type;osc.frequency.setValueAtTime(hz,start);osc.frequency.exponentialRampToValueAtTime(end,start+d)
+ gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(Math.min(.05,vol),start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+d)
+ osc.connect(gain).connect(ctx.destination);osc.start(start);osc.stop(start+d+.02)
+ }catch{}
+}
+export const chime=()=>note(720,.27,'sine',.04,0,1120),chirp=(n=1)=>{for(let i=0;i<Math.min(n,4);i++)note(1450,.12,'sine',.023,i*.16,2700)},water=(d=1)=>{for(let i=0;i<d*8;i++)note(260+Math.random()*180,.15,'sine',.016,i*.12,630)},thud=()=>note(165,.14,'triangle',.05,0,55)
 // ---- one way to move things: drag it, or tap it and then tap the place. Keys work too.
 // drops: () => [{el, key}]. onDrop(item, key) may be async.
 export function movable(item,drops,onDrop){
