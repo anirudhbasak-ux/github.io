@@ -1,6 +1,6 @@
 body[data-world] #art.hall{aspect-ratio:3/2;min-height:0;background:#06112c;isolation:isolate}
-body[data-world] #art.hall:before{background:linear-gradient(180deg,#210d4570,#061535ab 65%,#060a29a1),url(rainbow.webp) left top/202% auto;filter:saturate(1.2)}
-body[data-world] #art.phase0:before{background-image:linear-gradient(0deg,#050921ad,#08164785),url(worlds.webp)}
+body[data-world] #art.hall:before{background:linear-gradient(180deg,#210d4570,#061535ab 65%,#060a29a1),url(art/rainbow-0.webp) center/cover;filter:saturate(1.2)}
+body[data-world] #art.phase0:before{background-image:linear-gradient(0deg,#050921ad,#08164785),url(art/worlds-0.webp)}
 body[data-world] #art.phase3:before{background-position:center,right top}
 #art.hall:after{opacity:.32}
 .lightstage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
@@ -20,7 +20,7 @@ body[data-world] #art.phase3:before{background-position:center,right top}
 #play .sizes{gap:5px}
 #play .sizes button{padding:6px}
 @media(prefers-reduced-motion:reduce){.thread,.glowing .calf,.awaken{animation:none}}
-body[data-world] #art.phase0:before,body[data-world] #art.phase3:before{background:linear-gradient(180deg,#080d3990,#09163699),url(river.webp) left top/202% auto}
+body[data-world] #art.phase0:before,body[data-world] #art.phase3:before{background:linear-gradient(180deg,#080d3990,#09163699),url(art/river-0.webp) center/cover}
 body[data-world] #art.phase3.completed:before{background:linear-gradient(90deg,#03092e55,#07122d33),url(gate-open.webp) center/cover}
 .hall.completed .lightstage{filter:drop-shadow(0 0 5px #efb34d88)}
 .shadow.awaken{transform-origin:75% 51%}

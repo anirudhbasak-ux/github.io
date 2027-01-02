@@ -100,7 +100,7 @@ function workshop(root,s,r,t,age,u){
  const back=link(u,'‹ Ganita')
  function showQuestion(){
  const [prompt,art,answer,hint,why]=puzzle14(i,(h.rounds||0)*5+deck[j],age)
- const choices=[answer,answer+1,answer>1?answer-1:answer+2]
+ const choices=options16(i,(h.rounds||0)*5+deck[j],age,answer)
  for(let k=2;k;k--){let v=Math.floor(Math.random()*(k+1));[choices[k],choices[v]]=[choices[v],choices[k]]}
  root.innerHTML=back+'<section class="paper math14"><small>Aryabhata’s workshop · '+(j+1)+' / '+deck.length+'</small><h1>'+skills14[i]+'</h1><div>'+art+'</div><h2 tabindex="-1">'+prompt+'</h2><div>'+choices.map(n=>'<button data-answer="'+n+'">'+n+'</button>').join('')+'</div><output aria-live="polite"></output><button id="help14">Show a clue</button></section><details><summary>Choose a skill</summary>'+unlocked.map(z=>link(u+'&practice=1&skill='+z.i,z.label+' · '+(z.level||0)+'/3','line')).join('')+'</details><p>Practice stays on this browser. Try again on different days to light three stars.</p>'
  const msg=root.querySelector('output')
@@ -108,7 +108,14 @@ function workshop(root,s,r,t,age,u){
  const help=()=>{miss=true;msg.textContent=hint}
  $('help14').onclick=help
  for(let btn of root.querySelectorAll('[data-answer]'))btn.onclick=()=>{
- if(+btn.dataset.answer!==answer){help();btn.disabled=true;return}
+ if(+btn.dataset.answer!==answer){help();btn.disabled=true
+ if(i===10){
+ const garden=root.querySelector('.tray').parentElement,rows=[...garden.querySelectorAll('.tray')],a=rows[0].children.length,b=rows.length
+ garden.className='garden16'
+ if(+btn.dataset.answer===a*b){msg.textContent='That counts the flowers inside. Trace the outside edge instead.';garden.classList.add('area16')}
+ else if(+btn.dataset.answer===a+b){msg.textContent='You walked only two sides. Keep going around the other two.';garden.classList.add('half16')}
+ }
+ return}
  if(!miss)first++
  else if(deck.length===4)deck.push(4)
  for(let b of root.querySelectorAll('[data-answer]'))b.disabled=true
@@ -120,7 +127,7 @@ function workshop(root,s,r,t,age,u){
  const state=progress14(s,r,age).history,old=state[i]||h
  const clean=first===deck.length,earned=clean&&old.last!==date
  const level=Math.min(3,(old.level||0)+Number(earned))
- state[i]={rounds:old.rounds+1,level,last:earned?date:old.last,due:clean?date+[1,1,3,7][level]:date+1}
+ state[i]={rounds:old.rounds+1,level,clean,last:earned?date:old.last,due:clean?date+[1,1,3,7][level]:date+1}
  s.setItem(key,JSON.stringify(state))
  root.innerHTML=back+'<section class="paper math14"><h1>'+skills14[i]+'</h1><h2>'+first+' of '+deck.length+' without help</h2><p>'+('✦ '.repeat(level))+' '+level+' of 3 recall days</p><p>'+(clean?'Show someone how you found the answer.':'You worked through the tricky part. Come back tomorrow for a new example.')+'</p>'+link(u+'&practice=1&skill='+i,'Try another set')+'</section>'+practiceLink(s,r,age,u)
  }
@@ -167,13 +174,31 @@ const festival14=[
 ['profit','Keeping the accounts','coin','Build the profit with the fewest pieces. Buy for ₹80 and sell for',105,144,209],
 ['fraction','The last roti','slice','Show the pieces left from a whole after serving','⅛','¼','⅝']
 ]
+const jobs16=["Light $ lamps for Bindu.", "Make ₹$ using just tens and ones. Use the fewest pieces.", "Serve Bindu @ of a roti.", "Make two full rows of $ petals.", "Lay handspans along the sari until you reach $.", "Set the clock to $ o’clock.", "Start with five. Light $ more lamps.", "Give each of $ friends a quarter of a roti.", "Copy the flowers as if you were looking in a mirror.", "Pay ₹$ using as few coins and notes as you can.", "Build ₹$ with hundreds, tens and ones. Use the fewest pieces.", "The kite costs ₹$. Give change for ₹100 using the fewest pieces.", "Round ₹$ to the nearest ten. Pay with the fewest pieces.", "Use equal quarters to serve $ of a roti.", "Serve $ of a roti using eighths.", "Reflect the pattern across the golden seam.", "Set the clock for @.", "The train leaves at two. Move the hands forward $ minutes.", "Find $ in the week that starts on Monday.", "Start at four. Move $ spaces east.", "Make three full rows of $ jasmine flowers.", "Make two full rows using $ tiles altogether.", "Balance $ grams using seeds that each weigh two grams.", "Find the next number after $.", "Pay both prices together using the fewest pieces. The prices are $.", "Add the last two numbers to continue this pattern: $.", "Light the odd numbers from one through $.", "Find the value of one lotus if $.", "Mark every multiple shared by $ up to 15.", "From zero go down five steps, then climb $ steps. Where are you?", "Each space is a tenth of a metre. Mark $.", "Arrange $ stones into three full rows.", "Each batch needs two scoops. Measure enough for $ batches.", "Grow a square with $ tiles along each side.", "Buy for ₹80 and sell for ₹$. Show the profit with the fewest pieces.", "Show what remains after serving $ of a whole roti."]
+function pieces16(total,bills){
+ const best=[0]
+ for(let i=1;i<=total;i++)best[i]=1+Math.min(...bills.filter(b=>b<=i).map(b=>best[i-b]))
+ return best[total]
+}
+function options16(i,round,age,answer){
+ const a=2+round%4,b=2+Math.floor(round/4)%3,c=1+round%9,d=2+round%3,e=age>=10?10+a:a
+ const errors=[[a,b,a*b],[c,10,10+c],[b,a*b,a*b-b],[a,a+b],[a+b,a,b],[a,a+2,a*a],[a+2*d,3*d,a+4*d],[2*e,2*e-2],[e-a,e,2*a],[2*a,4,4*a],[a*b,a+b,a+b+a],[4*a,2*a,a]][i]
+ const rank=Math.floor(Math.random()*Math.min(3,answer+1)),out=[answer]
+ for(const dir of [-1,1]){
+ let need=dir<0?rank:2-rank
+ for(let v of [...errors,answer+dir*d,answer+dir,answer+dir*2,answer+dir*3,answer+dir*4,answer+dir*5]){
+ if(need&&v>=0&&dir*(v-answer)>0&&!out.includes(v)){out.push(v);need--}
+ }
+ }
+ return out
+}
 function spec14([tag,title,kind,story,...args],j){
  const v=args[j],size=kind==='slice'?8:4
  let target=({dots:v*2,tally:v+5,change:100-v,round:Math.round(v/10)*10,half:[2,3,1][j],eighth:[2,4,6][j],elapsed:2+v/60,week:[5,7,3][j],east:4+v,groups:v*3,balance:v/2,sequence:[8,10,5][j],budget:[32,75,123][j],virahanka:[5,8,13][j],cipher:[4,7,9][j],integer:v-5,decimal:[4,9,12][j],ratio:2*v,profit:v-80,fraction:[7,6,3][j]})[tag]??v
  let width=({dots:v,groups:v,area:v/2,tile:v/3})[tag]||5
  let mask=tag==='parity'?Array.from({length:(v+1)/2},(_,k)=>2*k):tag==='multiples'?[[5,11],[9],[14]][j]:kind==='mirror'?Array.from({length:9},(_,i)=>i).filter(i=>(v>>i%4)&1).map(i=>Math.floor(i/3)*3+2-i%3):null
  let label=tag==='minute'?Math.floor(v)+':'+(v%1*60):tag==='share'?['½','¼','¾'][j]:tag==='integer'?v+' steps':v
- return {tag,title,kind,j,story:tag==='share'?'Split this roti into quarters. Serve '+label+'.':story+' · '+label,target,size,width,mask,v}
+ return {tag,title,kind,j,story:jobs16[festival14.findIndex(m=>m[0]===tag)].replace('$',v).replace('@',label).replace('each of 1 friends','one friend').replace('2x','2 × a lotus'),target,size,width,mask,v}
 }
 function festivalMenu14(s,r,age,u){
  const data=festivalRecord14(s,r)
@@ -189,7 +214,7 @@ function fair14(root,s,r,t,u,mission){
  const [tag,title,kind]=mission,key='kautara.fair.1.'+r.owner,prior=festivalRecord14(s,r)[tag]
  let j=prior?.won?0:prior?.stage||0,help=!!(!prior?.won&&prior?.help),state,mask,notes
  const num=(n)=>String(n).padStart(2,'0')
- function reset(){state=kind==='clock'?12:tag==='east'?4:0;mask=[];notes=[]}
+ function reset(){state=tag==='elapsed'?2:kind==='clock'?12:tag==='east'?4:tag==='week'?1:0;mask=[];notes=[]}
  reset()
  function render(){
  const a=spec14(mission,j),{v,target,width,size}=a
@@ -199,19 +224,19 @@ function fair14(root,s,r,t,u,mission){
  const cells=(n,create)=>Array.from({length:n},(_,i)=>create(i)).join('')
  let board='',tools='',hint='',result='',ok=false
  if(kind==='coin'){
- const value=notes.reduce((x,y)=>x+y,0),min=Math.floor(target/100)+Math.floor(target%100/10)+target%10
+ const value=notes.reduce((x,y)=>x+y,0),bills=tag==='ten'?[1,10]:tag==='place'?[1,10,100]:[1,2,5,10,20,50,100],min=pieces16(target,bills)
  board='<strong>₹'+value+'</strong><div>'+notes.map(x=>'<span class="rupee">'+icon(83)+'₹'+x+'</span>').join('')+'</div>'
- tools=[1,10,100].slice(0,target<100?2:3).map(x=>btn('₹'+x,x)).join('')+btn('Undo','undo')
+ tools=bills.map(x=>btn('₹'+x,x)).join('')+btn('Undo','undo')
  ok=value===target&&notes.length===min
- hint=value===target?'Exchange ten small pieces for one larger piece.':value>target?'You have too much. Undo a piece.':({change:'Count up from the price to 100.',profit:'Keep only what is left after the ₹80 cost.',round:'Look at the ones. Five or more rounds up.'})[tag]||'Start with the biggest piece that fits.'
+ hint=value===target?'The amount is right. Can you swap smaller pieces for a larger one?':value>target?'You have too much. Undo a piece.':({change:'Count up from the price to 100.',profit:'Keep only what is left after the ₹80 cost.',round:'Look at the ones. Five or more rounds up.'})[tag]||'Start with the biggest piece that fits.'
  result='₹'+target+' in '+min+' pieces'
  }else if(kind==='grid'||kind==='mirror'){
- const mirror=kind==='mirror',count=mirror?9:['dots','groups','area','tile'].includes(tag)?target:15
+ const mirror=kind==='mirror',rows16=['dots','groups','area','tile'].includes(tag),count=mirror?9:rows16?target+width:15
  const grid=(locked)=>'<div class="squares" style="--cols:'+(mirror?3:width)+'">'+cells(count,i=>{
  const on=locked?!!(v>>(i%4)&1):mask.includes(i)
  return '<button aria-label="Place '+(i+1)+'" aria-pressed="'+on+'" '+(locked?'disabled':'data-act="cell'+i+'"')+'>'+(on?icon(mirror?82:['dots','groups','area'].includes(tag)?15:18):i+1)+'</button>'}).trim()+'</div>'
  board=mirror?'<div class="reflection">'+grid(true)+grid(false)+'</div>':grid(false)
- ok=a.mask?mask.length===a.mask.length&&a.mask.every(i=>mask.includes(i)):mask.length===target
+ ok=a.mask?mask.length===a.mask.length&&a.mask.every(i=>mask.includes(i)):mask.length===target&&(!rows16||mask.every(i=>Array.from({length:width},(_,j)=>Math.floor(i/width)*width+j).every(v=>mask.includes(v))))
  hint=mirror?'Count from the gold seam on both sides.':tag==='parity'?'Start at 1. Skip every second lamp.':tag==='multiples'?'Each lit number must divide evenly by both numbers.':mask.length>target?'Tap an extra tile to take it away.':'Count each full row, then check the spaces.'
  result=mirror?'Each flower has a twin across the seam.':a.mask?'Lit numbers · '+a.mask.map(i=>i+1).join(', '):mask.length+' tiles in place'
  }else if(kind==='plate'||kind==='slice'){
@@ -226,10 +251,10 @@ function fair14(root,s,r,t,u,mission){
  ok=state%12===target%12;hint='The turquoise hand travels a quarter circle in 15 minutes. The gold hand points to the hour.'
  result=Math.floor(target)+':'+num(target%1*60)
  }else if(kind==='line'){
- const low=tag==='integer'?-5:0
- board='<div class="path14">'+cells(low?11:14,i=>'<button data-act="at'+(i+low)+'" aria-pressed="'+(i+low===state)+'">'+(i+low===state?icon(68):'')+(i+low)+'</button>')+'</div>'
+ const low=tag==='integer'?-5:tag==='week'?1:0
+ board='<div class="path14 '+(tag==='week'?'week16':'')+'">'+cells(low===1?7:low?11:14,i=>'<button data-act="at'+(i+low)+'" aria-pressed="'+(i+low===state)+'">'+(i+low===state?icon(68):'')+(low===1?['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+' '+(i+1):i+low)+'</button>')+'</div>'
  ok=state===target;hint=({integer:'Going down subtracts. Climbing adds.',virahanka:'Each new term is the sum of its two neighbours on the left.',decimal:'One metre contains ten tenths.',sequence:'Look for the same jump between neighbours.',week:'Count Monday as 1, not 0.'})[tag]||'Start from the marked position. Each space counts as one step.'
- result=tag==='decimal'?target+' tenths = '+target/10+' m':'Mark '+target
+ result=tag==='week'?v+' is day '+target:tag==='decimal'?target+' tenths = '+target/10+' m':'Mark '+target
  }else if(kind==='proof'){
  board='<div class="squares" style="--cols:'+Math.max(1,state)+'">'+cells(state*state,i=>'<span>'+icon(82)+'</span>')+'</div><strong>'+state+' × '+state+' = '+state*state+'</strong>'
  tools=controls();ok=state===target;hint='Set the side length. The number of tiles is its square.'
@@ -240,7 +265,7 @@ function fair14(root,s,r,t,u,mission){
  tools=controls()+btn('+2',2);ok=state===target;hint=state>target?'The right side is heavy. Take some away.':tag==='ratio'?'Add two scoops for each batch.':'Two equal groups must match the total.'
  result=target*factor+' ↔ '+factor+' × '+state
  }
- root.innerHTML=link(u,'‹ Ganita')+'<section class="paper fair14"><small>The lantern fair · '+(j+1)+' of 3</small><h1>'+title+'</h1><h2>'+a.story+'</h2><div class="bench">'+board+'</div>'+tools+'<nav>'+btn('Reset','reset')+btn('Check','test')+'</nav><output role="status"></output></section>'
+ root.innerHTML=link(u,'‹ Ganita')+'<section class="paper fair14"><div class="market16"><img src="art/calf-'+j+'.webp" alt="Bindu">'+cells(3,k=>'<img class="'+(k<j?'lit':'dim')+'" alt="" src="art/ka14-ico18.webp">')+'</div><small>The lantern fair · '+(j+1)+' of 3</small><h1>'+title+'</h1><h2>'+a.story+'</h2><div class="bench">'+board+'</div>'+tools+'<nav>'+btn('Reset','reset')+btn('Check','test')+'</nav><output role="status"></output></section>'
  const out=root.querySelector('output')
  for(let b of root.querySelectorAll('[data-act]'))b.onclick=()=>{
  const action=b.dataset.act
@@ -255,7 +280,7 @@ function fair14(root,s,r,t,u,mission){
  const completed=j===2
  data[tag]={concept:tag,stage:completed?0:j+1,won:!!old.won||completed,help,independent:!!old.independent||completed&&!help}
  try{s.setItem(key,JSON.stringify(data))}catch{out.textContent='Storage is full. This result has not saved.';return}
- root.querySelectorAll('button').forEach(el=>el.disabled=true)
+ root.querySelector('.market16 .dim')?.setAttribute('class','lit');root.querySelectorAll('[data-act]').forEach(el=>el.disabled=true)
  out.innerHTML='<p>✦ '+result+'</p>'+(completed?'<p>'+icon(82)+' A new lantern glows for Bindu.</p>'+fairCard15(mission)+link(u,'See my lanterns','gold'):btn('Next challenge','next'))
  const go=out.querySelector('button')
  if(go){go.onclick=()=>{j++;reset();render()};go.focus()}
@@ -274,7 +299,7 @@ function fair14(root,s,r,t,u,mission){
  render()
 }
 
-import {home15,trials15} from './wonder-data15.js'
+import {home15,trials15} from './wonder-data15.js?v=16'
 const esc15=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const day15=()=>{const d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function memory15(s,r,n){
@@ -327,15 +352,15 @@ function bind15(s,r,age){
  let step=0,clean=true
  function challenge(){
  const [job,right,other,reason]=trials15[n].slice(step*4)
- const answers=(n+step)%2?[right,other]:[other,right]
- test.innerHTML='<h3>Another way to use it · '+(step+1)+'/2</h3><p>'+esc15(job)+'</p>'+answers.map(a=>'<button>'+esc15(a)+'</button>').join('')+'<p role="status"></p>'
+ const answers=Math.random()<.5?[right,other]:[other,right]
+ test.innerHTML='<h3>Another way to use it · '+(step+1)+'/'+trials15[n].length/4+'</h3><p>'+esc15(job)+'</p>'+answers.map(a=>'<button>'+esc15(a)+'</button>').join('')+'<p role="status"></p>'
  const out=test.querySelector('[role=status]')
  for(const b of test.querySelectorAll('button'))b.onclick=()=>{
  out.textContent=reason
  if(b.textContent!==right){clean=false;b.disabled=true;return}
  test.querySelectorAll('button').forEach(el=>el.disabled=true)
- if(!step){let more=document.createElement('button');more.textContent='Next experiment';more.onclick=()=>{step++;challenge();test.querySelector('button').focus()};test.append(more);more.focus({preventScroll:true})}
- else{out.textContent+=' ✦ Both explored.';if(clean&&!note15(s,r,n,{transfer:day15()}))out.textContent+=' Practice could not be saved.'}
+ if(!step&&trials15[n].length>4){let more=document.createElement('button');more.textContent='Next experiment';more.onclick=()=>{step++;challenge();test.querySelector('button').focus()};test.append(more);more.focus({preventScroll:true})}
+ else{out.textContent+=trials15[n].length===8?' ✦ Both explored.':' ✦ Explored.';if(!note15(s,r,n,clean?{transfer:day15(),retry16:false}:{retry16:true}))out.textContent+=' Practice could not be saved.'}
  }
  }
  challenge()
@@ -344,7 +369,7 @@ function bind15(s,r,age){
 }
 function recall15(el,x,s,r,age){
  const [question,o,seq]=task15(x.n,age),prior=memory15(s,r,x.n)
- let k=0,clean=true,pick=null
+ let k=0,clean=true,guessed=false,pick=null
  const choices=x.n===8?[0,1,2,3,4]:o.map((_,i)=>i)
  if(x.n%2)choices.reverse()
  function ask(){
@@ -357,13 +382,13 @@ function recall15(el,x,s,r,age){
  confirm.querySelectorAll('button').forEach((b,index)=>b.onclick=()=>{
  if(pick===null)return
  const hit=pick===seq[k]
- if(!hit||index)clean=false
+ if(!hit)clean=false;if(index)guessed=true
  if(!hit){out.textContent='Look at what changed. Try another move.';el.querySelector('.sky').outerHTML=shell(model(x.n,k,pick,seq.length));confirm.hidden=true;pick=null;return}
  pick=null
  if(++k<seq.length){ask();el.querySelector('button').focus({preventScroll:true});return}
  const today=day15(),later=prior.seen&&prior.seen<today
- const saved=note15(s,r,x.n,{seen:prior.seen||today,review:today,revisit:!clean,...(clean&&later?{remembered:today}:{})})
- el.innerHTML='<p role="status">'+esc15(task15(x.n,age)[3])+' '+(clean?'✦ You rebuilt the scene!':'Let’s explore this again another day.')+(saved?'':' Practice could not be saved.')+'</p>'
+ const saved=note15(s,r,x.n,{seen:prior.seen||today,review:today,guessed,revisit:!clean,...(clean&&later?{remembered:today}:{})})
+ el.innerHTML='<p role="status">'+esc15(task15(x.n,age)[3])+' '+(clean?'✦ You rebuilt the scene!'+(guessed?' Thank you for sharing your guess.':''):'Let’s explore this again another day.')+(saved?'':' Practice could not be saved.')+'</p>'
  })
  }
  ask()
@@ -372,7 +397,7 @@ function shelf15(s,r,age,all,w){
  const earned=items.filter(x=>complete(s,r,x)),pages=earned.filter(x=>x.world===w)
  let stages=0
  try{const a=JSON.parse(s.getItem(Lights.key(w,t)));if(a&&Lights.read(w,t))stages=a.round?4:Math.min(4,a.stage+Number(a.solved))}catch{}
- const today=day15(),due=earned.filter(x=>x.age<=age).map(x=>({x,h:memory15(s,r,x.n)})).filter(({x,h})=>h.review!==today&&(x.world===w?h.seen!==today:h.seen&&Date.parse(today)-Date.parse(h.review||h.seen)>=604800000)).sort((a,b)=>Number(!!b.h.revisit)-Number(!!a.h.revisit)||Number(a.x.world===w)-Number(b.x.world===w)||(a.h.review||'').localeCompare(b.h.review||''))
+ const today=day15(),due=earned.filter(x=>x.age<=age).map(x=>({x,h:memory15(s,r,x.n)})).filter(({x,h})=>h.review!==today&&(x.world===w?h.seen!==today:h.seen&&Date.parse(today)-Date.parse(h.review||h.seen)>=604800000)).sort((a,b)=>Number(!!b.h.revisit)-Number(!!a.h.revisit)||Number(!!b.h.guessed)-Number(!!a.h.guessed)||Number(a.x.world===w)-Number(b.x.world===w)||(a.h.review||'').localeCompare(b.h.review||''))
  root.innerHTML='<section id="shelf15">'+link(base,'‹ Explorer’s Atlas')+'<h1>Book of Wonders</h1><nav>'+Lights.ids.map(id=>link(base+'&book='+id,cap(id),id===w?'gold':'')).join('')+'</nav><h2>'+gate15(w)+cap(w)+'</h2>'+link(url(w),'Explore '+cap(w))+(due.length?'<details class="wonder15"><summary>Help Bindu remember · optional</summary><div id="recall15"></div></details>':'')+'<h3>Story · '+stages+' of 4</h3>'+Wonders15.chapters[w].slice(0,stages).map(([name],j)=>Wonders15.card(w,j).replace('Turn over the Wonder Card',name)).join('')+'<h3>Atlas · '+pages.length+' discoveries</h3>'+(pages.map(x=>wonder15(x,age,true)).join('')||'<p>Finish a discovery to paint your first card here.</p>')+(w==='ganita'?fairShelf15(s,r):'')+'</section>'
  if(due.length)recall15($('recall15'),due[0].x,s,r,age)
  bind15(s,r,age)

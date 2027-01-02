@@ -12,6 +12,7 @@ function load(i){
  }catch{return null}
 }
 function save(){
+ if(document.body.dataset.demo)return
  state.hints=Math.min(4,state.hints);if(!locked)try{let k=Lights.key(world,t),v=JSON.stringify(state);localStorage.setItem(k,v);if(localStorage.getItem(k)===v){el('save').textContent=trail[t]+' · Saved in this browser';if(typeof KCloud!=='undefined')KCloud.sync(t,state.solved);return}}catch{}
  el('save').textContent='Session only. Keep this page open. Previous saves have been left alone.'
 }
@@ -128,7 +129,7 @@ function start(i){remember(i);
 function draw(scroll=false){
  clearBoard()
  const j=family?2:state.stage
- el('returnMap').href='index.html?trail='+t+'#worlds'
+ el('returnMap').href=document.body.dataset.demo?'teachers.html':'index.html?trail='+t+'#worlds'
  el('map').textContent=family?'Family challenge · practice only':trail[t]+' · Vigyan   '+ '✦ '.repeat(Math.min(4,j+Number(state.solved)))+'◇ '.repeat(Math.max(0,4-j-Number(state.solved)))
  pause.hidden=false;pause.textContent=family?'Leave challenge':paused?'Switch trails':'Pause here'
  let panel='<div class="mentor">'+priya.replace('class="face"','class="face '+((family?family.done:state.solved)||j===4?'cheer':clue?'think':'')+'"')+'<div><strong>Priya</strong><small>'+(family?'Pass and play':j===4?'Prism light':'The stolen sunrise · '+(j+1)+' of 4')+'</small></div></div>'
@@ -240,9 +241,12 @@ art.onpointermove=e=>{
 }
 art.onpointerup=e=>{if(drag?.id!==e.pointerId)return;const d=drag;drag=null;if(d.moved){e.preventDefault();change(d.op)}}
 art.onpointercancel=()=>{if(drag){drag=null;draw()}}
+if(document.body.dataset.demo){
+ t=0;locked=true;state={...fresh(),stage:+document.body.dataset.demo-1};draw();el('save').textContent='Classroom · Nothing saved'
+}else{
 enter()
 const selected=new URLSearchParams(location.search).get('trail')
-if(selected==='0'||selected==='1')start(+selected)
+if(selected==='0'||selected==='1')start(+selected)}
 window.addEventListener('kautara-restored',e=>{if(e.detail===t&&!family){let next=load(t);if(next){state=next;locked=false;clue='';draw()}}})
 
 function bookLink(j){return '<a style="display:block;color:#ffe2a0;padding:12px 4px;font-size:16px" href="atlas.html?trail='+t+'&amp;world='+world+(j<4?'&amp;scene='+j:'')+'">✦ '+(j<4?'Optional discovery':'Explore the Atlas')+' →</a>'}

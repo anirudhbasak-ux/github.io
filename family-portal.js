@@ -516,8 +516,18 @@ export function mount(win, doc, client, storage) {
           const raw=storage.getItem('kautara.wonder15.linked-'+g.id+'.'+i)
           if(raw)try{const value=JSON.parse(raw);if(value?.seen)history.push(value)}catch{}
         }
-        if(history.length)fair='<p>Book of Wonders · all time on this browser · '+history.length+' explored · '+history.filter(x=>x.independent).length+' solved without help · '+history.filter(x=>x.remembered&&!x.revisit).length+' recalled on a later day · '+history.filter(x=>x.transfer).length+' follow-up pairs solved without corrections · '+history.filter(x=>x.revisit).length+' worth another look.</p>'
+        if(history.length)fair='<p>Book of Wonders · all time on this browser · '+history.length+' explored · '+history.filter(x=>x.independent).length+' solved without help · '+history.filter(x=>x.remembered&&!x.revisit).length+' recalled on a later day · '+history.filter(x=>x.transfer).length+' follow-ups solved without corrections · '+history.filter(x=>x.revisit||x.retry16).length+' worth another look.</p>'
+        const skills16=["Count the lamps", "Make ten", "Share the coins", "Missing petals", "Equal rows", "Double the treasure", "Grow a pattern", "Half the necklace", "Reverse the trade", "A quarter of the hoard", "The perimeter walk", "Build a square"]
+        for(let band=0;band<3;band++){
+          const sets=JSON.parse(storage.getItem('kautara.ganita.practice.v1.linked-'+g.id+'.'+band)||'{}')||{}
+          const attempted=skills16.filter((name,i)=>sets[i]?.rounds>0)
+          const review=skills16.filter((name,i)=>sets[i]?.clean===false)
+          if(attempted.length)fair+='<p>Workshop · ages '+['5–7','8–10','11–14'][band]+' · on this browser · skills tried: '+attempted.join(', ')+'. '+(review.length?'Practise again: '+review.join(', ')+'.':'')+'</p>'
+        }
         const rows=Object.values(JSON.parse(storage.getItem('kautara.fair.1.linked-'+g.id)||'{}')).filter(r=>r?.won)
+        const titles16={"count": "Lamps by the ghat", "ten": "A string of ten", "share": "Roti for two", "dots": "Petals for Bindu", "length": "Measure the sari", "hour": "Temple clock", "tally": "Bundles at the market", "quarter": "Four friends", "mirror": "A door of flowers", "trade": "The sweet seller", "place": "Aryabhata\u2019s counting room", "change": "The kite stall", "round": "The brass bazaar", "half": "The travelling kitchen", "eighth": "A feast for eight", "symmetry": "Surajkund foldout", "minute": "Meet at the stepwell", "elapsed": "The Jaipur train", "week": "Festival fortnight", "east": "The eastern gate", "groups": "Rows of jasmine", "area": "The courtyard tiles", "balance": "The spice scales", "sequence": "Steps of the baoli", "budget": "A garland and a kite", "virahanka": "Virah\u0101\u1e45ka\u2019s staircase", "parity": "Odd lanterns", "cipher": "One symbol, one digit", "multiples": "Idli and vada", "integer": "Below the stepwell", "decimal": "The silk merchant", "tile": "Stone mosaics", "ratio": "Two scoops of saffron", "square": "Baudh\u0101yana\u2019s courtyard", "profit": "Keeping the accounts", "fraction": "The last roti"}
+        const retry16=rows.filter(x=>x.help&&Object.hasOwn(titles16,x.concept)).map(x=>titles16[x.concept])
+        if(retry16.length)fair+='<p>Lantern Fair · try together on this browser: '+retry16.join(', ')+'.</p>'
         if(rows.length)fair+='<p>Ganita · Lantern Fair on this browser · '+rows.length+' missions completed, '+rows.filter(r=>r.independent).length+' without a correction.</p>'
       }
     }catch{}

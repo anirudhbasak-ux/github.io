@@ -28,6 +28,7 @@ function load(i){
  }catch{return null}
 }
 function save(){
+ if(document.body.dataset.demo)return
  state.hints=Math.min(4,state.hints);
  if(!locked)try{let k=Lights.key(world,t),v=JSON.stringify(state);localStorage.setItem(k,v);if(localStorage.getItem(k)===v){el('save').textContent=trail[t]+' · Saved in this browser';if(typeof KCloud!=='undefined')KCloud.sync(t,state.solved);return}}catch{}
  el('save').textContent='Session only. Keep this page open. Previous saves have been left alone.'
@@ -229,11 +230,11 @@ function puzzle(op=''){
  }else{
  const parts=['Gate','Well','Wall'],years=['1420','1530','1640'],fake=r
  q=x<3?'Build from earliest to latest. Anant found three dated plans.':'Which sign disagrees with the plans?'
- hint='Plans · Gate 1420, Well 1530, Wall 1640.';status=''
+ hint='Open each drawing. When does each building first appear?';status=''
  if(hit){if(x<3){if(i===x)m.push(i);else wrong('Check the earliest unused plan.')}else if(i===fake)done=true;else wrong('That date agrees. Check the century.')}
  q=m.length<3?'Anant suspects a false sign. Build the fort from the oldest plan first.':'Which sign disagrees with the plans?'
  status=m.length<3?'Plans placed · '+m.length+' of 3':'One sign changed! '+hint
- if(m.length===3&&!done&&!s.solved)tools+='<small>Compare each date with the signs above.</small>'
+ if(m.length===3&&!done&&!s.solved)tools+=years.map((date,k)=>'<details class="plan16"><summary>Drawing · '+date+'</summary>'+parts.slice(0,k+1).map((part,l)=>'<span><svg aria-hidden="true" width="62" height="62" viewBox="-90 -90 180 180">'+gem(20+l,149)+'</svg>'+part+'</span>').join('')+'</details>').join('')
  ;[1,2,0].forEach((k,l)=>{let v=parts[k]+' '+(m.length>=3&&k===fake?+years[k]+100:years[k]);tool(k,v);object(108+l*192,148,(m.includes(k)?shine(gem(20+k,149)):'<g opacity=".66">'+gem(20+k,140)+'</g>')+ink(parts[k],89)+ink(v.split(' ')[1],140),k,v)})
  why='The '+parts[fake].toLowerCase()+' sign was a century late. This fort is fictional. Compare a claim with earlier evidence.'
  }
@@ -343,7 +344,7 @@ function draw(a){
  const s=state,j=s.stage
  pause.hidden=false;pause.textContent=paused?'Switch trails':'Pause here'
  el('map').textContent=trail[t]+' · '+label+'   '+'✦ '.repeat(Math.min(4,j+Number(s.solved)))+'◇ '.repeat(Math.max(0,4-j-Number(s.solved)))
- el('returnMap').href='index.html?trail='+t+'#worlds'
+ el('returnMap').href=document.body.dataset.demo?'teachers.html':'index.html?trail='+t+'#worlds'
  backdrop(Math.min(3,j))
  let panel='<div class="mentor">'+portrait+'<strong>'+guide+'</strong></div>'
  if(paused)panel+='<h1>Rest here</h1>'+button('resume','Keep playing','class="go"')
@@ -423,9 +424,12 @@ art.onclick=play.onclick=e=>{
  if(op==='next'||op==='again')art.scrollIntoView({block:'nearest'})
  if(e.detail===0)(art.querySelector('[data-op="'+op+'"]')||play.querySelector('[data-op="'+op+'"]')||play.querySelector('button'))?.focus({preventScroll:true})
 }
+if(document.body.dataset.demo){
+ t=0;locked=true;state={...blank(),stage:+document.body.dataset.demo-1};draw();el('save').textContent='Classroom · Nothing saved'
+}else{
 enter()
 const selected=new URLSearchParams(location.search).get('trail')
-if(selected==='0'||selected==='1')start(+selected)
+if(selected==='0'||selected==='1')start(+selected)}
 window.addEventListener('kautara-restored',e=>{if(e.detail===t&&t!=null&&restore(t)){stop();state=restore(t);draw()}})
 // Pointer gestures use exactly the same actions as the labelled controls.
 let gesture=null
