@@ -1,4 +1,4 @@
-import {keepsake} from './places.js'
+import {keepsake} from './places.js?v=2'
 import {syncAtlas,legacy,union} from './atlas-store.js?v=atlas17'
 import {items as atlasItems} from './atlas-data.js?v=discovery21'
 import * as Stars from './star-calendar.js?v=85de247118';

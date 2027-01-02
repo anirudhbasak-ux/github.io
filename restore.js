@@ -1,7 +1,9 @@
+import {connect,gardenKey,read,designs} from './season-sync.js'
+let push=()=>{},refresh=()=>{}
 import {items} from './atlas-data.js?v=discovery21'
 import {reader,complete,syncAtlas} from './atlas-store.js?v=atlas17'
 import {createClient} from './sutra-parent-client-96650930e03a.js'
-import {places,phase,tally,scene,stages} from './places.js'
+import {places,phase,tally,scene,stages} from './places.js?v=2'
 const $=id=>document.getElementById(id),root=$('places'),q=new URLSearchParams(location.search),t=+(q.get('trail')==='1'),s=localStorage
 const home='restore.html?trail='+t,atlas='atlas.html?trail='+t,worlds=[...new Set(places.map(p=>p.world))]
 $('back').href='kingdom.html?trail='+t
@@ -25,8 +27,15 @@ function draw(){
  }
  const n=tally(p,won),k=phase(p,n),next=p.ids.findIndex((_,i)=>phase(p,i+1)>k)+1
  const list=p.ids.map(id=>items.find(x=>x.n===id)).sort((a,b)=>Number(won.has(a.n))-Number(won.has(b.n)))
- root.innerHTML='<a href="'+home+'&world='+world+'">‹ '+cap(world)+'</a><h1>'+p.name+'</h1><p>'+p.clue+'</p><div class="hero">'+scene(p,n)+'</div><strong>'+stages[k]+' · '+n+' / '+p.ids.length+'</strong><p>'+(next?(next-n)+' more to reach “'+stages[k+1]+'”':'You brought this place back to life!')+'</p><nav>'+list.map(x=>x.age<=age?'<a href="'+atlas+'&world='+world+'&play='+x.n+'">'+(won.has(x.n)?'✓ ':'')+x.title+'</a>':'<span>'+x.title+' · '+x.age+'+</span>').join('')+'</nav><a href="'+atlas+'">'+(age?'Change':'Choose')+' challenge age</a>'+nav
+ root.innerHTML='<a href="'+home+'&world='+world+'">‹ '+cap(world)+'</a><h1>'+p.name+'</h1><p>'+p.clue+'</p><div class="hero">'+scene(p,n)+'</div><strong>'+stages[k]+' · '+n+' / '+p.ids.length+'</strong><p>'+(next?(next-n)+' more to reach “'+stages[k+1]+'”':'You brought this place back to life!')+'</p><nav id="stages">'+stages.slice(0,k+1).map((label,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===k)+'">'+label+'</button>').join('')+'</nav><nav>'+list.map(x=>x.age<=age?'<a href="'+atlas+'&world='+world+'&play='+x.n+'">'+(won.has(x.n)?'✓ ':'')+x.title+'</a>':'<span>'+x.title+' · '+x.age+'+</span>').join('')+'</nav><a href="'+atlas+'">'+(age?'Change':'Choose')+' challenge age</a>'+nav
 }
+root.addEventListener('click',e=>{
+ const b=e.target.closest('[data-step]')
+ if(!b||!p)return
+ const i=+b.dataset.step
+ root.querySelector('.hero').innerHTML=scene(p,Array.from({length:p.ids.length+1},(_,n)=>n).find(n=>phase(p,n)===i))
+ root.querySelectorAll('[data-step]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))
+})
 const seasons=[
  ['Harvest morning',20,['leaf','mango','laddoo'],['Lay out a green plate from a tree.','Add the fruit with a stone inside.','Finish with a round sweet.'],'A banana leaf can be both a plate and a wrapper.'],
  ['Spring visitors',7,['flower1','butterfly','sunbird'],['Open a flower.','Invite a visitor with six legs.','Now invite a visitor with a beak.'],'Pollen can travel on both feathers and tiny legs.'],
@@ -45,20 +54,44 @@ function year(){
  let n=Math.min(parts.length,Math.max(0,parseInt(s.getItem(key))||0))
  function show(){
  const a={...places[id],name:title,ids:parts,parts}
- root.innerHTML='<small>'+(j===current?'THIS SEASON':'SEASON STORIES')+'</small><h1>'+title+'</h1><div class="hero">'+scene(a,n)+'</div><p role="status" id="hint">'+(hints[n]||fact)+'</p><nav id="tokens"></nav><p>Season stories stay on this device. Visit any time.</p><nav>'+seasons.map(([v],idx)=>'<a class="'+(j===idx?'chosen':'')+'" href="'+home+'&season='+idx+'">'+v+'</a>').join('')+'</nav>'+nav
+ root.innerHTML='<small>'+(j===current?'THIS SEASON':'SEASON STORIES')+'</small><h1>'+title+'</h1><div class="hero">'+scene(a,n)+'</div><p role="status" id="hint">'+(hints[n]||fact)+'</p><nav id="tokens"></nav><p>Season stories are always open.</p><nav>'+seasons.map(([v],idx)=>'<a class="'+(j===idx?'chosen':'')+'" href="'+home+'&season='+idx+'">'+v+'</a>').join('')+'</nav>'+nav
  tokens(parts.slice(n).reverse(),x=>{
  if(x!==parts[n]){$('hint').textContent=names[x]+' comes later. '+hints[n];return}
- s.setItem(key,String(++n));show()
+ n=Math.max(n+1,Number(s.getItem(key))||0);s.setItem(key,String(n));show();push()
  })
  }
+ refresh=()=>{const latest=Number(s.getItem(key));if(latest>n){n=latest;show()}}
  show()
 }
 function pair(){
- const key='kautara.shared.garden.1',options=['flower1','butterfly','sparrow','grass']
- let last=(s.getItem(key)||'').split(',').filter(x=>options.includes(x)).slice(0,4),first=[],second=[]
+ const key=gardenKey(who.owner),options=designs
+ const prior=s.getItem('kautara.shared.garden.1')||''
+ let last=(s.getItem(key)||(!who.link&&prior)||'').split(',').filter(x=>options.includes(x)).slice(0,4),first=[],second=[]
+ let viewing=true
+ const picture=g=>[options[g>>2],options[g%4],options[g%4],options[g>>2]]
  function show(mode){
+ viewing=mode===0||mode===4
+ const book=read(s,who.owner).gardens
+ if(!mode&&book.length&&!s.getItem(key))last=picture(book.at(-1))
  const parts=mode===0||mode===4?last:mode===1?first:second
- root.innerHTML='<h1>Mirror garden</h1><div class="hero">'+scene({...places[23],ids:options,parts},parts.length)+'</div><p role="status" id="hint">'+['Take turns on one screen. Your shared picture stays here. Neither trail earns points.','Sun, pick two different visitors or plants. Remember the order together.','Pass to Moon. Can you remember what came last?','Moon, choose the same two in reverse order.', 'You grew a mirror garden together! Swap roles for another turn.'][mode]+'</p><nav id="tokens"></nav>'+nav
+ root.innerHTML='<h1>Mirror garden</h1><div class="hero">'+scene({...places[23],ids:options,parts},parts.length)+'</div><p role="status" id="hint">'+['Take turns on one screen. Finished designs can travel with linked trails. Neither trail earns points.','Sun, pick two different visitors or plants. Remember the order together.','Pass to Moon. Can you remember what came last?','Moon, choose the same two in reverse order.', 'You grew a mirror garden together! Swap roles for another turn.'][mode]+'</p><nav id="tokens"></nav>'+nav
+ const legacy=Array.from({length:16},(_,g)=>g).find(g=>(g>>2)!==g%4&&picture(g).join(',')===prior)
+ if(viewing&&legacy!==undefined&&!book.includes(legacy)){
+ const add=document.createElement('button')
+ add.textContent='Add this device’s earlier garden · '+picture(legacy).slice(0,2).map(a=>names[a]).join(' + ')
+ add.onclick=()=>{s.setItem(key+'.'+legacy,'1');last=picture(legacy);s.setItem(key,prior);show(0);push()}
+ root.append(add)
+ }
+ if(viewing&&book.length){
+ const shelf=document.createElement('nav')
+ for(const g of book){
+ const btn=document.createElement('button')
+ btn.textContent=picture(g).slice(0,2).map(a=>names[a]).join(' · ')
+ btn.onclick=()=>{last=picture(g);s.setItem(key,last.join(','));show(0)}
+ shelf.append(btn)
+ }
+ root.append(shelf)
+ }
  if(mode===0||mode===2||mode===4){
  $('tokens').innerHTML='<button class="primary">'+(mode===2?'Moon is ready':mode===4?'Grow another':'Start together')+'</button>'
  $('tokens').onclick=()=>{if(mode!==2){first=[];second=[]}show(mode===2?3:1)}
@@ -66,15 +99,19 @@ function pair(){
  if(mode===1){first.push(x);show(first.length===2?2:1);return}
  if(x!==first[1-second.length]){$('hint').textContent='Think back. Sun chose '+first.map(v=>names[v]).join(' then ')+'. Pick the '+(second.length?'first':'last')+' one.';return}
  second.push(x)
- if(second.length===2){last=first.concat(second);s.setItem(key,last.join(','));show(4)}else show(3)
+ if(second.length===2){last=first.concat(second);s.setItem(key,last.join(','));s.setItem(key+'.'+(options.indexOf(first[0])*4+options.indexOf(first[1])),'1');show(4);push()}else show(3)
  })
  }
+ refresh=()=>{if(viewing)show(0)}
  show(0)
 }
 async function start(){
  if(!who)return
- if(q.has('pair'))return pair()
- if(q.has('season'))return year()
+ const story=q.has('pair')||q.has('season')
+ if(story)q.has('pair')?pair():year()
+ push=connect(s,t,who.owner,msg=>{$('syncStatus').textContent=msg},()=>refresh())
+ push()
+ if(story)return
  draw()
  if(!who.link)return
  const api='https://sutra-accounts.anirudh-abf.workers.dev',slot='sutra.parent.session.v1.'+api,token=sessionStorage.getItem(slot)
@@ -86,6 +123,6 @@ async function start(){
  await syncAtlas(client,s,family,l,t,alive,items)
  if(alive()){who=reader(s,t);draw()}
 }
-window.addEventListener('storage',e=>{if(!e.key||e.key==='sutra.stars.v1.'+t)location.reload();else if(e.key.startsWith('kautara.atlas.')&&!q.has('season')&&!q.has('pair'))draw()})
+window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith('sutra.stars.v1.'))location.reload();else if(e.key.startsWith('kautara.mirror.')||e.key.startsWith('kautara.season.'))refresh();else if(e.key.startsWith('kautara.atlas.')&&!q.has('season')&&!q.has('pair'))draw()})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 start().catch(()=>{$('syncStatus').textContent='Check storage and your connection in For parents.'})

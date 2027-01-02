@@ -1,4 +1,4 @@
-import {homeOf,phase,stages} from './places.js'
+import {homeOf,phase,stages} from './places.js?v=2'
 import {items,hooks} from './atlas-data.js?v=discovery21'
 import {reader,complete,record} from './atlas-store.js?v=atlas17'
 import {play,task15,model,shell,picture15} from './atlas-studio.js?v=wonder15'

@@ -37,3 +37,13 @@
 @media(min-width:740px){.journey .grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce),print{.painting .arrival{animation:none}}
 @media print{.souvenir{break-before:page;print-color-adjust:exact}.folioGrid{grid-template-columns:repeat(3,1fr)}.souvenir .painting{max-width:115px}}
+.painting.bespoke{aspect-ratio:1;border-radius:42% 42% 14px 14px}
+.painting.bespoke .land{filter:none}
+.journey .hero:has(.bespoke){max-width:290px}
+.journey button[aria-pressed=true]{background:#ffe3a9;color:#131f40}
+@media(prefers-reduced-motion:no-preference){
+.journey .bespoke .land{animation:revealLand .8s ease-out}
+.journey .bespoke.step4:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#ffedbc38 50%,transparent 62%);animation:gleam 8s ease-in-out infinite;pointer-events:none}
+@keyframes revealLand{from{opacity:.5;transform:scale(1.035)}}
+@keyframes gleam{0%,65%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+}
