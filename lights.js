@@ -37,3 +37,82 @@ function warm(file){
 }
 return {end,warm}
 })()
+
+const Wonders15=(()=>{
+const chapters={
+itihas:[
+['Below the sand','The deepest find came first because these layers stayed in order. A flood could mix them.','Stack three drawings. Which went down first?'],
+['The coin witness','A stamped design is visible evidence. The price of lunch would need a different source.','Look at a coin with someone. What can it tell you?'],
+['Steps into water','A stepwell is a well you can walk into. Our imaginary well needs nine steps in May and two in August.','Draw stairs. Cover the lower steps with blue paper. Where would you stand now?'],
+['The impossible sign','Anant’s fort is fictional. You caught a sign dated a century later than the plan.','Change one detail in a drawing. Can someone spot it using the original?']],
+ganita:[
+['The leaping star','Equal jumps add the same number each time.','Start at 2 and hop by 3 on paper. Where do four hops end?'],
+['The counting wheel','Equal groups let you count several stars in one go.','Draw three rows of four. Turn the page. Has the total changed?'],
+['The mirror bank','A reflected stone sits just as far from the mirror line as its twin.','Fold a page. Match a dot on the other side of the fold.'],
+['A bridge for Bindu','Each arch carries one equal group. Multiply the number of arches by the group size.','Can twelve lamps make two different rectangular arrays?']],
+vigyan:[
+['The prism','A prism spreads white light into colours that were already there.','Draw the colours you remember in order.'],
+['A turning mirror','Turning the mirror changed the direction of the beam.','Draw a light path that turns a corner.'],
+['Follow the spark','The second mirror can only help if the first beam reaches it.','Trace a path around a book with two bends.'],
+['The peacock’s shadow','Moving closer to the point light made the shadow on the screen larger.','Predict what happens when a puppet moves nearer the screen instead.']],
+prakriti:[
+['A sleeping stream','Water reached the roots when you joined the channel.','Draw a winding route from a cloud to a root.'],
+['The moon nursery','A caterpillar and a butterfly can be the very same animal at different stages.','Sketch what happens between egg and wings.'],
+['The pollen courier','Moving pollen between compatible flowers can help seeds form.','Watch a flower from a distance. Who visits?'],
+['A living pool','Food connects plants to the animals that eat them and the animals that hunt them.','Draw a chain starting with grass.']],
+parampara:[
+['Answer the drums','The order of beats gives a rhythm its shape.','Tap a pattern on your knee for someone to copy.'],
+['A missing petal','Turning the design helped you find a repeating shape.','Draw a flower that looks the same after half a turn.'],
+['Untangle the dance','To undo a sequence, start with the last move.','Draw three arrows. Trace the route backwards.'],
+['A river of your own','You can make a pattern your own by changing where a beat lands.','Make two patterns with the same number of taps.']],
+ghar:[
+['The hidden key','A family object can give us a clue about a life we never saw.','Ask about an object someone has kept.'],
+['The torn page','Joining pieces can reveal a whole scene. A picture still leaves questions.','Draw a picnic. What happened just before it?'],
+['A smudged recipe','A missing step in a recipe might still be in someone’s memory.','Ask what a family cook learned by watching.'],
+['A story to keep','A question beginning with “how” can invite a whole story.','Ask someone how they played as a child.']]}
+function card(w,j){
+ const [name,idea,tryIt]=chapters[w][j]
+ return '<details class="wonder15"><summary>✦ Turn over the Wonder Card</summary><h3>'+name+'</h3><p>'+idea+'</p><strong>Try it together</strong><p>'+tryIt+'</p></details>'
+}
+const riddles={
+itihas:['Which layer came first here?|Deepest|Top|The soil stayed in order.','Can a drawing on a coin show the price of a mango?|No|Yes|A price needs another source.','Which could mix up layers?|A flood|Looking at them|Water can carry soil away.'],
+ganita:['Start at 1. Jump 2 twice.|5|4|Count 1, 3, 5.','Which keeps the jump size equal?|2, 4, 6|2, 4, 7|Each jump adds two.','Three pairs of stars make…|6|5|Two, four, six.'],
+vigyan:['What spread the sunlight into colours?|Prism|Screen|The prism separated colours.','What changed the beam’s direction in the hall?|Turning the mirror|Moving Bindu|The beam bounced from the mirror.','Where were the colours before the prism?|In the sunlight|Painted on the wall|White light contains many colours.'],
+prakriti:['What needed water?|Roots|Stones|Roots take in water.','What hatched from the butterfly egg?|Caterpillar|Adult butterfly|The caterpillar grows before changing form.','Which came first?|Egg|Wings|The wings appear later.'],
+parampara:['How do you echo a pattern?|Keep its order|Reverse every beat|An echo follows the original.','What helped reveal the missing petal?|A repeated shape|Its smell|A repeated shape leaves a recognisable gap.','Which repeats A B?|A B A B|A B B A|Each pair begins again with A.'],
+ghar:['What was hidden near the flowers?|A key|A recipe|The key opened the chest.','How can two scraps fit?|Match their edges|Count the letters|Torn edges can fit together.','Can a picture tell us every detail?|No|Yes|Someone may remember what the picture leaves out.']}
+function pause15(w){
+ return '<details class="wonder15"><summary>Three questions for Bindu · optional</summary><div data-round15="'+w+'"><button data-start15>Try together</button></div></details>'
+}
+if(typeof document!=="undefined")document.addEventListener('click',e=>{
+ const box=e.target.closest?.('[data-round15]')
+ if(!box||!e.target.closest('[data-start15]'))return
+ let queue=[0,1,2],stars=0
+ function ask(){
+ const i=queue.shift()
+ if(i===undefined){box.innerHTML='<p role="status">You helped Bindu remember. '+stars+' lamps lit. </p>';return}
+ const [job,yes,no,why]=riddles[box.dataset.round15][i].split('|')
+ const answers=(i+box.dataset.round15.length)%2?[no,yes]:[yes,no]
+ box.innerHTML='<p>'+job+'</p>'+answers.map(v=>'<button>'+v+'</button>').join(' ')+'<div hidden><p>How sure are you?</p><button>I’m sure</button> <button>My best guess</button></div>'
+ const feel=box.lastElementChild
+ let selected
+ box.querySelectorAll(':scope > button').forEach(b=>b.onclick=()=>{
+ selected=b.textContent;feel.hidden=false
+ box.querySelectorAll(':scope > button').forEach(c=>c.setAttribute('aria-pressed',String(c===b)))
+ })
+ feel.querySelectorAll('button').forEach((b,index)=>b.onclick=()=>{
+ const ok=selected===yes
+ if(ok)stars++
+ else if(i<3&&!box.dataset['tried'+i]){queue.push(i);box.dataset['tried'+i]='1'}
+ box.innerHTML='<p role="status">'+(ok?'✦ '+(index?'Good guess! ':'You remembered! '):'Look again. ')+why+'</p><button>'+(queue.length?'Next clue':'Finish')+'</button>'
+ const next=box.querySelector('button');next.onclick=ask;next.focus({preventScroll:true})
+ })
+ }
+ ask()
+})
+
+function reward(w,j,t){
+ return card(w,j)+(j===1?pause15(w):"")+'<a class="shelf15" href="atlas.html?trail='+t+'&amp;book='+w+'">Book of Wonders ↗</a>'
+}
+return {chapters,card,reward}
+})()

@@ -511,8 +511,14 @@ export function mount(win, doc, client, storage) {
     try{
       const trail=Stars.slotFor(storage,parent,child),g=trail===undefined?null:Stars.grant(storage,trail)
       if(g?.active&&g.family===parent.id&&g.learner===child.id){
+        const history=[]
+        for(let i=1;i<=211;i++){
+          const raw=storage.getItem('kautara.wonder15.linked-'+g.id+'.'+i)
+          if(raw)try{const value=JSON.parse(raw);if(value?.seen)history.push(value)}catch{}
+        }
+        if(history.length)fair='<p>Book of Wonders · all time on this browser · '+history.length+' explored · '+history.filter(x=>x.independent).length+' solved without help · '+history.filter(x=>x.remembered&&!x.revisit).length+' recalled on a later day · '+history.filter(x=>x.transfer).length+' follow-up pairs solved without corrections · '+history.filter(x=>x.revisit).length+' worth another look.</p>'
         const rows=Object.values(JSON.parse(storage.getItem('kautara.fair.1.linked-'+g.id)||'{}')).filter(r=>r?.won)
-        if(rows.length)fair='<p>Ganita · Lantern Fair on this browser · '+rows.length+' missions completed, '+rows.filter(r=>r.independent).length+' without a correction.</p>'
+        if(rows.length)fair+='<p>Ganita · Lantern Fair on this browser · '+rows.length+' missions completed, '+rows.filter(r=>r.independent).length+' without a correction.</p>'
       }
     }catch{}
     const which=monthly?'month':'week'

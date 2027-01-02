@@ -1,6 +1,6 @@
 import {items,hooks} from './atlas-data.js?v=discovery21'
 import {reader,complete,record} from './atlas-store.js?v=atlas17'
-import {play} from './atlas-studio.js?v=discovery21'
+import {play,task15,model,shell,picture15} from './atlas-studio.js?v=wonder15'
 const $=id=>document.getElementById(id),root=$('atlas'),q=new URLSearchParams(location.search),t=['0','1'].includes(q.get('trail'))?+q.get('trail'):-1
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),link=(to,text,c='')=>'<a class="'+c+'" href="'+to+'">'+text+'</a>'
 const base='atlas.html?trail='+t,world=q.get('world'),url=w=>base+'&world='+w,back=w=>link(w+'.html?trail='+t,'‹ Back to Bindu')
@@ -16,8 +16,9 @@ function show(){
  const groups=[...new Set(all.filter(x=>!x.side).map(x=>x.group))],trail=g=>all.filter(x=>x.group===g),finished=g=>trail(g).every(done)
  const gate=w=>'<span class="gate '+w+'"></span>',heading='<small>'+['Sun','Moon'][t]+' ✦ '+all.filter(done).length+' of '+all.length+' discoveries · '+groups.filter(finished).length+' of '+groups.length+' pages</small>'
  $('progress').innerText=r.link?'Atlas practice is saved separately from finished lessons.':'Saved on this browser for '+['Sun','Moon'][t]+'.'
+ if(Lights.ids.includes(q.get('book'))){shelf15(s,r,age,all,q.get('book'));return}
  if(!Lights.ids.includes(world)){
- root.innerHTML=heading+'<h1>Explorer’s Atlas</h1><p>Atlas discoveries are separate from library lessons. Solve a mystery to paint a page in your book.</p><div class="grid">'+Lights.ids.map(w=>{
+ root.innerHTML=heading+'<h1>Explorer’s Atlas</h1>'+link(base+'&book=itihas','✦ Book of Wonders')+'<p>Atlas discoveries are separate from library lessons. Solve a mystery to paint a page in your book.</p><div class="grid">'+Lights.ids.map(w=>{
  const gs=groups.filter(g=>trail(g)[0].world===w)
  return link(url(w),gate(w)+cap(w)+'<small>'+(gs.length?gs.filter(finished).length+' / '+gs.length+' pages':'Side quests')+'</small>')}).join('')+'</div>'+choices+'<p><small>Choose a different age to explore other puzzles. Your discoveries stay saved.</small></p>';bind();return
  }
@@ -36,11 +37,14 @@ function show(){
  try{
  const save=()=>record(s,t,r.owner,x,stats)
  save()
+ const prev=memory15(s,r,x.n)
+ note15(s,r,x.n,{seen:prev.seen||day15(),independent:!!prev.independent||(!stats.misses&&!stats.helped)})
+ queueMicrotask(()=>queueMicrotask(()=>bind15(s,r,age)))
  if(r.link)$('syncStatus').textContent='Saved here · checking Atlas sync…';window.KCloud?.sync(t,false)
  }catch{$('hint').textContent='Could not save. Check storage and the selected trail before trying again.';return false}
  const linkId=x.subject==='ganita'?x.id.slice(7):x.id
  const library='library.html?atlasTrail='+t+'&atlasWorld='+w+'#'+x.subject+'/try-'+band+'/'+linkId
- return '<h2>✦ '+(!side&&!next?'Atlas page earned':'Discovery saved')+'</h2><p>'+text+'</p>'+(side?'<p>Look for the new seal beside Bindu’s discovery link.</p>':'')+'<nav>'+(side?link(w+'.html?trail='+t,'Return to Bindu','gold'):next?link(u+'&play='+next.n,'Next · '+title(next),'gold'):link(u+'&page='+x.n,'See my page','gold'))+'</nav>'+(w==='ganita'?link(u+'&practice=1','Practise with Aryabhata'):'')+link(library,'Try the separate library lesson ↗')
+ return '<h2>✦ '+(!side&&!next?'Atlas page earned':'Discovery saved')+'</h2><p>'+text+'</p>'+wonder15(x,age)+link(base+'&book='+w,'Book of Wonders')+(side?'<p>Look for the new seal beside Bindu’s discovery link.</p>':'')+'<nav>'+(side?link(w+'.html?trail='+t,'Return to Bindu','gold'):next?link(u+'&play='+next.n,'Next · '+title(next),'gold'):link(u+'&page='+x.n,'See my page','gold'))+'</nav>'+(w==='ganita'?link(u+'&practice=1','Practise with Aryabhata'):'')+link(library,'Try the separate library lesson ↗')
  }
  document.body.dataset.world=w
  const seen=done(x)
@@ -53,7 +57,7 @@ function show(){
  const constellation='<svg class="skyline" viewBox="0 0 540 150" role="img" aria-label="'+seq.filter(done).length+' of '+seq.length+' stars lit"><polyline points="'+coords.join(' ')+'" fill="none" stroke="#aa915e" stroke-width="2"/>'+coords.map(([a,b],i)=>'<g transform="translate('+a+' '+b+')"><path d="M0 -23 Q3 -3 20 0 Q3 3 0 23 Q-3 3 -20 0 Q-3 -3 0 -23" fill="'+(done(seq[i])?'#ffe594':'#1a2c51')+'" stroke="#f6cb81"/></g>').join('')+'</svg>'
  root.innerHTML=heading+'<div class="paper">'+constellation+'<h1>'+group+'</h1><p>'+hooks[group]+'</p>'+(next?link(u+'&play='+next.n,'Continue · '+title(next),'gold'):'<h2>✦ Page complete</h2><p>Show someone your favourite discovery. What changed when you tried again?</p>')+seq.map(row).join('')+'</div>'+link(u,'‹ '+cap(w))+foot;return
  }
- root.innerHTML=heading+'<h1>'+cap(w)+'</h1>'+link(base,'‹ Explorer’s Atlas')+(w==='ganita'?festivalMenu14(s,r,age,u)+practiceLink(s,r,age,u):'')+'<div class="paper"><h2>Side quests</h2>'+quests.map((x,i)=>x?link(u+'&scene='+i,'<em>'+(done(x)?'✓':'→')+'</em>'+title(x)+'<small>'+sides[i].group+'</small>','line'):'<small>'+sides[i].group+' · from age '+sides[i].age+'</small>').join('')+'</div>'+(groupsHere.length?'<h2>Choose a mystery</h2>'+groupsHere.map(g=>link(u+'&page='+trail(g)[0].n,'<em>'+trail(g).filter(done).length+' / '+trail(g).length+'</em>'+g,'line')).join(''):'<p>More mysteries open as you grow.</p>')+foot
+ root.innerHTML=heading+'<h1>'+cap(w)+'</h1>'+link(base,'‹ Explorer’s Atlas')+link(base+'&book='+w,'✦ Book of Wonders')+(w==='ganita'?festivalMenu14(s,r,age,u)+practiceLink(s,r,age,u):'')+'<div class="paper"><h2>Side quests</h2>'+quests.map((x,i)=>x?link(u+'&scene='+i,'<em>'+(done(x)?'✓':'→')+'</em>'+title(x)+'<small>'+sides[i].group+'</small>','line'):'<small>'+sides[i].group+' · from age '+sides[i].age+'</small>').join('')+'</div>'+(groupsHere.length?'<h2>Choose a mystery</h2>'+groupsHere.map(g=>link(u+'&page='+trail(g)[0].n,'<em>'+trail(g).filter(done).length+' / '+trail(g).length+'</em>'+g,'line')).join(''):'<p>More mysteries open as you grow.</p>')+foot
 }
 const skills14=['Count the lamps','Make ten','Share the coins','Missing petals','Equal rows','Double the treasure','Grow a pattern','Half the necklace','Reverse the trade','A quarter of the hoard','The perimeter walk','Build a square']
 function progress14(s,r,age){
@@ -252,7 +256,7 @@ function fair14(root,s,r,t,u,mission){
  data[tag]={concept:tag,stage:completed?0:j+1,won:!!old.won||completed,help,independent:!!old.independent||completed&&!help}
  try{s.setItem(key,JSON.stringify(data))}catch{out.textContent='Storage is full. This result has not saved.';return}
  root.querySelectorAll('button').forEach(el=>el.disabled=true)
- out.innerHTML='<p>✦ '+result+'</p>'+(completed?'<p>'+icon(82)+' A new lantern glows for Bindu.</p>'+link(u,'See my lanterns','gold'):btn('Next challenge','next'))
+ out.innerHTML='<p>✦ '+result+'</p>'+(completed?'<p>'+icon(82)+' A new lantern glows for Bindu.</p>'+fairCard15(mission)+link(u,'See my lanterns','gold'):btn('Next challenge','next'))
  const go=out.querySelector('button')
  if(go){go.onclick=()=>{j++;reset();render()};go.focus()}
  return
@@ -270,6 +274,120 @@ function fair14(root,s,r,t,u,mission){
  render()
 }
 
+import {home15,trials15} from './wonder-data15.js'
+const esc15=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const day15=()=>{const d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function memory15(s,r,n){
+ try{return JSON.parse(s.getItem('kautara.wonder15.'+r.owner+'.'+n))||{}}catch{return {}}
+}
+function note15(s,r,n,values){
+ try{
+ if(reader(s,t).owner!==r.owner)return false
+ s.setItem('kautara.wonder15.'+r.owner+'.'+n,JSON.stringify({...memory15(s,r,n),...values}))
+ return true
+ }catch{return false}
+}
+function wonder15(x,age,shelf=false){
+ const why=task15(x.n,age)[3]
+ return '<details class="wonder15" data-card="'+x.n+'"><summary>✦ '+(shelf?esc15(x.title):'Turn over the Wonder Card')+'</summary><div class="reel15"></div><p>'+esc15(why)+'</p><strong>Try it with a grown-up</strong><p>'+esc15(home15[x.n])+'</p>'+(trials15[x.n]?'<div class="test15"></div>':'')+link(url(x.world)+'&play='+x.n,'Play again')+'</details>'
+}
+function bind15(s,r,age){
+ for(const card of root.querySelectorAll('[data-card]')){
+ const n=+card.dataset.card,[question,options,seq]=task15(n,age)
+ const reel=card.querySelector('.reel15'),test=card.querySelector('.test15')
+ card.ontoggle=()=>{
+ if(!card.open||reel.childElementCount)return
+ let k=seq.length
+ function frame(){
+ const body=shell(model(n,k,seq[k-1]??-1,seq.length)).replaceAll('id="','id="w'+n+'-').replaceAll('url(#','url(#w'+n+'-')
+ reel.innerHTML=body+'<span aria-live="polite">'+(k?'Move '+k+' / '+seq.length+' · '+esc15(n===8?'Sun position '+seq[k-1]:options[seq[k-1]]):esc15(question))+'</span><nav><button data-dir="-1">‹ Back</button><button data-dir="1">Forward ›</button></nav>'
+ for(const b of reel.querySelectorAll('[data-dir]')){
+ const next=k+Number(b.dataset.dir);b.disabled=next<0||next>seq.length
+ b.onclick=()=>{k=next;frame();reel.querySelector('button[data-dir="'+(k===0?1:k===seq.length?-1:b.dataset.dir)+'"]').focus({preventScroll:true})}
+ }
+ }
+ frame()
+ const sort=document.createElement('div')
+ reel.after(sort)
+ sort.innerHTML='<button>Repair Bindu’s picture trail</button>'
+ sort.firstElementChild.onclick=()=>{
+ const frames=[0,Math.ceil(seq.length/2),seq.length]
+ if(seq.length<2)frames.splice(1,1)
+ let pos=0
+ const scrambled=n%2?[...frames].reverse():[...frames.slice(1),0]
+ sort.innerHTML='<p>Put the pictures in order, from the first scene to the last.</p><div class="tiles15">'+scrambled.map(i=>'<button data-frame="'+i+'">'+shell(model(n,i,seq[i-1]??-1,seq.length)).replaceAll('id="','id="sort'+n+'-'+i+'-').replaceAll('url(#','url(#sort'+n+'-'+i+'-')+'<small>'+esc15(!i?'Before the first move':n===8?'Sun position '+seq[i-1]:options[seq[i-1]])+'</small></button>').join('')+'</div><p role="status"></p>'
+ const out=sort.querySelector('[role=status]')
+ sort.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{
+ k=+b.dataset.frame;frame()
+ if(k!==frames[pos]){out.textContent='Something happened before this picture. Look at the scene above.';return}
+ b.disabled=true;pos++;out.textContent=pos===frames.length?'✦ The story is back in order!':'Now find what came next.'
+ })
+ }
+ if(!test)return
+ let step=0,clean=true
+ function challenge(){
+ const [job,right,other,reason]=trials15[n].slice(step*4)
+ const answers=(n+step)%2?[right,other]:[other,right]
+ test.innerHTML='<h3>Another way to use it · '+(step+1)+'/2</h3><p>'+esc15(job)+'</p>'+answers.map(a=>'<button>'+esc15(a)+'</button>').join('')+'<p role="status"></p>'
+ const out=test.querySelector('[role=status]')
+ for(const b of test.querySelectorAll('button'))b.onclick=()=>{
+ out.textContent=reason
+ if(b.textContent!==right){clean=false;b.disabled=true;return}
+ test.querySelectorAll('button').forEach(el=>el.disabled=true)
+ if(!step){let more=document.createElement('button');more.textContent='Next experiment';more.onclick=()=>{step++;challenge();test.querySelector('button').focus()};test.append(more);more.focus({preventScroll:true})}
+ else{out.textContent+=' ✦ Both explored.';if(clean&&!note15(s,r,n,{transfer:day15()}))out.textContent+=' Practice could not be saved.'}
+ }
+ }
+ challenge()
+ }
+ }
+}
+function recall15(el,x,s,r,age){
+ const [question,o,seq]=task15(x.n,age),prior=memory15(s,r,x.n)
+ let k=0,clean=true,pick=null
+ const choices=x.n===8?[0,1,2,3,4]:o.map((_,i)=>i)
+ if(x.n%2)choices.reverse()
+ function ask(){
+ el.innerHTML='<h3>Help Bindu remember · '+esc15(x.title)+'</h3><p>'+esc15(question)+'</p>'+shell(model(x.n,k,seq[k-1]??-1,seq.length))+'<p>Move '+(k+1)+' of '+seq.length+'</p>'+choices.map(i=>'<button data-choice="'+i+'">'+(age<=7?picture15(x.n,i,o[i]):'')+esc15(x.n===8?'Sun position '+i:o[i])+'</button>').join('')+'<p role="status"></p><div hidden><button>I’m sure</button><button>My best guess</button></div>'
+ const out=el.querySelector('[role=status]'),confirm=el.lastElementChild
+ for(const b of el.querySelectorAll('[data-choice]'))b.onclick=()=>{
+ pick=+b.dataset.choice;confirm.hidden=false
+ el.querySelectorAll('[data-choice]').forEach(c=>c.setAttribute('aria-pressed',String(b===c)))
+ }
+ confirm.querySelectorAll('button').forEach((b,index)=>b.onclick=()=>{
+ if(pick===null)return
+ const hit=pick===seq[k]
+ if(!hit||index)clean=false
+ if(!hit){out.textContent='Look at what changed. Try another move.';el.querySelector('.sky').outerHTML=shell(model(x.n,k,pick,seq.length));confirm.hidden=true;pick=null;return}
+ pick=null
+ if(++k<seq.length){ask();el.querySelector('button').focus({preventScroll:true});return}
+ const today=day15(),later=prior.seen&&prior.seen<today
+ const saved=note15(s,r,x.n,{seen:prior.seen||today,review:today,revisit:!clean,...(clean&&later?{remembered:today}:{})})
+ el.innerHTML='<p role="status">'+esc15(task15(x.n,age)[3])+' '+(clean?'✦ You rebuilt the scene!':'Let’s explore this again another day.')+(saved?'':' Practice could not be saved.')+'</p>'
+ })
+ }
+ ask()
+}
+function shelf15(s,r,age,all,w){
+ const earned=items.filter(x=>complete(s,r,x)),pages=earned.filter(x=>x.world===w)
+ let stages=0
+ try{const a=JSON.parse(s.getItem(Lights.key(w,t)));if(a&&Lights.read(w,t))stages=a.round?4:Math.min(4,a.stage+Number(a.solved))}catch{}
+ const today=day15(),due=earned.filter(x=>x.age<=age).map(x=>({x,h:memory15(s,r,x.n)})).filter(({x,h})=>h.review!==today&&(x.world===w?h.seen!==today:h.seen&&Date.parse(today)-Date.parse(h.review||h.seen)>=604800000)).sort((a,b)=>Number(!!b.h.revisit)-Number(!!a.h.revisit)||Number(a.x.world===w)-Number(b.x.world===w)||(a.h.review||'').localeCompare(b.h.review||''))
+ root.innerHTML='<section id="shelf15">'+link(base,'‹ Explorer’s Atlas')+'<h1>Book of Wonders</h1><nav>'+Lights.ids.map(id=>link(base+'&book='+id,cap(id),id===w?'gold':'')).join('')+'</nav><h2>'+gate15(w)+cap(w)+'</h2>'+link(url(w),'Explore '+cap(w))+(due.length?'<details class="wonder15"><summary>Help Bindu remember · optional</summary><div id="recall15"></div></details>':'')+'<h3>Story · '+stages+' of 4</h3>'+Wonders15.chapters[w].slice(0,stages).map(([name],j)=>Wonders15.card(w,j).replace('Turn over the Wonder Card',name)).join('')+'<h3>Atlas · '+pages.length+' discoveries</h3>'+(pages.map(x=>wonder15(x,age,true)).join('')||'<p>Finish a discovery to paint your first card here.</p>')+(w==='ganita'?fairShelf15(s,r):'')+'</section>'
+ if(due.length)recall15($('recall15'),due[0].x,s,r,age)
+ bind15(s,r,age)
+}
+function gate15(w){return '<span class="gate '+w+'"></span>'}
+function fairShelf15(s,r){
+ const history=festivalRecord14(s,r)
+ return '<h3>Lantern Fair · this browser</h3>'+festival14.filter(([tag])=>history[tag]?.won).map(m=>fairCard15(m)).join('')
+}
+const insights15=["Count each lamp once. How many would glow if you added two more?", "Ten ones make a ten. Can you show 23 using only five coins?", "Equal shares must be the same size. How many quarters make half?", "Two equal rows are a double. Draw two rows of five and count them.", "A measurement needs equal units without gaps. Measure a book in finger widths.", "The short hand points to the hour on the hour. Draw seven o’clock.", "A full row of five lets you count on. What are five and four more?", "Four quarters make one roti. Can six friends have a quarter each from two rotis?", "A reflection swaps left and right. Fold a paper design to check the match.", "Trade ten single rupees for a ten. How many pieces would you need for ₹32?", "A hundred is ten tens. What happens when you add one to 199?", "Check your change by adding it to the price. How much comes back from ₹100 for ₹68?", "Find the tens on either side. Is ₹73 closer to ₹70 or ₹80?", "Two quarters cover half. How many quarters cover a whole and a half?", "Two eighths cover a quarter. Draw three quarters using eighths.", "A mirror keeps each point the same distance from the fold. Where does the middle square go?", "A quarter turn of the long hand takes 15 minutes. What time is a quarter past six?", "An hour holds 60 minutes. What time is 75 minutes after three?", "Seven days bring you back to the same weekday. What comes nine days after Monday?", "East adds steps on this line. Start at 3, go east four and then west two.", "Three equal rows make three groups. Draw three rows of five flowers.", "Area counts the squares inside. Can two different rectangles both cover twelve squares?", "Divide the weight by the weight of one seed. How many 2 g seeds balance 16 g?", "Look at what changes between neighbours. What follows 20, 17, 14?", "Add both prices before making change. How much for ₹36 and ₹29 together?", "The next count comes from the last two. What follows 3, 5, 8, 13?", "Odd numbers leave one lamp without a partner. Does 17 leave one?", "Equal symbols stand for equal amounts. If two flowers cost ₹16, what does one cost?", "A common multiple fits both rhythms. When do groups of four and six first meet?", "Down and up cancel in pairs. Descend seven and climb four. Where are you relative to zero?", "Ten tenths make one metre. How many tenths make 1.5 metres?", "Divide the tile count by three to find the row length. Can 14 tiles fill three equal rows?", "Each batch needs two scoops. How many scoops would eight batches need?", "The two smaller squares cover 9 and 16 tiles. Together they match the 25 tiles of the largest square.", "In this stall there are no extra costs. Subtract the buying price from the selling price. What if both are ₹90?", "Start with eight eighths. If you give away three eighths, how many remain?"]
+function fairCard15(mission){
+ const [tag,title]=mission,idx=festival14.indexOf(mission)
+ return '<details class="wonder15"><summary>✦ '+esc15(title)+'</summary><p>'+esc15(spec14(mission,2).story)+'</p><p>'+esc15(insights15[idx])+'</p>'+link(url('ganita')+'&fair='+tag,'Revisit the stall')+'</details>'
+}
+
 try{show()}catch{root.innerHTML='<h1>Atlas resting</h1><p>Check browser storage and family links. No saves were replaced.</p>'}
-window.addEventListener('atlas-sync',e=>{if(e.detail?.review||e.detail?.waiting)$('syncStatus').textContent='Check lesson sync in Parents. ';if(!$('game')&&!root.querySelector('.fair14,.math14')&&t>=0)show()})
+window.addEventListener('atlas-sync',e=>{if(e.detail?.review||e.detail?.waiting)$('syncStatus').textContent='Check lesson sync in Parents. ';if(!$('game')&&!root.querySelector('.fair14,.math14,#shelf15')&&t>=0)show()})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})

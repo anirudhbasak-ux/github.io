@@ -189,7 +189,8 @@ function puzzle(op=''){
  const jar=gem(2,108)
  if(!j){
  q='Brush away each layer. Which find was buried first in this undisturbed ground?';hint='The lowest layer was laid down first here.'
- if(hit){if(x<3)m.push(x);else if(i===2)done=true;else wrong('Look below that layer. The sand has never been disturbed.')}
+ if(hit){if(x<3){if(i===3)m.push(x);else wrong('Brush away the next layer first.')}else if(i===2)done=true;else wrong('Look below that layer. The sand has never been disturbed.')}
+ q=m.length<3?'A pot is buried here. Brush away the sand, one layer at a time.':'Which object was buried first in these undisturbed layers?'
  for(let k=0;k<3;k++){
  let y=72+k*109;body+=at(58,y,'<rect width="320" y="-48" height="95" rx="15" fill="url(#earth11)"/><rect width="320" y="-48" height="95" rx="15" stroke="#f9ca80" fill="'+['#efbc68','#c08049','#884729'][k]+'" opacity=".53"/>')
  if(k<m.length){object(418,y,shine(shell([[prism,gem(3,111),jar],[gem(44,89),gem(45,89),jar],[gem(46,89),gem(47,89),jar]][r][k])),m.length>=3?k:null,finds[k]);body+=at(212,y,ink(finds[k]))}
@@ -202,26 +203,39 @@ function puzzle(op=''){
  if(hit){if(i<2)lens=i;else if(lens!==Math.floor(n/2))wrong('Move the lens to the other coin.');else if(i===2+[[0,1,0,1],[1,0,1,0],[0,1,1,0]][r][n])n++;else wrong('Check whether that detail is stamped on the coin.')
  s.moves=[lens,Math.min(3,n)]}
  ;['Elephant','Horse'].forEach((v,k)=>object(172+k*256,172,gem(k,177)+(lens===k?shine(at(51,40,gem(23,125))):''),k,'Inspect '+v))
- q='Inspect both coins. Can the coin itself show this?';status=claims[n]||'Both inspected';hint='Pictures are visible. Prices and ages need other evidence.'
+ q='Inspect both coins. Can the coin itself show this?';if(n<4)q=lens!==Math.floor(n/2)?(n<2?'Move the lens to the elephant coin.':'Move the lens to the horse coin.'):'Can you prove this just by looking at the coin?';status=claims[n]||'Both inspected';hint='Pictures are visible. Prices and ages need other evidence.'
  tool(2,'I can see it');tool(3,'Need evidence');done=n===4;why='A design is evidence. A price requires another source. A well appears on the rim.'
  }else if(j===2){
 
  const seasons=[[0,1],[1,0],[0,1,0]][r]
- let phase=Math.min(m[1]||0,seasons.length-1),wet=seasons[phase],h=(m[0]??1-seasons[0])%2
- if(hit){if(i<2)h=i;else if(h===wet&&i===2+wet){if(phase===seasons.length-1)done=true;else{wet=seasons[++phase];note=wet?'The rains arrive.':'The dry season returns.'}}else wrong(h!==wet?'That water level belongs to a different season.':'Your feet would get wet or stop too soon.');s.moves=[h,phase]}
- q=(wet?'Wet month. Raise':'Dry month. Lower')+' the water, then touch the lowest dry landing.';hint=wet?'Only the top remains dry.':'Reach the bottom step.'
+ let phase=Math.min(m[1]||0,seasons.length-1),wet=seasons[phase],pick=m.length===3?m[2]:-1
+ if(hit){
+ if(i<2)pick=i
+ else if(i!==2+wet)wrong(wet?'Those steps are underwater. Look just above the blue line.':'The pot cannot reach from here. Look farther down.')
+ else if(pick!==wet)wrong('Choose how far Bindu should walk first.')
+ else if(phase===seasons.length-1)done=true
+ else{wet=seasons[++phase];pick=-1;note=wet?'Monsoon rain fills the well!':'The dry season returns.'}
+ s.moves=pick<0?[wet,phase]:[wet,phase,pick]
+ }
+ const h=wet
+ q=(wet?'August · Rain filled the stepwell. ':'May · The water is low. ')+(pick<0?'How far must Bindu walk to fill the pot?':'Touch the star just above the water.')
+ status=pick<0?'People walk down these stairs to fetch water.':(pick?'2 steps':'9 steps')+(pick===wet?' · The pot can reach!':wet?' · Stop! The lower steps are under water.':' · Still too high. Try a longer walk.')
+ hint=wet?'Take 2 steps to the upper star.':'Take 9 steps to the lower star.'
  body+='<defs><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ffd58d"/><stop offset=".24" stop-color="#bc7946"/><stop offset="1" stop-color="#693019"/></linearGradient></defs>'+array(11,k=>at(38+k*35,83+k*18.8,'<path d="M0 0h'+(k===10?164:85)+'l26-13H26Z" fill="#f5bc72" stroke="#ffdf97"/><rect width="'+(k===10?164:85)+'" height="22" fill="url(#stone11)"/><rect width="'+(k===10?164:85)+'" height="22" opacity=".62" fill="url(#sand)"/>'))
- body+=array(5,k=>at(69+113*k,(h?130:309)+k%2*9,wave,.78));object(98,73,star,3,'Top step');object(436,271,star,2,'Bottom step')
- body+='<rect y="'+(h?108:302)+'" width="600" height="300" fill="url(#current11)" opacity=".54"/>'
- tool(0,'Lower water');tool(1,'Raise water');why=h?'The rain covered the lower steps. Only the upper landing stays dry.':'The water fell. People can now reach the lower landing.'
+ object(98,73,star,3,'Top step');object(436,271,star,2,'Bottom step')
+ body+='<image class="season15" href="art/water.webp" x="0" y="'+(h?108:302)+'" width="600" height="'+(h?292:98)+'" preserveAspectRatio="xMidYMin slice" opacity=".85"/>'
+ if(pick>=0)body+=at(pick||wet?158:501,pick||wet?62:246,gem(2,83))
+ tool(0,'Walk 9 steps');tool(1,'Walk 2 steps');why='One well, two walks. In our model Bindu walked 9 steps in May and 2 after the rain. The stairs let people reach water as its level changes.'
  }else{
  const parts=['Gate','Well','Wall'],years=['1420','1530','1640'],fake=r
  q=x<3?'Build from earliest to latest. Anant found three dated plans.':'Which sign disagrees with the plans?'
  hint='Plans · Gate 1420, Well 1530, Wall 1640.';status=''
  if(hit){if(x<3){if(i===x)m.push(i);else wrong('Check the earliest unused plan.')}else if(i===fake)done=true;else wrong('That date agrees. Check the century.')}
- if(m.length===3&&!done&&!s.solved)tools+='<details class="evidence"><summary>Inspect Anant’s plans</summary>'+hint+'</details>'
- ;[1,2,0].forEach((k,l)=>{let v=parts[k]+' '+(m.length>=3&&k===fake?+years[k]+100:years[k]);tool(k,parts[k]);object(108+l*192,148,(m.includes(k)?shine(gem(20+k,149)):'<g opacity=".66">'+gem(20+k,140)+'</g>')+ink(parts[k],89)+ink(v.split(' ')[1],140),k,v)})
- why='The '+parts[fake].toLowerCase()+' sign was a century late. The fort remembers its true order.'
+ q=m.length<3?'Anant suspects a false sign. Build the fort from the oldest plan first.':'Which sign disagrees with the plans?'
+ status=m.length<3?'Plans placed · '+m.length+' of 3':'One sign changed! '+hint
+ if(m.length===3&&!done&&!s.solved)tools+='<small>Compare each date with the signs above.</small>'
+ ;[1,2,0].forEach((k,l)=>{let v=parts[k]+' '+(m.length>=3&&k===fake?+years[k]+100:years[k]);tool(k,v);object(108+l*192,148,(m.includes(k)?shine(gem(20+k,149)):'<g opacity=".66">'+gem(20+k,140)+'</g>')+ink(parts[k],89)+ink(v.split(' ')[1],140),k,v)})
+ why='The '+parts[fake].toLowerCase()+' sign was a century late. This fort is fictional. Compare a claim with earlier evidence.'
  }
  }
  if(beat){
@@ -346,7 +360,7 @@ function draw(a){
  if(a.status)panel+='<div class="insight">'+a.status+'</div>'
  if(s.solved){
  if(j===3&&world==='prakriti')panel+='<span aria-label="Golden peepal leaf" role="img" style="display:block;width:82px;height:82px;background:url(art/gems1-0.webp) center/100% auto;mix-blend-mode:screen"></span>';if(beat&&j===3)panel+='<div class="tools">'+a.tools+'</div>'
- panel+=button('next',j===3?'Collect the light':'Follow the spark →','class="go"')+bookLink(j)
+ panel+=button('next',j===3?'Collect the light':'Follow the spark →','class="go"')+Wonders15.reward(world,j,t)+bookLink(j)
  }else panel+='<div class="tools">'+a.tools+'</div><div class="tools">'+button('hint',s.help?'Stronger clue':'Show clue','class="quiet"')+button('clear','Reset puzzle','class="quiet"')+'</div>'
  if(!s.solved)panel+=power();if(beat)panel=button('sound',chimeEnabled?'Mute':'Enable sounds','class="quiet"')+panel
  panel+='<div role="status" class="insight">'+note+(!s.solved&&s.help&&!s.miss?(' '+(note==='Try this next. '?a.hint:nudges[world][j])):'')+'</div>'

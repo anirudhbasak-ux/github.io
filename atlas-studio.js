@@ -66,8 +66,7 @@ function original10(n,k,v,m){
 }
 export function play(root,x,finish,replay,age,owner){
  const n=x.n
- const easy={186:['Turn the calendar page. What helps the kite fly?',['Wind','Calendar','Still air'],[1,0],'Wind helps lift the kite. The date cannot lift it.'],187:['Look at the colours. What tells a grown-up what is inside?',['Read labels','Colour','Taste'],[1,0],'Read the labels together. Never taste Holi powder.'],14:['Which message stays on the rock? Then share it with friends.',['Read aloud','Carve stone','Whisper'],[1,0],'Carved words stay on stone. Read them to share them.'],15:['Find the steps. Then choose what people might have done here.',['A ceremony','Brick steps','We know for sure'],[1,0],'We can see the steps. A ceremony is one possible use.'],13:['Find the twin elephant seals. Tap the matching pair, then the question mark.',['🐘 🐘','🐘 🐟','?'],[0,2],'We can match the animals. The writing on these seals is still a mystery.'],51:['Point to the long string, then the short string.',['Short','Long'],[1,0],'A shorter vibrating length can make a higher sound.'],55:['Find two stars, then join them.',['Join','Star'],[1,1,0],'We imagine lines between stars.'],121:['Help the doll sit. Choose flat ground, then a wide seat.',['Wide seat','Flat ground'],[1,0],'A wide seat helps the doll stay steady.']}
- const [question,options,seq,why]=(age<7&&n!==121&&easy[n])||lab[n]||stories[n]||tasks[n]
+ const [question,options,seq,why]=task15(n,age)
  let misses=0,helped=false,start=Date.now()
  const sheet={ganita:'sky',vigyan:n>=38&&n<=42?'memory':'rainbow',itihas:'forest',ghar:'memory',parampara:'river',prakriti:'worlds'}[x.world]
  const slot=x.world==='prakriti'?1:x.world==='itihas'?2+n%2:x.world==='parampara'?1+n%3:n>=38&&n<=42?2:n%4
@@ -927,3 +926,9 @@ function ganita14(n,k,v,options){
  case 37:return k?'Three is a length. The corner has three rows of three.':'Six strips must go on two sides equally. How many on each?'
  }
 }
+
+export function task15(n,age){
+ const easy={186:['Turn the calendar page. What helps the kite fly?',['Wind','Calendar','Still air'],[1,0],'Wind helps lift the kite. The date cannot lift it.'],187:['Look at the colours. What tells a grown-up what is inside?',['Read labels','Colour','Taste'],[1,0],'Read the labels together. Never taste Holi powder.'],14:['Which message stays on the rock? Then share it with friends.',['Read aloud','Carve stone','Whisper'],[1,0],'Carved words stay on stone. Read them to share them.'],15:['Find the steps. Then choose what people might have done here.',['A ceremony','Brick steps','We know for sure'],[1,0],'We can see the steps. A ceremony is one possible use.'],13:['Find the twin elephant seals. Tap the matching pair, then the question mark.',['🐘 🐘','🐘 🐟','?'],[0,2],'We can match the animals. The writing on these seals is still a mystery.'],51:['Point to the long string, then the short string.',['Short','Long'],[1,0],'A shorter vibrating length can make a higher sound.'],55:['Find two stars, then join them.',['Join','Star'],[1,1,0],'We imagine lines between stars.'],121:['Help the doll sit. Choose flat ground, then a wide seat.',['Wide seat','Flat ground'],[1,0],'A wide seat helps the doll stay steady.']}
+ return (age<7&&n!==121&&easy[n])||lab[n]||stories[n]||tasks[n]
+}
+export function picture15(n,i,t){return sign14(n,i,t)||badge14(n,i,t)||icon9(n,i,t)||''}

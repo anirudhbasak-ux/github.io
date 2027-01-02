@@ -153,7 +153,7 @@ function draw(scroll=false){
   if(family&&family.edit){
    panel+='<p>Place the last pair of mirrors and choose a door. Then hand the puzzle to someone else.</p><div class="row">'+['Near','Middle','Far'].map((n,i)=>button('x'+i,n,'aria-pressed="'+(family.x===[276,350,421][i])+'"')).join('')+'</div><div class="row">'+['East','South','North'].map((n,i)=>button('y'+i,n,'aria-pressed="'+(family.layout===i)+'"')).join('')+'</div>'+button('pass','Pass the maze →','class="go"')
   }else if(done){
-   panel+='<p role="status">'+(family?'Four mirrors brought your spark home.':proof[j])+'</p>'+(family?button('make','Build another maze')+button('leave','Back to my light','class="go"'):button('next',j===3?'Place my Prism light ✦':'Follow Bindu →','class="go"'))+(family?'':bookLink(j))
+   panel+='<p role="status">'+(family?'Four mirrors brought your spark home.':proof[j])+'</p>'+(family?button('make','Build another maze')+button('leave','Back to my light','class="go"'):button('next',j===3?'Place my Prism light ✦':'Follow Bindu →','class="go"'))+(family?'':Wonders15.reward(world,j,t)+bookLink(j))
   }else{
    panel+='<p>'+a.instruction+'</p>';if(!family&&Lights.read('ganita',t)===2)panel+=button('feather','Feather · uncover a clue','class="quiet"')
    if(j===3)panel+='<div class="row sizes">'+[0,1,2,3].map(i=>button('s'+i,(i+1)+'×','aria-label="Set shadow to '+(i+1)+' times" aria-pressed="'+((state.moves.length===3?state.moves[2]:0)===i)+'"')).join('')+'</div>'

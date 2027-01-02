@@ -1,0 +1,15 @@
+.wonder15{margin:1rem auto;padding:.9rem 1rem;background:linear-gradient(125deg,#1e3859,#131936);border:1px solid #d6af6a88;border-radius:18px;color:#fff0ce;text-align:left;overflow-wrap:anywhere;max-width:42rem}
+.wonder15 summary,.shelf15{cursor:pointer;color:#ffda8f;font-weight:650;line-height:1.5;padding:.55rem 0}
+.wonder15 summary:focus-visible,.shelf15:focus-visible{outline:3px solid #ffe6a4;outline-offset:4px}
+.wonder15 img{max-width:100%;height:auto}.wonder15 .sky svg{width:100%;height:auto;display:block}.wonder15 p{margin:.65rem 0}
+.wonder15 button{margin:4px;min-height:46px;white-space:normal;max-width:95%}.wonder15 button[aria-pressed=true]{outline:2px solid #ffe098}
+.wonder15 .reel15{font-size:.95rem;text-align:center}.wonder15 .reel15 img{width:52px}.shelf15{display:block}
+@media(prefers-reduced-motion:no-preference){
+.wonder15[open]>:not(summary),.reel15 svg{animation:page15 .46s ease-out both}
+.season15{animation:tide15 .85s ease-out both}
+@keyframes page15{from{opacity:.15;transform:translateY(6px)}}
+@keyframes tide15{from{opacity:.4;transform:translateY(12px)}}}
+.tiles15{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:6px}
+.tiles15 button{padding:6px;display:block;width:100%;margin:0}.tiles15 button:disabled{opacity:.5}
+.wonder15 .sky{border-radius:15px}.wonder15 .sky:before{background-position:center;background-size:cover}
+.wonder15 button[disabled]{cursor:default}.wonder15 .sigil{display:block;max-width:64px;margin:auto}

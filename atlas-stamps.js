@@ -3,7 +3,7 @@ import {reader,complete} from './atlas-store.js?v=atlas17'
 const area=document.getElementById('play'),w=document.body.dataset.world
 const badges=[17,18,6,10,23,10,13,18,30,31,19,28,0,33,2,1,8,19,11,9,7,16,24,10]
 function refresh(){
- const b=area.querySelector('a[href^="atlas.html"]')
+ const b=area.querySelector('a[href^="atlas.html"]:not(.shelf15)')
  if(!b)return
  const params=new URL(b.href).searchParams,t=Number(params.get('trail'))
  if(![0,1].includes(t))return
