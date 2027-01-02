@@ -85,12 +85,14 @@ async function map(arrive){
  if(mood===1&&b>=3){const p=sprite(pot(),15.5,44.2,5,'sway')}
  if(mood===4&&b>=2)[[11,44.6],[14.5,43.8],[18,44.8]].forEach(([x,y])=>sprite(flower(),x,y,2.4))
  bin.onclick=()=>{again(bin,'hop');note(330,.2,'triangle',.06,0,520);if(mood===1&&b>=3)say('I am balancing your pot! Do not make me laugh.');else if(mood===4&&b>=2)say('I rolled in the marigolds. Do I smell orange?');rest()}
- const guest=b&&!open?W.visitor(s(),today()):null
+ const residents=W.habitat(W.chosen(s(),'bank',[]))
+ const resident=residents[0]
+ const guest=b&&resident?[resident,'Your '+resident+' came back!','You made a place for it by the stream.']:b&&!open?W.visitor(s(),today()):null
  if(guest){const q=sprite(guest[0],47,57.5,8,'pop breathe','button','A visitor');q.onclick=()=>{again(q,'hop');const n=structuredClone(s());n.seen[guest[0]]??=today();put(n);chirp(1);say(guest[1]+' '+guest[2]);rest()}}
  for(const w of W.WORLDS){const a=AREA[w],h=place(el('button','spot'+(level(w)>.16?' on':'')+(w==='prakriti'&&open?' call':'')),a.at[0]/9.6,a.at[1]/14.4);h.type='button';if(w==='vigyan')h.style.top='65%';if(w==='prakriti'){h.style.top='33.5%';h.style.left='24%'}if(w==='ganita')h.style.top='80%';h.style.setProperty('--pin',h.style.left);h.style.zIndex=4
   el('span','',h).textContent=TITLE[w];h.setAttribute('aria-label',TITLE[w]+(level(w)>.16?'':', still asleep'));h.onclick=()=>{if(w==='prakriti')return garden();note(200,.3,'sine',.05);again(h,'shake');const tick=w==='ganita'&&s().beat>=7;say(level(w)===1?'Your light is shining here. Shall we visit again?':tick?'The hand moved. Only once. There is a piece of dry grass between the wheels. Your sparrow was here!':LOST[w]);choice([{label:'Visit '+TITLE[w],key:1},{label:'Stay here',key:0}]).then(v=>{if(v)location.href=w+'.html?trail='+trail;else map(true)})}}
  const d=place(el('button','spot on'),88.5,90);d.style.setProperty('--pin','84%');d.type='button';el('span','',d).textContent='Your door';d.onclick=paintDoor
- const rest=()=>{const c=[{label:!b?'Go with Bindu':open?'Go to the garden':'Sit in the garden',key:1}];choice(c).then(garden)}
+ const rest=()=>{const c=[{label:!b?'Go with Bindu':open?'Go to the garden':'Sit in the garden',key:1}];if(b)c.push({key:2,label:'Play by the stream',soft:true});choice(c).then(i=>i===2?bank():garden())}
  if(s().opened!==today()){wasAway={days:s().opened?W.between(s().opened,today()):0,list:W.sketches(s(),today())};const n=structuredClone(s());n.opened=today();put(n)}
  const nm=s().name
  if(!arrive&&b===7&&wasAway!=='flown'){wasAway='flown';return clock(rest)}
@@ -100,7 +102,7 @@ async function map(arrive){
   say(call);return rest()}
  const left=W.waitDays(s(),today())
  if(b===7)say(guest?`${guest[1]} The garden looks after itself now. I keep looking at that clock.`:'')
- else if(b===1)say('The seed is busy under the soil. Nothing to do today. That is how gardens work!')
+ else if(b===1)say('The seed is busy under the soil. While it grows, see who lives by the stream.')
  else say([0,0,'Your flowers are open. Someone came to look at them.','She is carrying grass into your pot.','She has hardly left the pot. That is all I know!','She is keeping the eggs warm. He takes turns. Quiet days are important days.','The chicks are eating all day long. They are almost too big for the pot.'][b]+(left>1?'':' I wonder about tomorrow.'))
  rest()
  async function clock(after){say('There they go! Wait. One of them has some dry grass. Where is it taking it?')
@@ -161,7 +163,7 @@ async function garden(){
  if(GUESS[b]){await choice([{label:'And next time?'}]);say(GUESS[b][0]);const g=await choice(GUESS[b][1].map(([key,img,label])=>({key,img,label})));const n=structuredClone(s());n.guesses[b]=g;put(n)}
  put(W.finish(s(),today(),ev,now()));const wd=W.waitDays(s(),today())
  if(b===6)say('They are flying over the kingdom. Come and see where they go!')
- else{swap(bindu,'bindu-wonder');say(['I like that idea. I will not peek! The seed needs the night.','Good guess. We will see if you are right.','Ooh. I was thinking that too. Or was I?','We will find out. She needs some quiet days now.','Interesting! Nothing will hatch without you. I promise.','Maybe! They need to eat and grow first.'][b]+(wd>1?' That is enough for today.':' That is enough for today. See you another day!'))}
+ else{swap(bindu,'bindu-wonder');say(['I like that idea. I will not peek! The seed needs the night.','Good guess. We will see if you are right.','Ooh. I was thinking that too. Or was I?','We will find out. She needs some quiet days now.','Interesting! Nothing will hatch without you. I promise.','Maybe! They need to eat and grow first.'][b]+(wd>1?' The stream is yours to explore.':' Come back tomorrow to see what changes.'))}
  await leave()
  async function idle(){
   if(b===7){say('Your tree, your flowers, your pot. New birds will find it one day.')}
@@ -173,7 +175,7 @@ function adults(){
  const d=$('book'),k=s(),e=k?.evidence||{},t=n=>n===1?'first try':n+' tries';d.replaceChildren();const r=el('div','',d);const x=el('button','close',r);x.textContent='Close';x.onclick=()=>d.close()
  const h=(tag,txt,p=r)=>{const n=el(tag,'',p);n.textContent=txt;return n},list=a=>{const u=el('ul','',r);a.forEach(q=>h('li',q,u))}
  h('h2',k?k.name+'’s Kautara':'Kautara').id='bookh'
- if(k&&k.log.length){const did=[],learnt=[],again_=[]
+ if(k&&k.log.length){if(k.choices.bank)h('p','Riverbank visitors noticed here: '+(Object.keys(k.seen).join(', ')||'still exploring')+'.');const did=[],learnt=[],again_=[]
   if(e.water){did.push('A dry garden has water, and a '+({jamun:'jamun',mangotree:'mango',banyan:'banyan'}[tree()])+' seed is planted');learnt.push('Led water along ground that only goes down ('+t(e.water.tries)+').');if(e.water.tries>4)again_.push('Reading height numbers ahead of time: most squares were tried rather than planned.')}
   if(e.sun){did.push('Three marigolds are in bloom');learnt.push('Watched six places through a whole day and chose the sunniest three ('+t(e.sun.tries)+').');if(e.sun.tries>2)again_.push('Using evidence already collected before choosing.')}
   if(e.pot){did.push('A clay pot is a home for sparrows');learnt.push('Tested a shelter in a storm and changed the design ('+t(e.pot.tries)+').')}
@@ -190,3 +192,49 @@ function adults(){
 }
 $('adult').onclick=adults
 map(true).catch(()=>say('The valley could not open. Return to the star map and try again.'))
+
+// Free play is independent of story time. Only the last arrangement and first sightings persist.
+function bank(){
+ begin()
+ const bg=el('img','full cover');bg.src='art/gdn-'+(isDay()?'garden-day':'garden')+'.webp';bg.alt=''
+ const patch=[...W.chosen(s(),'bank',['grass','rock','flower'])]
+ const tools=['grass','flower','rock'],pics={grass:'grass',rock:'rock',flower:flower()}
+ const stories={
+ dragonfly:'A dragonfly landed on the grass by the stream. It can rest here between flights.',
+ frog:'Look under the grass! A frog has a cool hiding place and a rock by the water.',
+ butterfly:'A butterfly found nectar in the sunny flowers. See how it follows the blossoms?',
+ sunbird:'A sunbird came for nectar too. It hops onto the stone between sips.',
+ kingfisher:'A kingfisher is watching the stream from the rock. Can you see where it might dive?'
+ }
+ const spots=['Water’s edge','Sunny clearing','Cool shade']
+ const guide=sprite('bindu-peek',15,50,26,'breathe','button','Ask Bindu')
+ const hints=['Try tall grass by the water. Who might perch on it?','A frog wants a rock by the water and grass in the shade.','Butterflies look for flowers in the sunshine.','Keep the sunny flowers. Can you give a sunbird a stone in the shade?','What if a bird could fish from a rock by the water, with grass in the clearing?']
+ let guests=[],selected=-1
+ const beds=spots.map((name,i)=>{
+ const b=sprite(pics[patch[i]],18+32*i,[87,75,88][i],26,'','button',name)
+ b.onclick=()=>{selected=i;show('What shall we put here?')}
+ return b})
+ function show(msg){
+ const found=W.habitat(patch)
+ guests.forEach(g=>g.remove())
+ guests=found.map((id,j)=>{
+ const g=sprite(id,j?73:50,j?47:34,22,id==='butterfly'?'flutter':'breathe','button',id)
+ g.animate?.(matchMedia('(prefers-reduced-motion: reduce)').matches?[]:[{opacity:0,left:'105%'},{opacity:1,left:g.style.left}],{duration:750})
+ g.onclick=()=>{again(g,'hop');const n=structuredClone(s());n.seen[id]??=today();put(n);menu(stories[id])}
+ return g})
+ beds.forEach((b,i)=>{swap(b,pics[patch[i]]);b.setAttribute('aria-label',spots[i]+', '+patch[i]);b.setAttribute('aria-pressed',String(i===selected))})
+ menu(msg)
+ }
+ function menu(msg){
+ say(msg)
+ if(selected>=0){
+ const i=selected
+ choice(tools.map(k=>({key:k,img:pics[k],label:k==='flower'?'Flowers':k==='grass'?'Grass':'Rock'}))).then(k=>{
+ patch[i]=k;selected=-1;pick('bank',[...patch])
+ show(W.habitat(patch).length?'Look who came! Tap a visitor, or change another place.':'The bank is quiet. Tap me for a clue or change another place.')
+ })
+ }else choice([{label:'Back to the kingdom'}]).then(()=>map(true))
+ }
+ guide.onclick=()=>menu(hints[Math.max(0,Object.keys(stories).findIndex(k=>!s().seen[k]))])
+ show('Tap the grass, flowers or rocks to change the riverbank. Who can you bring here?')
+}

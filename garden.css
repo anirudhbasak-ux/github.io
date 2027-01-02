@@ -122,3 +122,4 @@ button.sp{background:none;border:0;padding:0;pointer-events:auto}
 #bar a{color:var(--gold);padding:10px;display:inline-block}#bar{flex-wrap:wrap}#adult{min-height:44px}#bar a,button{touch-action:manipulation}
 #stage.tall .spot{left:clamp(54px,var(--pin),calc(100% - 54px))!important}
 #stage.tall .spot span{padding:5px 8px}
+.sp[aria-pressed=true]:not(.item) img{filter:drop-shadow(0 0 9px #ffdd89)}

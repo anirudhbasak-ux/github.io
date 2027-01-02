@@ -72,3 +72,14 @@ export const SHADERS=[{x:88,w:12,long:45},{x:4,w:7,long:20}]
 export const shades=deg=>SHADERS.map(c=>{const t=-Math.cos(deg*Math.PI/180)*c.long;return [Math.min(c.x,c.x+t)-c.w,Math.max(c.x,c.x+t)+c.w]})
 export const sunny=(x,deg)=>!shades(deg).some(([a,b])=>x>=a&&x<=b)
 export const sunHours=x=>HOURS.filter(d=>sunny(x,d)).length
+
+// A wet bank, an open clearing and the shade beneath the tree.
+export function habitat([bank,clearing,shade]){
+ const visitors=[]
+ if(bank==='grass')visitors.push('dragonfly')
+ if(bank==='rock'&&shade==='grass')visitors.push('frog')
+ if(clearing==='flower')visitors.push('butterfly')
+ if(shade==='rock'&&clearing==='flower')visitors.push('sunbird')
+ if(bank==='rock'&&clearing==='grass')visitors.push('kingfisher')
+ return visitors
+}
