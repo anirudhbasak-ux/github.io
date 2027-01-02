@@ -135,3 +135,25 @@ button.sp{background:none;border:0;padding:0;pointer-events:auto}
 .tower .full{pointer-events:none}.tower.awake .dial{filter:drop-shadow(0 0 7px #ffce68)}
 
 .tower .digit{touch-action:none}
+.stream .scenery{transition:filter 1.5s}
+.stream:not(.flowing) .scenery{filter:saturate(.72) brightness(.82)}
+.stream5:not(.flowing) .scenery{filter:saturate(.45) brightness(.48)}
+.rTitle,.rMeter,.rCount,.rTag{font:600 clamp(16px,4.6cqw,24px) DM,sans-serif;color:#fff0bf;background:#071633e8;border:1px solid #edbf71;border-radius:24px;text-align:center;padding:6px 13px;white-space:nowrap;transform:translateX(-50%);box-shadow:0 4px 14px #18103255}
+.rTitle,.rMeter{left:50%;top:4%;z-index:3;pointer-events:none}
+.rMeter{top:auto;bottom:7%}.rTag{min-height:44px}
+.rCount{position:absolute;bottom:0;left:50%;min-width:44px}
+.rStrip{height:25%;background:url(art/flow4.jpg) center/100% 400%;border:1px solid #ffe3a4;transition:background-position .45s}
+.rStrip[aria-pressed=true]{box-shadow:inset 0 0 20px #ffd764;border:3px solid #ffea92}
+.spanStone{height:7%;background:url(art/flow0.jpg) 26% 35%/900% 1430%;transform:rotate(-4deg);border-right:1px solid #d9953c;box-shadow:0 0 8px #ffda77;animation:lay .4s}
+@keyframes lay{from{translate:0 -55px;opacity:.2}}
+#acts button[aria-pressed=true]{background:#156162;color:white;box-shadow:0 0 0 2px #ffbd47}
+#acts button:disabled{opacity:.55}
+.spray{height:47%;background:url(art/gdn-water.webp) center/cover;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,#000,transparent 70%);animation:rush .8s linear infinite}
+@keyframes rush{to{background-position:center 130px}}
+.gleam{width:4%;aspect-ratio:1;background:radial-gradient(closest-side,#fffbd8,#ffbd41aa,transparent);animation:drift 5s ease-in-out infinite alternate}
+@keyframes drift{from{opacity:.35}to{translate:-10px 12px;scale:1.6}}
+.flowing .scenery{animation:riverSun 1.8s ease}
+@keyframes riverSun{50%{filter:saturate(1.18) brightness(1.16)}}
+.rim{height:58%;pointer-events:none;transform:translate(-50%,-50%) rotate(10deg);animation:turnWater 6s linear infinite;opacity:0}
+.bead{position:absolute;width:4%;aspect-ratio:1;border-radius:100%;background:radial-gradient(white,#93eeff66,transparent);box-shadow:0 0 9px #fff7a6}
+@keyframes turnWater{to{transform:translate(-50%,-50%) rotate(-350deg)}}

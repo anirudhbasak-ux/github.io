@@ -1,4 +1,4 @@
-import {climb} from './tower.js'
+import {climb} from './tower.js?v=river1'
 function tower(){
  climb(names()[3],s().tower||0,k=>put({...s(),tower:Math.max(s().tower||0,k)}),()=>map(true),trail,s().beat<7)
 }
@@ -26,6 +26,20 @@ function read(){
  stop('I could not read this garden. Your saved copy has been left alone.')
 }
 state=read()
+import {route,river,lessons} from './river.js'
+const checkpoint='kautara.riverWay.v1.'+owner
+function reach(){
+ const n=Number(localStorage.getItem(checkpoint)||0)
+ if(!Number.isInteger(n)||n<0||n>6)stop('This river save needs checking.')
+ return n
+}
+function advance(n){
+ if(identity()!==owner)stop('This trail changed. Please reopen the kingdom.')
+ if(n>reach())localStorage.setItem(checkpoint,String(n))
+}
+function journey(){
+ river(reach()%6,n=>{advance(n);sync()},()=>map(true),names()[3],s().tower===3)
+}
 const now=()=>Date.now(),today=()=>W.dayOf(now()),isDay=()=>new Date().getHours()>=6&&new Date().getHours()<18
 const s=()=>state,put=n=>{
  if(identity()!==owner)stop('The trail changed. Open the garden again from the star map.')
@@ -52,7 +66,7 @@ const AREA={
 const LOST={ganita:'The clock tower. It stopped one evening and nobody knows why.',vigyan:'The river still moves, but its light has gone.',ghar:'Nani’s house. No lamp, no cooking smells. Nobody has come home yet.',parampara:'The lotus courtyard. There used to be drums here every full moon.',itihas:'The red fort. It has forgotten its own name.'}
 const TITLE={ganita:'Ganita',vigyan:'Vigyan',prakriti:'Prakriti',ghar:'Ghar',parampara:'Parampara',itihas:'Itihas'}
 const pics={};const load=n=>pics[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='art/gdn-'+n+'.webp'})
-const level=w=>(w==='door'?1:Math.max(W.light(s(),w),Lights.read(w,trail)/2,w==='ganita'&&s().beat===7?.17+.83*(s().tower||0)/3:0))
+const level=w=>(w==='door'?1:Math.max(route.indexOf(w)>=0&&route.indexOf(w)<reach()?1:0,W.light(s(),w),Lights.read(w,trail)/2,w==='ganita'&&s().beat===7?.17+.83*(s().tower||0)/3:0))
 function painter(cv,sleep,lit){
  const c=cv.getContext('2d'),m=document.createElement('canvas'),t=document.createElement('canvas'),o=document.createElement('canvas');m.width=t.width=240;m.height=t.height=360;o.width=960;o.height=1440
  const mc=m.getContext('2d'),tc=t.getContext('2d'),oc=o.getContext('2d')
@@ -96,7 +110,7 @@ async function map(arrive){
  for(const w of W.WORLDS){const a=AREA[w],h=place(el('button','spot'+(level(w)>.16?' on':'')+(w==='prakriti'&&open?' call':'')),a.at[0]/9.6,a.at[1]/14.4);h.type='button';if(w==='vigyan')h.style.top='65%';if(w==='prakriti'){h.style.top='33.5%';h.style.left='24%'}if(w==='ganita')h.style.top='80%';h.style.setProperty('--pin',h.style.left);h.style.zIndex=4
   el('span','',h).textContent=TITLE[w];h.setAttribute('aria-label',TITLE[w]+(level(w)>.16?'':', still asleep'));h.onclick=()=>{if(w==='prakriti')return garden();note(200,.3,'sine',.05);again(h,'shake');const tick=w==='ganita'&&s().beat>=7;say(level(w)===1?'Your light is shining here. Shall we visit again?':tick?'The hand moved. Only once. There is a piece of dry grass between the wheels. Your sparrow was here!':LOST[w]);choice([...(w==='ganita'?[{label:tick?'The clock tower':'Try the clock',key:2}]:[]),{label:'Visit '+TITLE[w],key:1},{label:'Stay here',key:0}]).then(v=>{if(v===2)return tower();if(v)location.href=w+'.html?trail='+trail;else map(true)})}}
  const d=place(el('button','spot on'),88.5,90);d.style.setProperty('--pin','84%');d.type='button';el('span','',d).textContent='Your door';d.onclick=paintDoor
- const rest=()=>{const c=[{label:!b?'Go with Bindu':open?'Go to the garden':'Sit in the garden',key:1}];if(b)c.push({key:2,label:'Play by the stream',soft:true});if(b===7)c.unshift({key:3,label:s().tower===3?'Revisit the tower':'Follow '+names()[3]});choice(c).then(i=>i===3?tower():i===2?bank():garden())}
+ const rest=()=>{const c=[{label:!b?'Go with Bindu':open?'Go to the garden':'Sit in the garden',key:1}];if(b)c.push({key:2,label:'Play by the stream',soft:true});if(b===7)c.unshift({key:3,label:s().tower===3?'Revisit the tower':'Follow '+names()[3]});c.unshift({key:4,label:reach()===6?'Replay the river':reach()?'Continue the river · '+reach()+'/6':'The River That Forgot Its Way'});choice(c).then(i=>i===4?journey():i===3?tower():i===2?bank():garden())}
  if(s().opened!==today()){wasAway={days:s().opened?W.between(s().opened,today()):0,list:W.sketches(s(),today())};const n=structuredClone(s());n.opened=today();put(n)}
  const nm=s().name
  if(!arrive&&b===7&&wasAway!=='flown'){wasAway='flown';return clock(rest)}
@@ -105,7 +119,7 @@ async function map(arrive){
   if(wasAway?.days>2&&wasAway.list.length){say(`${nm}! Everything is safe. I drew what came by. And the big thing waited for you.`);const r=el('div','sketch',$('extra'));for(const g of wasAway.list){const f=el('figure','',r),i=el('img','',f);i.src='art/gdn-'+g[0]+'.webp';i.alt='';el('figcaption','',f).textContent=g[1]}wasAway=null;await choice([{label:'What waited?'}])}
   say(call);return rest()}
  const left=W.waitDays(s(),today())
- if(s().tower===3)say(names()[3]+' is perched above the river. The clock is turning again!');else if(b===7)say(guest?`${guest[1]} The garden looks after itself now. I keep looking at that clock.`:'')
+ if(reach()===6)say('Six places, one river. The lamps are still afloat. Shall we follow the water again?');else if(s().tower===3)say(names()[3]+' is perched above the river. The clock is turning again!');else if(b===7)say(guest?`${guest[1]} The garden looks after itself now. I keep looking at that clock.`:'')
  else if(b===1)say('The seed is busy under the soil. While it grows, see who lives by the stream.')
  else say([0,0,'Your flowers are open. Someone came to look at them.','She is carrying grass into your pot.','She has hardly left the pot. That is all I know!','She is keeping the eggs warm. He takes turns. Quiet days are important days.','The chicks are eating all day long. They are almost too big for the pot.'][b]+(left>1?'':' I wonder about tomorrow.'))
  rest()
@@ -179,6 +193,7 @@ function adults(){
  const d=$('book'),k=s(),e=k?.evidence||{},t=n=>n===1?'first try':n+' tries';d.replaceChildren();const r=el('div','',d);const x=el('button','close',r);x.textContent='Close';x.onclick=()=>d.close()
  const h=(tag,txt,p=r)=>{const n=el(tag,'',p);n.textContent=txt;return n},list=a=>{const u=el('ul','',r);a.forEach(q=>h('li',q,u))}
  h('h2',k?k.name+'’s Kautara':'Kautara').id='bookh'
+ if(reach()){h('h3','The River That Forgot Its Way · '+reach()+' of 6');list(lessons.slice(0,reach()))}
  if(k&&k.log.length){if(k.choices.bank)h('p','Riverbank visitors noticed here: '+(Object.keys(k.seen).join(', ')||'still exploring')+'.');const did=[],learnt=[],again_=[]
   if(k.tower){did.push('Clock tower · '+k.tower+' of 3 gears');learnt.push(['','Set the clock forward by a quarter hour.','Moved the hands by a quarter and half an hour.','Counted in fives across the hour to find the ferry time.'][k.tower])}
   if(e.water){did.push('A dry garden has water, and a '+({jamun:'jamun',mangotree:'mango',banyan:'banyan'}[tree()])+' seed is planted');learnt.push('Led water along ground that only goes down ('+t(e.water.tries)+').');if(e.water.tries>4)again_.push('Reading height numbers ahead of time: most squares were tried rather than planned.')}
@@ -244,7 +259,7 @@ function bank(){
  show('Tap the grass, flowers or rocks to change the riverbank. Who can you bring here?')
 }
 
-import {syncTrail} from './kingdom-sync.js'
+import {syncTrail} from './kingdom-sync.js?v=river1'
 let busy=false,dirty=false
 async function sync(){
  dirty=true
@@ -258,8 +273,8 @@ async function sync(){
  if(JSON.stringify(read())!==JSON.stringify(state))throw Error('Changed')
  localStorage.setItem(KEY,JSON.stringify(n))
  state=n
- if(started){begin();map(true)}
- })
+ if(started&&!stage.classList.contains('stream')){begin();map(true)}
+ },{read:reach,apply:n=>{advance(n);if(started&&stage.classList.contains('tall'))map(true)}})
  }
  }catch{$('cloud').textContent='Saved here · sync pending'}
  finally{busy=false}

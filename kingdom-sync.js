@@ -29,7 +29,7 @@ export async function exchange(client,path,guard,read,apply){
  }
  throw Error('Busy')
 }
-export async function syncTrail(t,owner,read,apply){
+export async function syncTrail(t,owner,read,apply,journey){
  if(!owner.startsWith('linked-'))return 'Saved on this device'
  const token=sessionStorage.getItem(slot)
  if(!token)return 'Saved here · sign in to sync'
@@ -42,5 +42,22 @@ export async function syncTrail(t,owner,read,apply){
  }
  const id=guard()
  await exchange(client,'/sync/'+encodeURIComponent(id)+'/kingdom',()=>{if(guard()!==id)throw Error('Changed')},read,apply)
+ if(journey)await riverExchange(client,'/sync/'+encodeURIComponent(id)+'/river',()=>{if(guard()!==id)throw Error('Changed')},journey.read,journey.apply)
  return 'Kingdom synced'
+}
+
+export async function riverExchange(client,path,guard,read,apply){
+ for(let attempt=0;attempt<5;attempt++){
+ guard()
+ const {data,revision}=await client.request(path)
+ guard()
+ const stage=read(),other=data?.stage??0
+ if(![stage,other].every(n=>Number.isInteger(n)&&n>=0&&n<=6))throw Error('Invalid river')
+ if(other>=stage){if(other>stage)apply(other);return}
+ try{await client.request(path,{data:{stage},revision,consent:true},'PUT')}
+ catch(e){if(['conflict','revision_conflict'].includes(e.message))continue;throw e}
+ guard()
+ if(read()===stage)return
+ }
+ throw Error('Busy')
 }
