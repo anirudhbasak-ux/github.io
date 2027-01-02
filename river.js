@@ -4,7 +4,7 @@ export const lessons=['Measured a span using three lengths','Balanced wheel spee
 const titles=['The missing span','A wheel without a turn','The silent marsh','Nine cups for Nani','The upside-down palace','A thousand little suns']
 const ends=['Water crosses the gap! A straw races ahead, then stops at a motionless wheel.','The mill turns and the overflow slips past it. Follow the trickle into the reeds.','A kingfisher darts towards a courtyard. Three empty pots are waiting there.','Nani lifts her pot. Under it is a drawing of a palace that goes down instead of up.','Anant finds the old waterline. Steps let people reach the water as its level changed. A trail of petals leads to the river.','The river remembers its way. Every courtyard sends a light downstream. Look how far one little straw has travelled.']
 const title=i=>route[i][0].toUpperCase()+route[i].slice(1)
-export async function river(i,save,back,bird,restored){
+export async function river(i,save,back,bird,restored,festival=false){
  begin();stage.classList.add('stream','stream'+i)
  const pic=el('img','full scenery');pic.alt=titles[i];pic.src='art/flow'+i+'.jpg'
  const label=title(i)+' · '+(i+1)+' of 6'
@@ -18,21 +18,24 @@ export async function river(i,save,back,bird,restored){
  function tell(t){document.getElementById('say').textContent=t}
  function tool(t,f){return button(actions,t,f,'')}
  function floaters(){
- for(let j=0;j<16;j++){
- const light=place(el('i','gleam'),5+(j*37)%90,55+(j*17)%42)
+ const flames=[[46,382,13],[64,314,9],[42,302,6],[126,296,5],[156,292,5],[354,311,8],[378,306,6],[311,295,5],[290,292,4],[336,278,4],[369,269,4],[245,246,3],[216,279,4]]
+ flames.forEach(([x,y,size],j)=>{
+ const light=place(el('i','gleam'),x/3.9,y/5.2,size)
  light.style.animationDelay=-j*.47+'s'
- }}
+ })
+ }
  async function win(){
  if(done)return
  done=true;save(i+1)
  stage.classList.add('flowing');caption.textContent=['The span holds','The wheel turns','The marsh awakens','Water for everyone','The steps reappear','The river remembers'][i]
  stage.querySelectorAll('button').forEach(b=>b.disabled=true)
- if(i===5){floaters();sprite('sparrow',75,44,13,'breathe')}
+ if(i===5){floaters();sprite('sparrow',30,55,13,'breathe')}
  say(ends[i],label)
  await wait(550)
  const next=await choice([...(i<5?[{label:'Follow to '+title(i+1),key:1}]:[{label:'Replay the river',key:2,soft:true}]),{label:'See the kingdom',key:0}])
  if(next)river(next===2?0:i+1,save,back,bird,true);else back()
  }
+ if(festival)return win()
  if(i===0){
  const sp=sprite('sparrow',32,33,15,'breathe')
  message((restored?bird+' flies down from the ticking tower. ':'A sparrow circles the clock tower. ')+'The channel broke! Fill seven metres with three different stones. Tap a stone to lay it or lift it.')

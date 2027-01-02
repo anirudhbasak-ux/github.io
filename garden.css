@@ -150,8 +150,8 @@ button.sp{background:none;border:0;padding:0;pointer-events:auto}
 #acts button:disabled{opacity:.55}
 .spray{height:47%;background:url(art/gdn-water.webp) center/cover;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,#000,transparent 70%);animation:rush .8s linear infinite}
 @keyframes rush{to{background-position:center 130px}}
-.gleam{width:4%;aspect-ratio:1;background:radial-gradient(closest-side,#fffbd8,#ffbd41aa,transparent);animation:drift 5s ease-in-out infinite alternate}
-@keyframes drift{from{opacity:.35}to{translate:-10px 12px;scale:1.6}}
+.gleam{width:4%;aspect-ratio:1;background:radial-gradient(closest-side,#fffbd8,#ffbd41aa,transparent);translate:-50% -50%;pointer-events:none;mix-blend-mode:screen;animation:drift 2s ease-in-out infinite alternate}
+@keyframes drift{from{opacity:.35}to{scale:1.2}}
 .flowing .scenery{animation:riverSun 1.8s ease}
 @keyframes riverSun{50%{filter:saturate(1.18) brightness(1.16)}}
 .rim{height:58%;pointer-events:none;transform:translate(-50%,-50%) rotate(10deg);animation:turnWater 6s linear infinite;opacity:0}
