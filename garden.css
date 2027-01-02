@@ -120,3 +120,5 @@ button.sp{background:none;border:0;padding:0;pointer-events:auto}
 .sp[aria-label*=parrow] img{filter:brightness(1.12) drop-shadow(0 0 .5cqw #fff7d8) drop-shadow(0 0 1.4cqw #ffe49a)}
 
 #bar a{color:var(--gold);padding:10px;display:inline-block}#bar{flex-wrap:wrap}#adult{min-height:44px}#bar a,button{touch-action:manipulation}
+#stage.tall .spot{left:clamp(54px,var(--pin),calc(100% - 54px))!important}
+#stage.tall .spot span{padding:5px 8px}

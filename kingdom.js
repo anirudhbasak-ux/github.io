@@ -26,7 +26,7 @@ const now=()=>Date.now(),today=()=>W.dayOf(now()),isDay=()=>new Date().getHours(
 const s=()=>state,put=n=>{
  if(identity()!==owner)stop('The trail changed. Open the garden again from the star map.')
  const old=read()
- if(old.beat>state.beat)stop('Your garden grew in another tab. Return via the star map to see it.')
+ if(JSON.stringify(old)!==JSON.stringify(state))stop('Your garden grew in another tab. Return via the star map to see it.')
  try{localStorage.setItem(KEY,JSON.stringify(state=n))}catch{stop('Storage is full. This visit could not be saved.')}
 },pick=(k,v)=>put(W.choose(s(),k,v,now()))
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
@@ -87,9 +87,9 @@ async function map(arrive){
  bin.onclick=()=>{again(bin,'hop');note(330,.2,'triangle',.06,0,520);if(mood===1&&b>=3)say('I am balancing your pot! Do not make me laugh.');else if(mood===4&&b>=2)say('I rolled in the marigolds. Do I smell orange?');rest()}
  const guest=b&&!open?W.visitor(s(),today()):null
  if(guest){const q=sprite(guest[0],47,57.5,8,'pop breathe','button','A visitor');q.onclick=()=>{again(q,'hop');const n=structuredClone(s());n.seen[guest[0]]??=today();put(n);chirp(1);say(guest[1]+' '+guest[2]);rest()}}
- for(const w of W.WORLDS){const a=AREA[w],h=place(el('button','spot'+(level(w)>.16?' on':'')+(w==='prakriti'&&open?' call':'')),a.at[0]/9.6,a.at[1]/14.4);h.type='button';if(w==='vigyan')h.style.top='65%';if(w==='prakriti'){h.style.top='33.5%';h.style.left='24%'}if(w==='ganita')h.style.top='80%';h.style.zIndex=4
-  el('span','',h).textContent=TITLE[w];h.setAttribute('aria-label',TITLE[w]+(level(w)>.16?'':', still asleep'));h.onclick=()=>{if(w==='prakriti')return garden();note(200,.3,'sine',.05);again(h,'shake');const tick=w==='ganita'&&s().beat>=7;say(level(w)===1?'Your light is shining here. Shall we visit again?':tick?'The hand moved. Only once. There is a piece of dry grass between the wheels. Your sparrow was here!':LOST[w]+(s().beat<7?'':''));choice([{label:'Visit '+TITLE[w],key:1},{label:'Stay here',key:0}]).then(v=>{if(v)location.href=w+'.html?trail='+trail;else map(true)})}}
- const d=place(el('button','spot on'),88.5,90);d.type='button';el('span','',d).textContent='Your door';d.onclick=paintDoor
+ for(const w of W.WORLDS){const a=AREA[w],h=place(el('button','spot'+(level(w)>.16?' on':'')+(w==='prakriti'&&open?' call':'')),a.at[0]/9.6,a.at[1]/14.4);h.type='button';if(w==='vigyan')h.style.top='65%';if(w==='prakriti'){h.style.top='33.5%';h.style.left='24%'}if(w==='ganita')h.style.top='80%';h.style.setProperty('--pin',h.style.left);h.style.zIndex=4
+  el('span','',h).textContent=TITLE[w];h.setAttribute('aria-label',TITLE[w]+(level(w)>.16?'':', still asleep'));h.onclick=()=>{if(w==='prakriti')return garden();note(200,.3,'sine',.05);again(h,'shake');const tick=w==='ganita'&&s().beat>=7;say(level(w)===1?'Your light is shining here. Shall we visit again?':tick?'The hand moved. Only once. There is a piece of dry grass between the wheels. Your sparrow was here!':LOST[w]);choice([{label:'Visit '+TITLE[w],key:1},{label:'Stay here',key:0}]).then(v=>{if(v)location.href=w+'.html?trail='+trail;else map(true)})}}
+ const d=place(el('button','spot on'),88.5,90);d.style.setProperty('--pin','84%');d.type='button';el('span','',d).textContent='Your door';d.onclick=paintDoor
  const rest=()=>{const c=[{label:!b?'Go with Bindu':open?'Go to the garden':'Sit in the garden',key:1}];choice(c).then(garden)}
  if(s().opened!==today()){wasAway={days:s().opened?W.between(s().opened,today()):0,list:W.sketches(s(),today())};const n=structuredClone(s());n.opened=today();put(n)}
  const nm=s().name
