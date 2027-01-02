@@ -1,0 +1,91 @@
+import {items} from './atlas-data.js?v=discovery21'
+import {reader,complete,syncAtlas} from './atlas-store.js?v=atlas17'
+import {createClient} from './sutra-parent-client-96650930e03a.js'
+import {places,phase,tally,scene,stages} from './places.js'
+const $=id=>document.getElementById(id),root=$('places'),q=new URLSearchParams(location.search),t=+(q.get('trail')==='1'),s=localStorage
+const home='restore.html?trail='+t,atlas='atlas.html?trail='+t,worlds=[...new Set(places.map(p=>p.world))]
+$('back').href='kingdom.html?trail='+t
+$('book').href=atlas
+const cap=v=>v[0].toUpperCase()+v.slice(1)
+const p=q.has('place')?places.find(x=>String(x.id)===q.get('place')):null
+const world=p?.world||worlds.find(w=>w===q.get('world'))||worlds[0]
+const nav='<nav><a href="'+home+'">My places</a><a href="'+home+'&season=now">Seasons</a><a href="'+home+'&pair=1">Play together</a></nav>'
+let who
+try{who=reader(s,t)}catch{root.textContent='Check your trail in For parents before returning.'}
+function draw(){
+ const won=new Set(items.filter(x=>complete(s,who,x)).map(x=>x.n))
+ const age=+(s.getItem('kautara.atlas.age.'+who.owner)||({ankur:7,jigyasu:9,khojkar:12}[who.band]||0))
+ const head='<small>'+(t?'MOON':'SUN')+' · '+won.size+' / 211 DISCOVERIES</small>'
+ if(!p){
+ root.innerHTML=head+'<h1>My 24 places</h1><p>Each new Atlas discovery helps bring a place back to life.</p><nav>'+worlds.map(w=>'<a class="'+(world===w?'chosen':'')+'" href="'+home+'&world='+w+'">'+cap(w)+'</a>').join('')+'</nav><div class="grid">'+places.filter(a=>a.world===world).map(a=>{
+ const n=tally(a,won)
+ return '<a href="'+home+'&place='+a.id+'">'+scene(a,n)+'<strong>'+a.name+'</strong><span>'+stages[phase(a,n)]+' · '+n+'/'+a.ids.length+'</span></a>'
+ }).join('')+'</div>'+nav
+ return
+ }
+ const n=tally(p,won),k=phase(p,n),next=p.ids.findIndex((_,i)=>phase(p,i+1)>k)+1
+ const list=p.ids.map(id=>items.find(x=>x.n===id)).sort((a,b)=>Number(won.has(a.n))-Number(won.has(b.n)))
+ root.innerHTML='<a href="'+home+'&world='+world+'">‹ '+cap(world)+'</a><h1>'+p.name+'</h1><p>'+p.clue+'</p><div class="hero">'+scene(p,n)+'</div><strong>'+stages[k]+' · '+n+' / '+p.ids.length+'</strong><p>'+(next?(next-n)+' more to reach “'+stages[k+1]+'”':'You brought this place back to life!')+'</p><nav>'+list.map(x=>x.age<=age?'<a href="'+atlas+'&world='+world+'&play='+x.n+'">'+(won.has(x.n)?'✓ ':'')+x.title+'</a>':'<span>'+x.title+' · '+x.age+'+</span>').join('')+'</nav><a href="'+atlas+'">'+(age?'Change':'Choose')+' challenge age</a>'+nav
+}
+const seasons=[
+ ['Harvest morning',20,['leaf','mango','laddoo'],['Lay out a green plate from a tree.','Add the fruit with a stone inside.','Finish with a round sweet.'],'A banana leaf can be both a plate and a wrapper.'],
+ ['Spring visitors',7,['flower1','butterfly','sunbird'],['Open a flower.','Invite a visitor with six legs.','Now invite a visitor with a beak.'],'Pollen can travel on both feathers and tiny legs.'],
+ ['Monsoon pool',8,['grass','dragonfly','frog','egret'],['Plant a tuft at the water’s edge.','Find the insect with four wings.','Look for the leaping amphibian.','Find the long-legged wader.'],'Dragonflies grow up underwater before they fly.'],
+ ['Festival twilight',19,['sun','moon','flower2'],['Find the star that lights our day.','Find Earth’s companion.','Bring a blossom to the steps.'],'Moonlight is sunlight reflected back to us.']
+]
+const names={flower1:'Bloom',flower2:'Flower',sunbird:'Sunbird',grass:'Grass',leaf:'Leaf',mango:'Mango',laddoo:'Laddoo',butterfly:'Butterfly',dragonfly:'Dragonfly',frog:'Frog',egret:'Egret',sun:'Sun',moon:'Moon',sparrow:'Sparrow'}
+function tokens(options,choose){
+ $('tokens').innerHTML=options.map(a=>'<button class="token" data-part="'+a+'"><img alt="" src="art/gdn-'+a+'.webp">'+names[a]+'</button>').join('')
+ $('tokens').onclick=e=>{const b=e.target.closest('button');if(b&&options.includes(b.dataset.part))choose(b.dataset.part)}
+}
+function year(){
+ const now=new Date(),current=[0,0,1,1,1,2,2,2,2,3,3,3][now.getMonth()]
+ const i=seasons.findIndex((_,i)=>String(i)===q.get('season')),j=i<0?current:i
+ const [title,id,parts,hints,fact]=seasons[j],key='kautara.season.'+who.owner+'.'+now.getFullYear()+'.'+j
+ let n=Math.min(parts.length,Math.max(0,parseInt(s.getItem(key))||0))
+ function show(){
+ const a={...places[id],name:title,ids:parts,parts}
+ root.innerHTML='<small>'+(j===current?'THIS SEASON':'SEASON STORIES')+'</small><h1>'+title+'</h1><div class="hero">'+scene(a,n)+'</div><p role="status" id="hint">'+(hints[n]||fact)+'</p><nav id="tokens"></nav><p>Season stories stay on this device. Visit any time.</p><nav>'+seasons.map(([v],idx)=>'<a class="'+(j===idx?'chosen':'')+'" href="'+home+'&season='+idx+'">'+v+'</a>').join('')+'</nav>'+nav
+ tokens(parts.slice(n).reverse(),x=>{
+ if(x!==parts[n]){$('hint').textContent=names[x]+' comes later. '+hints[n];return}
+ s.setItem(key,String(++n));show()
+ })
+ }
+ show()
+}
+function pair(){
+ const key='kautara.shared.garden.1',options=['flower1','butterfly','sparrow','grass']
+ let last=(s.getItem(key)||'').split(',').filter(x=>options.includes(x)).slice(0,4),first=[],second=[]
+ function show(mode){
+ const parts=mode===0||mode===4?last:mode===1?first:second
+ root.innerHTML='<h1>Mirror garden</h1><div class="hero">'+scene({...places[23],ids:options,parts},parts.length)+'</div><p role="status" id="hint">'+['Take turns on one screen. Your shared picture stays here. Neither trail earns points.','Sun, pick two different visitors or plants. Remember the order together.','Pass to Moon. Can you remember what came last?','Moon, choose the same two in reverse order.', 'You grew a mirror garden together! Swap roles for another turn.'][mode]+'</p><nav id="tokens"></nav>'+nav
+ if(mode===0||mode===2||mode===4){
+ $('tokens').innerHTML='<button class="primary">'+(mode===2?'Moon is ready':mode===4?'Grow another':'Start together')+'</button>'
+ $('tokens').onclick=()=>{if(mode!==2){first=[];second=[]}show(mode===2?3:1)}
+ }else tokens(options.filter(x=>!parts.includes(x)),x=>{
+ if(mode===1){first.push(x);show(first.length===2?2:1);return}
+ if(x!==first[1-second.length]){$('hint').textContent='Think back. Sun chose '+first.map(v=>names[v]).join(' then ')+'. Pick the '+(second.length?'first':'last')+' one.';return}
+ second.push(x)
+ if(second.length===2){last=first.concat(second);s.setItem(key,last.join(','));show(4)}else show(3)
+ })
+ }
+ show(0)
+}
+async function start(){
+ if(!who)return
+ if(q.has('pair'))return pair()
+ if(q.has('season'))return year()
+ draw()
+ if(!who.link)return
+ const api='https://sutra-accounts.anirudh-abf.workers.dev',slot='sutra.parent.session.v1.'+api,token=sessionStorage.getItem(slot)
+ if(!token){$('syncStatus').textContent='Saved here · sign in to sync';return}
+ const client=createClient({origin:api,web:location.origin,send:fetch.bind(window),session:sessionStorage})
+ const {family}=await client.request('/me'),a=JSON.parse(s.getItem('sutra.stars.v1.'+t)),l=family.learners.find(x=>x.id===a.learner)
+ const alive=()=>reader(s,t).owner===who.owner&&sessionStorage.getItem(slot)===token
+ if(!l||!alive())return
+ await syncAtlas(client,s,family,l,t,alive,items)
+ if(alive()){who=reader(s,t);draw()}
+}
+window.addEventListener('storage',e=>{if(!e.key||e.key==='sutra.stars.v1.'+t)location.reload();else if(e.key.startsWith('kautara.atlas.')&&!q.has('season')&&!q.has('pair'))draw()})
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+start().catch(()=>{$('syncStatus').textContent='Check storage and your connection in For parents.'})

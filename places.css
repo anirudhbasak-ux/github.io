@@ -1,0 +1,39 @@
+@font-face{font-family:Journey;src:url(sutra-20ccb90498-DMSans_400Regular.ttf)}
+.journey{margin:auto;max-width:1040px;background:radial-gradient(ellipse at top,#192b50,transparent 65vh),#070e23;color:#faeaca;font:17px/1.5 Journey,system-ui;padding:18px;text-align:center;min-height:100vh}
+.journey header,.journey nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.journey nav{justify-content:center;margin:18px auto}
+.journey a,.journey button{color:#ffdfa1;font:inherit;text-decoration:none;padding:10px 14px;border-radius:20px;display:inline-block;touch-action:manipulation;cursor:pointer}
+.journey button,.journey nav a{border:1px solid #ac9157;background:#131f40}
+.journey .chosen,.journey .primary{background:#ffe3a9;color:#171934}
+.journey a:focus-visible,.journey button:focus-visible{outline:3px solid #72fff7}
+.journey h1,.journey h2{font:normal clamp(28px,5vw,46px) Georgia,serif;margin:18px auto 8px}
+.journey p{max-width:580px;margin:10px auto;color:#d2e0f9}
+.journey small,.souvenir small{letter-spacing:.12em}
+.journey .grid,.folioGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+.journey .grid a{padding:0}
+.journey .grid strong,.journey .grid span{display:block}
+.journey .grid strong{font:normal 21px Georgia;margin:12px auto 4px}
+.journey .grid span{color:#c1d6ed;font-size:14px}
+.painting{position:relative;aspect-ratio:4/5;overflow:hidden;isolation:isolate;border:1px solid #d8af61;border-radius:48% 48% 14px 14px / 36% 36% 14px 14px;box-shadow:0 0 0 3px #162346,0 0 0 4px #93723c;margin:6px auto}
+.painting .land{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.step0 .land{filter:brightness(.59) saturate(.48)}
+.step1 .land{filter:brightness(.76) saturate(.74)}
+.step2 .land{filter:brightness(.86) saturate(.92)}
+.step4{box-shadow:0 0 0 3px #8a6227,0 0 24px #efb63f66}
+.painting .arrival{position:absolute;transform:translateX(-50%);filter:drop-shadow(0 4px 3px #23152666);animation:unfold .7s ease-out both}
+.painting .a0{left:15%;bottom:9%;width:18%}.painting .a1{left:80%;bottom:8%;width:19%}.painting .a2{left:29%;bottom:17%;width:14%}.painting .a3{left:57%;bottom:5%;width:28%}
+.painting .high{bottom:51%;width:15%;animation:soar 5s ease-in-out infinite alternate}
+.painting .a0.high{bottom:65%;left:30%}.painting .a3.high{bottom:69%;left:55%}
+@keyframes unfold{from{opacity:0;translate:0 18px}}
+@keyframes soar{to{translate:4px -7px}}
+.journey .hero{max-width:350px;margin:24px auto}
+.journey .token img{display:block;height:62px;width:62px;object-fit:contain;margin:auto}
+.journey .token{padding:6px;font-size:15px}
+.journey .token:disabled{opacity:.6}
+.journey footer{margin:20px auto}
+.souvenir article{break-inside:avoid;text-align:center}
+.souvenir .painting{max-width:150px;margin:12px auto}
+.souvenir p{font-size:14px}
+@media(min-width:740px){.journey .grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce),print{.painting .arrival{animation:none}}
+@media print{.souvenir{break-before:page;print-color-adjust:exact}.folioGrid{grid-template-columns:repeat(3,1fr)}.souvenir .painting{max-width:115px}}

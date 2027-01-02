@@ -7,7 +7,8 @@ import * as W from './world.js'
 import * as G from './games.js'
 
 // ---------- saved kingdoms
-import {reader} from './atlas-store.js'
+import {items as discoveries} from './atlas-data.js?v=discovery21'
+import {complete,reader} from './atlas-store.js'
 const trail=Number(new URLSearchParams(location.search).get('trail')==='1')
 const label=trail?'Moon':'Sun'
 $('home').href='index.html?trail='+trail+'#worlds'
@@ -16,6 +17,12 @@ let owner,KEY,state
 function stop(msg){begin();say(msg);throw Error(msg)}
 function identity(){try{return reader(localStorage,trail).owner}catch{return stop('Please check your trail in For parents before opening the garden.')}}
 owner=identity()
+$('places').href='restore.html?trail='+trail
+const savedReader=reader(localStorage,trail)
+const glow=Object.fromEntries(Lights.ids.map(w=>{
+ const group=discoveries.filter(x=>x.world===w)
+ return [w,group.filter(x=>complete(localStorage,savedReader,x)).length/group.length]
+}))
 KEY='kautara.garden.v1.'+owner
 function read(){
  try{
@@ -66,7 +73,7 @@ const AREA={
 const LOST={ganita:'The clock tower. It stopped one evening and nobody knows why.',vigyan:'The river still moves, but its light has gone.',ghar:'Nani’s house. No lamp, no cooking smells. Nobody has come home yet.',parampara:'The lotus courtyard. There used to be drums here every full moon.',itihas:'The red fort. It has forgotten its own name.'}
 const TITLE={ganita:'Ganita',vigyan:'Vigyan',prakriti:'Prakriti',ghar:'Ghar',parampara:'Parampara',itihas:'Itihas'}
 const pics={};const load=n=>pics[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='art/gdn-'+n+'.webp'})
-const level=w=>(w==='door'?1:Math.max(route.indexOf(w)>=0&&route.indexOf(w)<reach()?1:0,W.light(s(),w),Lights.read(w,trail)/2,w==='ganita'&&s().beat===7?.17+.83*(s().tower||0)/3:0))
+const level=w=>(w==='door'?1:Math.max(glow[w]||0,route.indexOf(w)>=0&&route.indexOf(w)<reach()?1:0,W.light(s(),w),Lights.read(w,trail)/2,w==='ganita'&&s().beat===7?.17+.83*(s().tower||0)/3:0))
 function painter(cv,sleep,lit){
  const c=cv.getContext('2d'),m=document.createElement('canvas'),t=document.createElement('canvas'),o=document.createElement('canvas');m.width=t.width=240;m.height=t.height=360;o.width=960;o.height=1440
  const mc=m.getContext('2d'),tc=t.getContext('2d'),oc=o.getContext('2d')

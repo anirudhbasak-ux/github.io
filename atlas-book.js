@@ -1,3 +1,4 @@
+import {homeOf,phase,stages} from './places.js'
 import {items,hooks} from './atlas-data.js?v=discovery21'
 import {reader,complete,record} from './atlas-store.js?v=atlas17'
 import {play,task15,model,shell,picture15} from './atlas-studio.js?v=wonder15'
@@ -18,7 +19,7 @@ function show(){
  $('progress').innerText=r.link?'Atlas practice is saved separately from finished lessons.':'Saved on this browser for '+['Sun','Moon'][t]+'.'
  if(Lights.ids.includes(q.get('book'))){shelf15(s,r,age,all,q.get('book'));return}
  if(!Lights.ids.includes(world)){
- root.innerHTML=heading+'<h1>Explorer’s Atlas</h1>'+link(base+'&book=itihas','✦ Book of Wonders')+'<p>Atlas discoveries are separate from library lessons. Solve a mystery to paint a page in your book.</p><div class="grid">'+Lights.ids.map(w=>{
+ root.innerHTML=heading+'<h1>Explorer’s Atlas</h1>'+link(base+'&book=itihas','✦ Book of Wonders')+link('restore.html?trail='+t,'My 24 places')+'<p>Atlas discoveries are separate from library lessons. Solve a mystery to paint a page in your book.</p><div class="grid">'+Lights.ids.map(w=>{
  const gs=groups.filter(g=>trail(g)[0].world===w)
  return link(url(w),gate(w)+cap(w)+'<small>'+(gs.length?gs.filter(finished).length+' / '+gs.length+' pages':'Side quests')+'</small>')}).join('')+'</div>'+choices+'<p><small>Choose a different age to explore other puzzles. Your discoveries stay saved.</small></p>';bind();return
  }
@@ -42,9 +43,11 @@ function show(){
  queueMicrotask(()=>queueMicrotask(()=>bind15(s,r,age)))
  if(r.link)$('syncStatus').textContent='Saved here · checking Atlas sync…';window.KCloud?.sync(t,false)
  }catch{$('hint').textContent='Could not save. Check storage and the selected trail before trying again.';return false}
+ const place=homeOf(x.n),count=items.filter(y=>place.ids.includes(y.n)&&done(y)).length
+ const restored=link('restore.html?trail='+t+'&place='+place.id,place.name+' · '+stages[phase(place,count)]+' · '+count+'/'+place.ids.length+' →')
  const linkId=x.subject==='ganita'?x.id.slice(7):x.id
  const library='library.html?atlasTrail='+t+'&atlasWorld='+w+'#'+x.subject+'/try-'+band+'/'+linkId
- return '<h2>✦ '+(!side&&!next?'Atlas page earned':'Discovery saved')+'</h2><p>'+text+'</p>'+wonder15(x,age)+link(base+'&book='+w,'Book of Wonders')+(side?'<p>Look for the new seal beside Bindu’s discovery link.</p>':'')+'<nav>'+(side?link(w+'.html?trail='+t,'Return to Bindu','gold'):next?link(u+'&play='+next.n,'Next · '+title(next),'gold'):link(u+'&page='+x.n,'See my page','gold'))+'</nav>'+(w==='ganita'?link(u+'&practice=1','Practise with Aryabhata'):'')+link(library,'Try the separate library lesson ↗')
+ return '<h2>✦ '+(!side&&!next?'Atlas page earned':'Discovery saved')+'</h2><p>'+text+'</p>'+restored+wonder15(x,age)+link(base+'&book='+w,'Book of Wonders')+(side?'<p>Look for the new seal beside Bindu’s discovery link.</p>':'')+'<nav>'+(side?link(w+'.html?trail='+t,'Return to Bindu','gold'):next?link(u+'&play='+next.n,'Next · '+title(next),'gold'):link(u+'&page='+x.n,'See my page','gold'))+'</nav>'+(w==='ganita'?link(u+'&practice=1','Practise with Aryabhata'):'')+link(library,'Try the separate library lesson ↗')
  }
  document.body.dataset.world=w
  const seen=done(x)
