@@ -196,7 +196,8 @@ map(true).catch(()=>say('The valley could not open. Return to the star map and t
 // Free play is independent of story time. Only the last arrangement and first sightings persist.
 function bank(){
  begin()
- const bg=el('img','full cover');bg.src='art/gdn-'+(isDay()?'garden-day':'garden')+'.webp';bg.alt=''
+ const bg=el('img','cover');bg.id='back';bg.src='art/gdn-'+(isDay()?'garden-day':'garden')+'.webp';bg.alt=''
+ const ground=el('img','soilwet');ground.alt='';ground.src='art/gdn-soil-wet.webp'
  const patch=[...W.chosen(s(),'bank',['grass','rock','flower'])]
  const tools=['grass','flower','rock'],pics={grass:'grass',rock:'rock',flower:flower()}
  const stories={
@@ -207,11 +208,11 @@ function bank(){
  kingfisher:'A kingfisher is watching the stream from the rock. Can you see where it might dive?'
  }
  const spots=['Water’s edge','Sunny clearing','Cool shade']
- const guide=sprite('bindu-peek',15,50,26,'breathe','button','Ask Bindu')
+ const guide=sprite('bindu-peek',21,78,25,'breathe','button','Ask Bindu')
  const hints=['Try tall grass by the water. Who might perch on it?','A frog wants a rock by the water and grass in the shade.','Butterflies look for flowers in the sunshine.','Keep the sunny flowers. Can you give a sunbird a stone in the shade?','What if a bird could fish from a rock by the water, with grass in the clearing?']
  let guests=[],selected=-1
  const beds=spots.map((name,i)=>{
- const b=sprite(pics[patch[i]],18+32*i,[87,75,88][i],26,'','button',name)
+ const b=sprite(pics[patch[i]],18+32*i,[97,88,97][i],21,'','button',name)
  b.onclick=()=>{selected=i;show('What shall we put here?')}
  return b})
  function show(msg){
